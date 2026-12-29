@@ -25,7 +25,20 @@ class Data(unittest.TestCase):
             with self.subTest(r["name"]): self.assertIn(r["access"], build.ACCESS); self.assertTrue(r["source"] == "" or r["source"] in ids); self.assertTrue(r["url"].startswith("http"))
     def test_workflow_passes_every_key(self):
         text = (ROOT/".github/workflows/health.yml").read_text("utf8")
-        for k in {k for s in check.load() for c in s["checks"] for k in c.get("keys", [])}: self.assertIn(f"{k}: ${{{{ secrets.{k} }}}}", text)
+        for s in check.load():
+            for c in s["checks"]:
+                for k in c.get("keys", []): (self.assertNotIn if "from" in c else self.assertIn)(f"{k}: ${{{{ secrets.{k} }}}}", text)
+
+class Outside(unittest.TestCase):
+    def test_other_machine(self):
+        c = dict(n="API", u="https://x.org", x="ok", **{"from": "there"}); src = [dict(id="a", checks=[c, dict(n="Web", u="https://x.org", x="ok")])]
+        self.assertEqual(check.run(c, (1, 1), {})["state"], "refused")   # never contacted from here
+        base = {"a/API": check.elsewhere(c), "a/Web": dict(state="down", note="", seconds=1)}; now = check.dt.datetime(2027, 1, 1, 12, tzinfo=check.dt.timezone.utc)
+        def got(when="2027-01-01T11:00Z", place="there", state="up"):
+            r = dict(state=state, note="", seconds=1)
+            return check.outside(base, src, json.dumps({"from": place, "checked": when, "results": {"a/API": r, "a/Web": r}}), now)
+        self.assertEqual((got()["a/API"]["state"], got()["a/Web"]["state"]), ("up", "down"))   # only its own checks are taken
+        for bad in (got("2027-01-01T01:00Z"), got("2027-01-02T01:00Z"), got(place="other"), got(state="<b>"), check.outside(base, src, "", now), check.outside(base, src, "[]", now)): self.assertEqual(bad, base)
 
 class Reliability(unittest.TestCase):
     def test_score(self):

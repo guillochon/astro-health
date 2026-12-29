@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES, STATUS = ROOT/"data"/"sources.toml", ROOT/"data"/"status.json"
 HISTORY, KEEP_RUNS = ROOT/"data"/"history.json", 1460   # a year at 4 runs a day
 AGENT = "astro-health/1.0 (availability check)"
+OUTSIDE_HOURS = 9   # a result from another machine is ignored when older than this
 WORKERS, FIRST, RETRY, PAUSE = 40, (7, 12), (10, 20), 3   # (connect, total) seconds
 KEEP = 200_000   # bytes of the reply that are searched
 # Pages that say "we are down" but answer 200
@@ -32,6 +33,7 @@ def request(c, limits, env, insecure=False):
     for field, option in (("header", "header"), ("user", "user"), ("data", "data-raw"), ("method", "request")):
         if field in c: conf.append(f"{option} = {quote(fill(c[field], env))}")
     if insecure: conf.append("insecure")
+    if "from" in c: conf.append("ipv4")   # the service knows that machine by its IPv4 address
     start = time.monotonic()
     try:
         p = subprocess.run([os.environ.get("CURL", "curl"), "-q", "-K", "-"], input="\n".join(conf).encode(), capture_output=True, timeout=limits[1]+5)
@@ -44,6 +46,9 @@ def request(c, limits, env, insecure=False):
     try: os.unlink(name)
     except OSError: pass
     return code, http, seconds, body
+
+def elsewhere(c):
+    return dict(state="refused", note=f"Checked only from {c['from']}, which has sent no recent result", seconds=None)
 
 def judge(c, code, http, body):
     """Turn a reply into (state, note). States: up, down, refused, key_needed."""
@@ -58,7 +63,8 @@ def judge(c, code, http, body):
     if DOWN_TEXT.search(body): return "down", "Shows a maintenance or outage page"
     return "down", "Answers, but not with the expected content"
 
-def run(c, limits, env):
+def run(c, limits, env, place=None):
+    if c.get("from") != place: return elsewhere(c)
     if any(not env.get(k, "").strip() for k in c.get("keys", [])): return dict(state="key_needed", note="No key set, so not checked", seconds=None)
     code, http, seconds, body = request(c, limits, env)
     state, note = judge(c, code, http, body)
@@ -87,13 +93,14 @@ def record(when, results):
     out = {k: (h["checks"].get(k, "").rjust(n, "-")+dict(up="U", down="D").get(st, "-"))[-KEEP_RUNS:] for k, st in results.items()}
     HISTORY.write_text(json.dumps(dict(runs=(h["runs"]+[when])[-KEEP_RUNS:], checks=out), ensure_ascii=False, indent=1)+"\n", encoding="utf8", newline="\n")
 
-def check_all(sources, only=None):
-    """Run the checks in parallel and return {"source/check": result}. only = keys to run, default all."""
-    jobs = [(f"{s['id']}/{c['n']}", c) for s in sources for c in s["checks"] if only is None or f"{s['id']}/{c['n']}" in only]
+def check_all(sources, only=None, place=None):
+    """Run the checks in parallel and return {"source/check": result}. only = keys to run, default all.
+    place = the machine this is, for the checks that name one in "from"; those run nowhere else."""
+    jobs = [(f"{s['id']}/{c['n']}", c) for s in sources for c in s["checks"] if (only is None or f"{s['id']}/{c['n']}" in only) and (place is None or c.get("from") == place)]
     res, start = {}, time.monotonic()
     def batch(todo, limits):
         with cf.ThreadPoolExecutor(WORKERS) as pool:
-            for (k, _), r in zip(todo, pool.map(lambda j: run(j[1], limits, os.environ), todo)): res[k] = r
+            for (k, _), r in zip(todo, pool.map(lambda j: run(j[1], limits, os.environ, place), todo)): res[k] = r
     batch(jobs, FIRST)
     again = [j for j in jobs if res[j[0]]["state"] == "down"]
     if again: time.sleep(PAUSE); batch(again, RETRY)
@@ -106,6 +113,20 @@ def combine(runs):
     for more in runs[1:]:
         for k, r in more.items():
             if k in out and rank[r["state"]] < rank[out[k]["state"]]: out[k] = r
+    return out
+
+def outside(res, sources, text, now=None):
+    """Fill in the checks that run on another machine, from the file it publishes. Anything missing, old or odd stays "refused"."""
+    now = now or dt.datetime.now(dt.timezone.utc); out = dict(res)
+    try:
+        d = json.loads(text); age = now-dt.datetime.strptime(d["checked"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+        if not dt.timedelta(minutes=-10) < age < dt.timedelta(hours=OUTSIDE_HOURS): return out
+        for s in sources:
+            for c in s["checks"]:
+                r = d["results"].get(f"{s['id']}/{c['n']}")
+                if "from" in c and d["from"] == c["from"] and r and r["state"] in ("up", "down", "refused", "key_needed"):
+                    out[f"{s['id']}/{c['n']}"] = dict(state=r["state"], note=str(r["note"])[:200], seconds=r["seconds"] if isinstance(r["seconds"], (int, float)) else None)
+    except (ValueError, KeyError, TypeError, AttributeError) as e: print(f"Outside results not usable: {type(e).__name__}")
     return out
 
 def save(res, sources, partial, keep_history):
@@ -129,12 +150,17 @@ def main():
     p.add_argument("--raw", metavar="FILE", help="write bare results here and leave data/ alone")
     p.add_argument("--failed-in", metavar="FILE", help="with --raw: run only the checks that were not up in this file")
     p.add_argument("--combine", metavar="FILE", nargs="+", help="contact nothing: merge these bare results into data/")
+    p.add_argument("--outside", metavar="FILE", help="with --combine: results published by the machine that runs the \"from\" checks")
+    p.add_argument("--here", metavar="NAME", help="with --raw: run only the checks marked from = NAME, and add the time")
     p.add_argument("--record", action="store_true", help="add this run to data/history.json")
     a = p.parse_args(); read = lambda f: json.loads(pathlib.Path(f).read_text("utf8"))
     sources = [s for s in load() if not a.ids or s["id"] in a.ids]
-    if a.combine: return save(combine([read(f) for f in a.combine]), sources, False, a.record)
+    if a.combine:
+        res = combine([read(f) for f in a.combine]); f = pathlib.Path(a.outside or "none")
+        return save(outside(res, sources, f.read_text("utf8") if f.is_file() else ""), sources, False, a.record)
     only = {k for k, r in read(a.failed_in).items() if r["state"] in ("down", "refused")} if a.failed_in else None
-    res = check_all(sources, only)
+    res = check_all(sources, only, a.here)
+    if a.here: res = {"from": a.here, "checked": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "results": res}
     if a.raw: pathlib.Path(a.raw).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf8")
     else: save(res, sources, bool(a.ids), a.record and not a.ids)
 

@@ -24,9 +24,6 @@ jobs:
       MWA_ASVO_API_KEY: ${{ secrets.MWA_ASVO_API_KEY }}
       RUBIN_RSP_TOKEN: ${{ secrets.RUBIN_RSP_TOKEN }}
       TNG_API_KEY: ${{ secrets.TNG_API_KEY }}
-      TNS_API_KEY: ${{ secrets.TNS_API_KEY }}
-      TNS_BOT_ID: ${{ secrets.TNS_BOT_ID }}
-      TNS_BOT_NAME: ${{ secrets.TNS_BOT_NAME }}
     steps:
       - uses: actions/checkout@v7
       - run: python3 scripts/check.py --raw first.json
@@ -65,7 +62,8 @@ jobs:
       - name: Combine and save the results
         if: github.event_name != 'push'
         run: |
-          python3 scripts/check.py --combine results/first.json $(ls results/again*.json 2>/dev/null) --record
+          curl -sf -m 15 --max-filesize 100000 -o outside.json https://astrocrash.net/astro-health/results.json || echo "No outside results"
+          python3 scripts/check.py --combine results/first.json $(ls results/again*.json 2>/dev/null) --outside outside.json --record
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json data/history.json

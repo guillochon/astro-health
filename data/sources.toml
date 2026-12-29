@@ -4,6 +4,7 @@
 #   keys = secrets the check needs; {NAME} in header, user or data is replaced by the secret
 #   header = one request header, user = "name:password", data = POST body
 #   blocked = true: does not answer GitHub's servers but works elsewhere, so no reply means "Can't tell", not "Down"
+#   from = the one machine that runs this check, for services that only accept a known address (see server/)
 # agents = the service's own notice for AI agents or robots, in our words, agents_url = where. Read on 2026-12-29.
 # limit = a limit the service itself publishes, limit_url = where. Leave both out if it publishes none.
 
@@ -627,7 +628,7 @@ name = "Transient Name Server"
 group = "Transients and alerts"
 holds = "Official names, discoveries and classifications of supernovae and other transients"
 url = "https://www.wis-tns.org/"
-tips = "Register a bot and send its tns_marker User-Agent. For searches over many objects, use the daily CSV files instead of the API. Cone searches have the lowest limit."
+tips = "Register a bot, with the fixed address it will call from, and send its tns_marker User-Agent. For searches over many objects, use the daily CSV files instead of the API. Cone searches have the lowest limit."
 agents = "Asks that a person review every candidate chosen by AI or automated tools before it is reported."
 agents_url = "https://www.wis-tns.org/content/tns-getting-started"
 limit = "A quota over each 60 seconds, higher for bots than for guests. The reply headers show what is left; going over returns 429."
@@ -635,7 +636,7 @@ limit_url = "https://www.wis-tns.org/content/tns-getting-started"
 key_help = "Bot ID, bot name and API key from a free TNS account"
 checks = [
  { n = "Website", u = "https://www.wis-tns.org/", x = "(?i)transient name server" },
- { n = "API", keys = ["TNS_API_KEY", "TNS_BOT_ID", "TNS_BOT_NAME"], header = "User-Agent: tns_marker{\"tns_id\":{TNS_BOT_ID},\"type\":\"bot\",\"name\":\"{TNS_BOT_NAME}\"}", data = "api_key={TNS_API_KEY}&data={\"objname\":\"2011fe\"}", u = "https://www.wis-tns.org/api/get/object", x = "2011fe" },
+ { n = "API", from = "astrocrash.net", keys = ["TNS_API_KEY", "TNS_BOT_ID", "TNS_BOT_NAME"], header = "User-Agent: tns_marker{\"tns_id\":{TNS_BOT_ID},\"type\":\"bot\",\"name\":\"{TNS_BOT_NAME}\"}", data = "api_key={TNS_API_KEY}&data={\"objname\":\"2011fe\"}", u = "https://www.wis-tns.org/api/get/object", x = "2011fe" },
 ]
 
 [[source]]

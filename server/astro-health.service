@@ -1,0 +1,20 @@
+[Unit]
+Description=astro-health checks that must come from this server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=astro-health
+EnvironmentFile=-/etc/astro-health/keys.env
+ExecStart=/usr/bin/python3 -B /opt/astro-health/scripts/check.py --here astrocrash.net --raw /var/www/html/astrocrash/astro-health/results.json
+UMask=0022
+TimeoutStartSec=120
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+ReadWritePaths=/var/www/html/astrocrash/astro-health

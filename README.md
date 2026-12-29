@@ -47,7 +47,6 @@ Some checks need a key. Until it is set, the page shows "Key needed". Add keys a
 |---|---|
 | `AAVSO_API_KEY` | AAVSO account settings: the data API token, not a Target Tool key |
 | `ADS_API_TOKEN` | SciX or ADS account settings |
-| `TNS_API_KEY`, `TNS_BOT_ID`, `TNS_BOT_NAME` | A bot on your Transient Name Server account |
 | `ATLAS_TOKEN` | ATLAS forced photometry account |
 | `LASAIR_TOKEN` | Lasair (ZTF) profile page |
 | `RUBIN_RSP_TOKEN` | Rubin Science Platform. Needs data rights. |
@@ -56,3 +55,15 @@ Some checks need a key. Until it is set, the page shows "Key needed". Add keys a
 | `MWA_ASVO_API_KEY` | MWA ASVO profile page |
 | `TNG_API_KEY` | IllustrisTNG account |
 | `ASTROMETRY_API_KEY` | Astrometry.net account |
+
+### Checks run from another machine
+
+The Transient Name Server is said to accept API calls only from addresses registered with it, and GitHub's change. A check marked `from = "astrocrash.net"` in `data/sources.toml` therefore runs only on that server, every 6 hours, 15 minutes before the Action. The server publishes the result, never the key, and the Action reads it. A result more than 9 hours old is ignored and the check shows "Can't tell".
+
+`sh server/install.sh` copies the job there. Run it again after changing `scripts/check.py` or one of those checks. The key goes in `/etc/astro-health/keys.env` on the server, not in GitHub:
+
+```
+TNS_API_KEY=...
+TNS_BOT_ID=...
+TNS_BOT_NAME=...
+```
