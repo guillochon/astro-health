@@ -8,7 +8,7 @@ Which astronomy data services are up today, where each survey keeps its data, an
 
 ## How it works
 
-A GitHub Action runs once a day. It sends each service one or more small fixed requests, all in parallel, and looks for known text in the reply. A failed check is tried once more. The whole run takes about a minute. No AI is used.
+A GitHub Action runs once a day. It sends each service one or more small fixed requests, all in parallel, and looks for known text in the reply. A failed check is tried once more, then again from two other GitHub servers, because some of them cannot reach some sites. A service counts as down only if all three fail. The whole run takes a few minutes. No AI is used.
 
 A push only rebuilds the page. To check the services at once, start the workflow by hand from the Actions tab.
 

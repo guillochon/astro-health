@@ -71,7 +71,7 @@ footer{margin:3rem 0;color:var(--mute);font-size:.9rem}
 <dl><dt><span class="s up">Up</span></dt><dd>Every check returned the expected content.</dd>
 <dt><span class="s partial">Partly down</span></dt><dd>The main site works, but at least one check failed.</dd>
 <dt><span class="s mirror">Mirror only</span></dt><dd>The main site failed. A mirror or cloud copy works, though it may hold less or older data.</dd>
-<dt><span class="s down">Down</span></dt><dd>No reply, an error, a maintenance page, or a reply without the expected content, twice in a row.</dd>
+<dt><span class="s down">Down</span></dt><dd>No reply, an error, a maintenance page, or a reply without the expected content. Failures are retried from two other servers, and all three must fail.</dd>
 <dt><span class="s refused">Can't tell</span></dt><dd>The server answers but refuses automated checks. It may work in your browser.</dd>
 <dt><span class="s key_needed">Key needed</span></dt><dd>The check needs an API key that is not set yet.</dd></dl>
 <h2>Reliability</h2>

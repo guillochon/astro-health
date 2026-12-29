@@ -5,37 +5,66 @@ on:
   push:
     branches: [main]
 concurrency: {group: health, cancel-in-progress: false}
+permissions: {contents: read}
 jobs:
-  health:
+  # A push only rebuilds the page. The services are contacted once a day, or when started by hand.
+  first:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: &keys   # any key that is not set shows as "Key needed" on the page
+      ADS_API_TOKEN: ${{ secrets.ADS_API_TOKEN }}
+      ASTROMETRY_API_KEY: ${{ secrets.ASTROMETRY_API_KEY }}
+      ATLAS_TOKEN: ${{ secrets.ATLAS_TOKEN }}
+      GEMINI_SESSION: ${{ secrets.GEMINI_SESSION }}
+      HSC_PASSWORD: ${{ secrets.HSC_PASSWORD }}
+      HSC_USER: ${{ secrets.HSC_USER }}
+      LASAIR_TOKEN: ${{ secrets.LASAIR_TOKEN }}
+      MWA_ASVO_API_KEY: ${{ secrets.MWA_ASVO_API_KEY }}
+      RUBIN_RSP_TOKEN: ${{ secrets.RUBIN_RSP_TOKEN }}
+      TNG_API_KEY: ${{ secrets.TNG_API_KEY }}
+      TNS_API_KEY: ${{ secrets.TNS_API_KEY }}
+      TNS_BOT_ID: ${{ secrets.TNS_BOT_ID }}
+      TNS_BOT_NAME: ${{ secrets.TNS_BOT_NAME }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/check.py --raw first.json
+      - uses: actions/upload-artifact@v7
+        with: {name: first, path: first.json}
+
+  # Repeat the failures from two other servers: some cannot reach some sites
+  confirm:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy: {fail-fast: false, matrix: {server: [2, 3]}}
+    env: *keys
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: first}
+      - run: python3 scripts/check.py --failed-in first.json --raw "again${{ matrix.server }}.json"
+      - uses: actions/upload-artifact@v7
+        with: {name: "again${{ matrix.server }}", path: "again${{ matrix.server }}.json"}
+
+  publish:
+    needs: [first, confirm]
+    if: always() && (github.event_name == 'push' || needs.first.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {contents: write, pages: write, id-token: write}
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test the scripts and data files
         run: python3 -m unittest discover tests
-      # A push only rebuilds the page. The services are contacted once a day, or when started by hand.
-      - name: Check every service
+      - uses: actions/download-artifact@v8
         if: github.event_name != 'push'
-        run: python3 scripts/check.py --record
-        env:
-          ADS_API_TOKEN: ${{ secrets.ADS_API_TOKEN }}
-          ASTROMETRY_API_KEY: ${{ secrets.ASTROMETRY_API_KEY }}
-          ATLAS_TOKEN: ${{ secrets.ATLAS_TOKEN }}
-          GEMINI_SESSION: ${{ secrets.GEMINI_SESSION }}
-          HSC_PASSWORD: ${{ secrets.HSC_PASSWORD }}
-          HSC_USER: ${{ secrets.HSC_USER }}
-          LASAIR_TOKEN: ${{ secrets.LASAIR_TOKEN }}
-          MWA_ASVO_API_KEY: ${{ secrets.MWA_ASVO_API_KEY }}
-          RUBIN_RSP_TOKEN: ${{ secrets.RUBIN_RSP_TOKEN }}
-          TNG_API_KEY: ${{ secrets.TNG_API_KEY }}
-          TNS_API_KEY: ${{ secrets.TNS_API_KEY }}
-          TNS_BOT_ID: ${{ secrets.TNS_BOT_ID }}
-          TNS_BOT_NAME: ${{ secrets.TNS_BOT_NAME }}
-      - name: Save the result
+        with: {path: results, merge-multiple: true}
+      - name: Combine and save the results
         if: github.event_name != 'push'
         run: |
+          python3 scripts/check.py --combine results/first.json $(ls results/again*.json 2>/dev/null) --record
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json data/history.json
@@ -43,8 +72,8 @@ jobs:
           git pull --rebase && git push
       - name: Build the page
         run: python3 scripts/build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: {path: site}
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

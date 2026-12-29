@@ -1,11 +1,11 @@
 """Run every check in data/sources.toml and write data/status.json. Python 3.11+ and curl, nothing else.
 
-Usage: python scripts/check.py [source_id ...]    (no ids = check everything)
-       python scripts/check.py --record           (check everything and add today to data/history.json)
+Usage: python scripts/check.py [source_id ...]    (no ids = check everything; --help lists the options)
 
 Each check is one fixed HTTP request with a hard time limit. All run in parallel. Those that fail are
-tried once more, with a longer limit, so one dropped connection is not reported as an outage."""
-import concurrent.futures as cf, datetime as dt, json, os, pathlib, re, subprocess, sys, tempfile, time, tomllib
+tried once more, with a longer limit, so one dropped connection is not reported as an outage.
+The daily Action also repeats the failures from two other servers, because some servers cannot reach some sites."""
+import argparse, concurrent.futures as cf, datetime as dt, json, os, pathlib, re, subprocess, tempfile, time, tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES, STATUS = ROOT/"data"/"sources.toml", ROOT/"data"/"status.json"
@@ -87,32 +87,55 @@ def record(day, results):
     days = (h["days"][:before]+[day])[-KEEP_DAYS:]
     HISTORY.write_text(json.dumps(dict(days=days, checks=out), ensure_ascii=False, indent=1)+"\n", encoding="utf8", newline="\n")
 
-def main(args):
-    ids = [a for a in args if a != "--record"]
-    os.environ.setdefault("LC_ALL", "C.UTF-8")
-    sources = [s for s in load() if not ids or s["id"] in ids]
-    jobs = [(s["id"], c) for s in sources for c in s["checks"]]
+def check_all(sources, only=None):
+    """Run the checks in parallel and return {"source/check": result}. only = keys to run, default all."""
+    jobs = [(f"{s['id']}/{c['n']}", c) for s in sources for c in s["checks"] if only is None or f"{s['id']}/{c['n']}" in only]
+    res, start = {}, time.monotonic()
+    def batch(todo, limits):
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            for (k, _), r in zip(todo, pool.map(lambda j: run(j[1], limits, os.environ), todo)): res[k] = r
+    batch(jobs, FIRST)
+    again = [j for j in jobs if res[j[0]]["state"] == "down"]
+    if again: time.sleep(PAUSE); batch(again, RETRY)
+    print(f"{len(jobs)} checks, {len(again)} tried twice, {time.monotonic()-start:.0f} s")
+    return res
+
+def combine(runs):
+    """Merge results from several servers. Working from any one of them counts as up."""
+    rank = dict(up=0, refused=1, down=2, key_needed=3); out = dict(runs[0])
+    for more in runs[1:]:
+        for k, r in more.items():
+            if k in out and rank[r["state"]] < rank[out[k]["state"]]: out[k] = r
+    return out
+
+def save(res, sources, partial, keep_history):
+    """Write status.json (with the time each check entered its present state) and, if asked, today's log."""
     old = json.loads(STATUS.read_text("utf8")) if STATUS.exists() else {"sources": {}}
-    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"); start = time.monotonic(); res = {}
-    def batch(todo, limits, workers):
-        with cf.ThreadPoolExecutor(workers) as pool:
-            for (sid, c), r in zip(todo, pool.map(lambda j: run(j[1], limits, os.environ), todo)): res[sid, c["n"]] = r
-    batch(jobs, FIRST, WORKERS)
-    again = [(sid, c) for sid, c in jobs if res[sid, c["n"]]["state"] == "down"]
-    if again: time.sleep(PAUSE); batch(again, RETRY, WORKERS)
-    out = dict(old["sources"]) if ids else {}
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"); out = dict(old["sources"]) if partial else {}
     for s in sources:
         before = {c["name"]: c for c in old["sources"].get(s["id"], {}).get("checks", [])}; rows = []
         for c in s["checks"]:
-            r = res[s["id"], c["n"]]; b = before.get(c["n"])
-            since = b["since"] if b and b["state"] == r["state"] else now
-            rows.append(dict(name=c["n"], role=c.get("role", "main"), **r, since=since))
-        out[s["id"]] = dict(state=overall(s["checks"], [res[s["id"], c["n"]] for c in s["checks"]]), checks=rows)
+            r = res[f"{s['id']}/{c['n']}"]; b = before.get(c["n"])
+            rows.append(dict(name=c["n"], role=c.get("role", "main"), **r, since=b["since"] if b and b["state"] == r["state"] else now))
+        out[s["id"]] = dict(state=overall(s["checks"], rows), checks=rows)
     STATUS.write_text(json.dumps(dict(checked=now, sources=out), ensure_ascii=False, indent=1)+"\n", encoding="utf8", newline="\n")
-    if "--record" in args and not ids: record(now[:10], {f"{sid}/{c['n']}": res[sid, c["n"]]["state"] for sid, c in jobs})
-    print(f"{len(jobs)} checks, {len(again)} tried twice, {time.monotonic()-start:.0f} s")
-    for sid, c in jobs:
-        r = res[sid, c["n"]]
-        if r["state"] != "up": print(f"{r['state']:10} {sid:12} {c['n']:28} {r['note']}")
+    if keep_history: record(now[:10], {k: r["state"] for k, r in res.items()})
+    for k, r in res.items():
+        if r["state"] != "up": print(f"{r['state']:10} {k:42} {r['note']}")
 
-if __name__ == "__main__": main(sys.argv[1:])
+def main():
+    p = argparse.ArgumentParser(description="Check the services in data/sources.toml.")
+    p.add_argument("ids", nargs="*", help="only these source ids (default: all)")
+    p.add_argument("--raw", metavar="FILE", help="write bare results here and leave data/ alone")
+    p.add_argument("--failed-in", metavar="FILE", help="with --raw: run only the checks that were not up in this file")
+    p.add_argument("--combine", metavar="FILE", nargs="+", help="contact nothing: merge these bare results into data/")
+    p.add_argument("--record", action="store_true", help="add today to data/history.json")
+    a = p.parse_args(); read = lambda f: json.loads(pathlib.Path(f).read_text("utf8"))
+    sources = [s for s in load() if not a.ids or s["id"] in a.ids]
+    if a.combine: return save(combine([read(f) for f in a.combine]), sources, False, a.record)
+    only = {k for k, r in read(a.failed_in).items() if r["state"] in ("down", "refused")} if a.failed_in else None
+    res = check_all(sources, only)
+    if a.raw: pathlib.Path(a.raw).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf8")
+    else: save(res, sources, bool(a.ids), a.record and not a.ids)
+
+if __name__ == "__main__": main()

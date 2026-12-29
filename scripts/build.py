@@ -81,7 +81,7 @@ def llms(checked, src, sv):
     L = ["# astro-health", "", "> Which astronomy data services are up today, and how to use each one without overloading it. Fixed scripts test every service once a day.", "",
          f"Last check: {checked or 'none yet'}. If that is more than 2 days ago, the status below is out of date.",
          f"Web page: {SITE}", f"Same data as JSON: {SITE}health.json", f"Tables: {SITE}sources.csv and {SITE}surveys.csv", f"Source: {REPO}", "",
-         "The checks run from GitHub's servers. A service that blocks those can still work for you, and the other way round.", "", "## Down now", ""]
+         "The checks run from GitHub's servers. Down means it failed from three of them. A service that blocks those can still work for you, and the other way round.", "", "## Down now", ""]
     down = [(s, [(c, r) for c, r in zip(s["checks"], s["results"]) if r["state"] == "down"]) for s in src.values()]
     for s, bad in sorted((x for x in down if x[1]), key=lambda x: ORDER.index(x[0]["state"])):
         ok = [c for c, r in zip(s["checks"], s["results"]) if r["state"] == "up"]

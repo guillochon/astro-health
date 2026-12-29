@@ -55,6 +55,10 @@ class Judge(unittest.TestCase):
         for want, cs, st in [("up", [m, r], ["up", "up"]), ("mirror", [m, r], ["down", "up"]), ("partial", [m, r], ["up", "down"]), ("down", [m, r], ["down", "down"]), ("up", [m, m], ["up", "key_needed"]),
                              ("key_needed", [m], ["key_needed"]), ("refused", [m], ["refused"]), ("partial", [r, r], ["down", "up"]), ("down", [m, m], ["down", "key_needed"])]:
             with self.subTest(want=want, st=st): self.assertEqual(check.overall(cs, [dict(state=s) for s in st]), want)
+    def test_combine(self):
+        r = lambda s: dict(state=s); first = {"a": r("down"), "b": r("up"), "c": r("refused"), "d": r("key_needed"), "e": r("down")}
+        got = check.combine([first, {"a": r("up"), "c": r("down"), "e": r("down")}, {"a": r("down"), "e": r("refused")}])
+        self.assertEqual({k: v["state"] for k, v in got.items()}, dict(a="up", b="up", c="refused", d="key_needed", e="refused"))
     def test_quote(self): self.assertEqual(check.quote('a"b\\c'), '"a\\"b\\\\c"')
 
 if __name__ == "__main__": unittest.main()
