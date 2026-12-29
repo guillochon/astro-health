@@ -45,6 +45,7 @@ Some checks need a key. Until it is set, the page shows "Key needed". Add keys a
 
 | Secret | Where to get it |
 |---|---|
+| `AAVSO_API_KEY` | AAVSO account settings: the data API token, not a Target Tool key |
 | `ADS_API_TOKEN` | SciX or ADS account settings |
 | `TNS_API_KEY`, `TNS_BOT_ID`, `TNS_BOT_NAME` | A bot on your Transient Name Server account |
 | `ATLAS_TOKEN` | ATLAS forced photometry account |

@@ -765,12 +765,19 @@ name = "AAVSO"
 group = "Variable stars and light curves"
 holds = "Over a century of variable-star observations, the VSX index and APASS photometry"
 url = "https://www.aavso.org/"
-tips = "Look a star up in VSX by name. For the whole index use the VizieR copy, B/vsx. Request large light-curve sets from the data download form."
+tips = "Look a star up in VSX by name. For the whole index use the VizieR copy, B/vsx. For observations use the data API (https://docs.aavso.org/overview-1), with the token from your account settings. The same token can also submit and delete your observations, so keep it private. Request large light-curve sets from the data download form."
+key_help = "API token from your AAVSO account settings"
+limit = "Data API: no more than one request every 10 seconds"
+limit_url = "https://docs.aavso.org/overview-1"
 agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training."
 agents_url = "https://www.aavso.org/robots.txt"
 checks = [
  { n = "VSX", u = "https://vsx.aavso.org/index.php?view=api.object&ident=RR+Lyr&format=json", x = "RR Lyr" },
  { n = "Website", u = "https://www.aavso.org/aavso-international-database-aid", x = "AAVSO" },
+ { n = "API, stars", u = "https://api.aavso.org/v2/api/stars/search/?name=RR+Lyr", x = "(?i)RR Lyr" },
+ { n = "API, observations", keys = ["AAVSO_API_KEY"], header = "Authorization: Token {AAVSO_API_KEY}", u = "https://api.aavso.org/v2/api/observations/photometry/?target=RR+Lyr&band=2", x = '"results"' },
+ { n = "Chart plotter", u = "https://apps.aavso.org/vsp/", x = "(?i)variable star plotter" },
+ { n = "Target Tool", u = "https://targettool.aavso.org/", x = "AAVSO Target Tool" },
 ]
 
 [[source]]

@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env: &keys   # any key that is not set shows as "Key needed" on the page
+      AAVSO_API_KEY: ${{ secrets.AAVSO_API_KEY }}
       ADS_API_TOKEN: ${{ secrets.ADS_API_TOKEN }}
       ASTROMETRY_API_KEY: ${{ secrets.ASTROMETRY_API_KEY }}
       ATLAS_TOKEN: ${{ secrets.ATLAS_TOKEN }}
