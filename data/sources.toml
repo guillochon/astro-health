@@ -635,7 +635,7 @@ limit = "A quota over each 60 seconds, higher for bots than for guests. The repl
 limit_url = "https://www.wis-tns.org/content/tns-getting-started"
 key_help = "Bot ID, bot name and API key from a free TNS account"
 checks = [
- { n = "Website", u = "https://www.wis-tns.org/", x = "(?i)transient name server" },
+ { n = "Website", from = "astrocrash.net", u = "https://www.wis-tns.org/", x = "(?i)transient name server" },
  { n = "API", from = "astrocrash.net", keys = ["TNS_API_KEY", "TNS_BOT_ID", "TNS_BOT_NAME"], header = "User-Agent: tns_marker{\"tns_id\":{TNS_BOT_ID},\"type\":\"bot\",\"name\":\"{TNS_BOT_NAME}\"}", data = "api_key={TNS_API_KEY}&data={\"objname\":\"2011fe\"}", u = "https://www.wis-tns.org/api/get/object", x = "2011fe" },
 ]
 

@@ -58,7 +58,7 @@ Some checks need a key. Until it is set, the page shows "Key needed". Add keys a
 
 ### Checks run from another machine
 
-The Transient Name Server is said to accept API calls only from addresses registered with it, and GitHub's change. A check marked `from = "astrocrash.net"` in `data/sources.toml` therefore runs only on that server, every 6 hours, 15 minutes before the Action. The server publishes the result, never the key, and the Action reads it. A result more than 9 hours old is ignored and the check shows "Can't tell".
+The Transient Name Server is said to accept API calls only from addresses registered with it, and GitHub's change. Its website also refuses GitHub's servers at times. A check marked `from = "astrocrash.net"` in `data/sources.toml` therefore runs only on that server, every 6 hours, 15 minutes before the Action. The server publishes the result, never the key, and the Action reads it. A result more than 9 hours old is ignored and the check shows "Can't tell".
 
 `sh server/install.sh` copies the job there. Run it again after changing `scripts/check.py` or one of those checks. The key goes in `/etc/astro-health/keys.env` on the server, not in GitHub:
 
