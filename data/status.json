@@ -1,0 +1,2368 @@
+{
+ "checked": "2026-12-29T19:11Z",
+ "sources": {
+  "mast": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Portal API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Pan-STARRS catalogue",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Pan-STARRS images",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 11.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "TESScut",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "AWS S3",
+     "role": "copy",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "irsa": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ZTF light curves",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 3.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "AWS S3",
+     "role": "copy",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "heasarc": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Fermi FSSC",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Swift GSFC",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "AWS S3",
+     "role": "copy",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "chandra": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "ChaSeR",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Source catalog TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "esa": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "XMM-Newton",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "INTEGRAL",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Euclid",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Herschel",
+     "role": "main",
+     "state": "down",
+     "note": "Shows a maintenance or outage page",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Planck",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Planetary (PSA)",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.9,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ESASky",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Hipparcos and COSMOS pages",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Hubble copy",
+     "role": "copy",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Webb copy",
+     "role": "copy",
+     "state": "up",
+     "note": "",
+     "seconds": 0.9,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "gaia": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "ESA TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ESA files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ARI Heidelberg",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "AIP Potsdam",
+     "role": "mirror",
+     "state": "down",
+     "note": "HTTP 503",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "eso": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 5.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Science Portal",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 5.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "noirlab": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Archive API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Data Lab TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 5.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "SPARCL",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "gemini": {
+   "state": "key_needed",
+   "checks": [
+    {
+     "name": "JSON API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "koa": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 3.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "neid": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "cadc": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "CADC TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "CANFAR",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "subaru": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "SMOKA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "HSC data release site",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "HSC files",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "darts": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "ssdc": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "AGILE",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "ukssdc": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Data portal",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "lambda": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "erosita": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "Data release 1",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "lco": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "ia2": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TNG portal",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "lapalma": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "ING",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GTC",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "NOT",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "wfau": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "VISTA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "UKIDSS",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "SuperCOSMOS",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "6dFGS",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "svom": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "chinaxray": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Insight-HXMT",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Einstein Probe",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "simbad": {
+   "state": "mirror",
+   "checks": [
+    {
+     "name": "Strasbourg",
+     "role": "main",
+     "state": "down",
+     "note": "HTTP 404",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Strasbourg TAP",
+     "role": "main",
+     "state": "down",
+     "note": "HTTP 404",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Harvard",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Cape Town (IDIA)",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 2.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Cape Town TAP",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "vizier": {
+   "state": "mirror",
+   "checks": [
+    {
+     "name": "Strasbourg",
+     "role": "main",
+     "state": "down",
+     "note": "HTTP 404",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Strasbourg TAP",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Strasbourg files",
+     "role": "main",
+     "state": "down",
+     "note": "HTTP 404",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Harvard",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 2.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Tokyo (NAOJ)",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Pune (IUCAA)",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Beijing (NAOC)",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Moscow (INASAN)",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Cape Town (IDIA)",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.8,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "sesame": {
+   "state": "mirror",
+   "checks": [
+    {
+     "name": "Strasbourg",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Harvard",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Beijing",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 4.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Cape Town",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "xmatch": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "API",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "hips": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "Strasbourg 1",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "hips2fits",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "MOCServer",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Strasbourg 2",
+     "role": "mirror",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ESA",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Beijing",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "IRSA",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "ned": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Object lookup",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "scix": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "SciX site",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ADS site",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "arxiv": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "export.arxiv.org",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "voregistry": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "GAVO",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 4.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ESA",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Paris",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "svo": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Filter profiles",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "CARMENES",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "lines": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "NIST",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "VALD",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "wds": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "tevcat": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "sdss": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "SkyServer SQL",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "CasJobs",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files mirror",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "desi": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "AWS S3",
+     "role": "copy",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "legacy": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Viewer",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files at NERSC",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "des": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Release site",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "skymapper": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "rubin": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "Portal",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "lamost": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "DR10",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.7,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "datacentral": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.9,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GALAH files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GALAH site",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "rave": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "tng": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "tns": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "gcn": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Circulars",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "gw": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "GWOSC",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GraceDB",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "alerce": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "ZTF API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "fink": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "ZTF API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "antares": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "lasair": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ZTF API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "atlas": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "wiserep": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "snsets": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "CSP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "CfA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "JLA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Union",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Berkeley (LOSS)",
+     "role": "main",
+     "state": "down",
+     "note": "Connection refused",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "grbsites": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Konus-Wind",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "HETE-2",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "aavso": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "VSX",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "asassn": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Sky Patrol 1",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Sky Patrol 2",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "ogle": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Variable stars",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Files",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Microlensing alerts",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ASAS",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "crts": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "macho": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "plates": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "DASCH",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "StarGlass",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "APPLAUSE TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "observers": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "AFOEV",
+     "role": "main",
+     "state": "down",
+     "note": "HTTP 404",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "BAA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "VSOLJ",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "BAV",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 4.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "CBA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Kraków",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Konkoly",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "uwsdss": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Stripe 82",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "KAIT",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "exoarchive": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Bulk downloads",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "exofop": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 10.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "exoeu": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "dace": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "transits": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "ExoClock",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "ETD",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "HATNet",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "HATSouth",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "ohp": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "ELODIE",
+     "role": "main",
+     "state": "down",
+     "note": "Says it is temporarily unavailable (HTTP 403)",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "PolarBase",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "nrao": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "down",
+     "note": "Shows a maintenance or outage page",
+     "seconds": 2.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Portal",
+     "role": "main",
+     "state": "down",
+     "note": "Shows a maintenance or outage page",
+     "seconds": 2.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "alma": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "Europe (ESO)",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "North America (NRAO)",
+     "role": "mirror",
+     "state": "down",
+     "note": "Shows a maintenance or outage page",
+     "seconds": 2.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "East Asia (NAOJ)",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "csiro": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Data Access Portal",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "CASDA TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Pulsar catalogue",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Telescope archive (ATOA)",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "HIPASS",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 3.6,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "astron": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "VO TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Data Explorer",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "LOFAR archive",
+     "role": "main",
+     "state": "down",
+     "note": "Shows a maintenance or outage page",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "LOFAR surveys",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "mwa": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "TAP",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.9,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GLEAM",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Job API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "meerkat": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "SARAO archive",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.9,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Pulsar portal",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "gmrt": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "down",
+     "note": "Bad security certificate",
+     "seconds": 3.8,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "fast": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "FAST",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 3.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GPPS",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 2.3,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "frb": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "CHIME/FRB",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.7,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "DSA-110",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "pulsarsites": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "NANOGrav",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Jodrell Bank glitches",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "radiosites": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "ALFALFA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "VAST",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "WALLABY",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "BeSSeL",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "VERA",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "jpl": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Horizons API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Small-Body Database",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.3,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "mpc": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "imcce": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Miriade",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "SsODNet",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "pds": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Registry API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "iers": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "IERS data centre",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Paris",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "US Naval Observatory",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 1.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "astropydata": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "Main",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "Mirror",
+     "role": "mirror",
+     "state": "up",
+     "note": "",
+     "seconds": 0.1,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "sun": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "JSOC",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GONG",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "VSO",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "seismo": {
+   "state": "partial",
+   "checks": [
+    {
+     "name": "BiSON",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "SONG",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.5,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "astrometry": {
+   "state": "down",
+   "checks": [
+    {
+     "name": "Website",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "API",
+     "role": "main",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "zenodo": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "API",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "dataverse": {
+   "state": "refused",
+   "checks": [
+    {
+     "name": "API",
+     "role": "main",
+     "state": "refused",
+     "note": "Answers, but refuses this checker (HTTP 403)",
+     "seconds": 0.0,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  },
+  "githost": {
+   "state": "up",
+   "checks": [
+    {
+     "name": "GitHub",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.4,
+     "since": "2026-12-29T19:11Z"
+    },
+    {
+     "name": "GitLab",
+     "role": "main",
+     "state": "up",
+     "note": "",
+     "seconds": 0.2,
+     "since": "2026-12-29T19:11Z"
+    }
+   ]
+  }
+ }
+}
