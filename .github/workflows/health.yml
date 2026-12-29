@@ -22,6 +22,7 @@ jobs:
       HSC_PASSWORD: ${{ secrets.HSC_PASSWORD }}
       HSC_USER: ${{ secrets.HSC_USER }}
       LASAIR_TOKEN: ${{ secrets.LASAIR_TOKEN }}
+      LASAIR_ZTF_TOKEN: ${{ secrets.LASAIR_ZTF_TOKEN }}
       MWA_ASVO_API_KEY: ${{ secrets.MWA_ASVO_API_KEY }}
       RUBIN_RSP_TOKEN: ${{ secrets.RUBIN_RSP_TOKEN }}
       TNG_API_KEY: ${{ secrets.TNG_API_KEY }}

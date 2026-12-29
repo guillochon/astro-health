@@ -49,6 +49,7 @@ Some checks need a key. Until it is set, the page shows "Key needed". Add keys a
 | `ADS_API_TOKEN` | SciX or ADS account settings |
 | `ATLAS_TOKEN` | ATLAS forced photometry account |
 | `LASAIR_TOKEN` | Lasair for Rubin (lasair.lsst.ac.uk) profile page, not the ZTF site |
+| `LASAIR_ZTF_TOKEN` | Lasair for ZTF (lasair-ztf.lsst.ac.uk) profile page |
 | `RUBIN_RSP_TOKEN` | Rubin Science Platform. Needs data rights. |
 | `GAIA_AIP_TOKEN` | Gaia@AIP: user name menu, then API Token. Only the token, without the word "Token" |
 | `GEMINI_SESSION` | The `gemini_archive_session` cookie of a Gemini archive login |
