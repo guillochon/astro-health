@@ -1,13 +1,13 @@
-name: Daily health check
+name: Health check
 on:
-  schedule: [{cron: "17 6 * * *"}]   # once a day, 06:17 UTC
+  schedule: [{cron: "17 */6 * * *"}]   # every 6 hours
   workflow_dispatch:
   push:
     branches: [main]
 concurrency: {group: health, cancel-in-progress: false}
 permissions: {contents: read}
 jobs:
-  # A push only rebuilds the page. The services are contacted once a day, or when started by hand.
+  # A push only rebuilds the page. The services are contacted every 6 hours, or when started by hand.
   first:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
@@ -68,7 +68,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json data/history.json
-          git commit -m "Health check $(date -u +%F)"
+          git commit -m "Health check $(date -u +'%F %H:%M')"
           git pull --rebase && git push
       - name: Build the page
         run: python3 scripts/build.py

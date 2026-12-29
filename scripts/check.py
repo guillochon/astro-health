@@ -4,13 +4,13 @@ Usage: python scripts/check.py [source_id ...]    (no ids = check everything; --
 
 Each check is one fixed HTTP request with a hard time limit. All run in parallel. Those that fail are
 tried once more, with a longer limit, so one dropped connection is not reported as an outage.
-The daily Action also repeats the failures from two other servers, because some servers cannot reach some sites."""
+The scheduled Action also repeats the failures from two other servers, because some servers cannot reach some sites."""
 import argparse, concurrent.futures as cf, datetime as dt, json, os, pathlib, re, subprocess, tempfile, time, tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES, STATUS = ROOT/"data"/"sources.toml", ROOT/"data"/"status.json"
-HISTORY, KEEP_DAYS = ROOT/"data"/"history.json", 730
-AGENT = "astro-health/1.0 (daily availability check)"
+HISTORY, KEEP_RUNS = ROOT/"data"/"history.json", 1460   # a year at 4 runs a day
+AGENT = "astro-health/1.0 (availability check)"
 WORKERS, FIRST, RETRY, PAUSE = 40, (7, 12), (10, 20), 3   # (connect, total) seconds
 KEEP = 200_000   # bytes of the reply that are searched
 # Pages that say "we are down" but answer 200
@@ -79,13 +79,12 @@ def overall(checks, results):
 def load():
     return tomllib.loads(SOURCES.read_text("utf8"))["source"]
 
-def record(day, results):
-    """Add one letter per check for this day: U up, D down, - not known. A second run on the same day replaces the first."""
-    h = json.loads(HISTORY.read_text("utf8")) if HISTORY.exists() else {"days": [], "checks": {}}
-    again = bool(h["days"]) and h["days"][-1] == day; before = len(h["days"])-again
-    out = {k: (h["checks"].get(k, "")[:before].rjust(before, "-")+dict(up="U", down="D").get(st, "-"))[-KEEP_DAYS:] for k, st in results.items()}
-    days = (h["days"][:before]+[day])[-KEEP_DAYS:]
-    HISTORY.write_text(json.dumps(dict(days=days, checks=out), ensure_ascii=False, indent=1)+"\n", encoding="utf8", newline="\n")
+def record(when, results):
+    """Add one letter per check for this run: U up, D down, - not known."""
+    h = json.loads(HISTORY.read_text("utf8")) if HISTORY.exists() else {"runs": [], "checks": {}}
+    n = len(h["runs"])
+    out = {k: (h["checks"].get(k, "").rjust(n, "-")+dict(up="U", down="D").get(st, "-"))[-KEEP_RUNS:] for k, st in results.items()}
+    HISTORY.write_text(json.dumps(dict(runs=(h["runs"]+[when])[-KEEP_RUNS:], checks=out), ensure_ascii=False, indent=1)+"\n", encoding="utf8", newline="\n")
 
 def check_all(sources, only=None):
     """Run the checks in parallel and return {"source/check": result}. only = keys to run, default all."""
@@ -109,7 +108,7 @@ def combine(runs):
     return out
 
 def save(res, sources, partial, keep_history):
-    """Write status.json (with the time each check entered its present state) and, if asked, today's log."""
+    """Write status.json (with the time each check entered its present state) and, if asked, the log."""
     old = json.loads(STATUS.read_text("utf8")) if STATUS.exists() else {"sources": {}}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"); out = dict(old["sources"]) if partial else {}
     for s in sources:
@@ -119,7 +118,7 @@ def save(res, sources, partial, keep_history):
             rows.append(dict(name=c["n"], role=c.get("role", "main"), **r, since=b["since"] if b and b["state"] == r["state"] else now))
         out[s["id"]] = dict(state=overall(s["checks"], rows), checks=rows)
     STATUS.write_text(json.dumps(dict(checked=now, sources=out), ensure_ascii=False, indent=1)+"\n", encoding="utf8", newline="\n")
-    if keep_history: record(now[:10], {k: r["state"] for k, r in res.items()})
+    if keep_history: record(now, {k: r["state"] for k, r in res.items()})
     for k, r in res.items():
         if r["state"] != "up": print(f"{r['state']:10} {k:42} {r['note']}")
 
@@ -129,7 +128,7 @@ def main():
     p.add_argument("--raw", metavar="FILE", help="write bare results here and leave data/ alone")
     p.add_argument("--failed-in", metavar="FILE", help="with --raw: run only the checks that were not up in this file")
     p.add_argument("--combine", metavar="FILE", nargs="+", help="contact nothing: merge these bare results into data/")
-    p.add_argument("--record", action="store_true", help="add today to data/history.json")
+    p.add_argument("--record", action="store_true", help="add this run to data/history.json")
     a = p.parse_args(); read = lambda f: json.loads(pathlib.Path(f).read_text("utf8"))
     sources = [s for s in load() if not a.ids or s["id"] in a.ids]
     if a.combine: return save(combine([read(f) for f in a.combine]), sources, False, a.record)

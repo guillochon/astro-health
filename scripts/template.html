@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>astro-health: which astronomy data services are up</title>
-<meta name="description" content="Daily health checks of {{NSRC}} astronomy data sources and their mirrors, and where to find the data of {{NSV}} surveys.">
+<meta name="description" content="Regular health checks of {{NSRC}} astronomy data sources and their mirrors, and where to find the data of {{NSV}} surveys.">
 <link rel="canonical" href="{{SITE}}">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain text for agents">
 <link rel="alternate" type="application/json" href="health.json" title="JSON">
@@ -51,7 +51,7 @@ footer{margin:3rem 0;color:var(--mute);font-size:.9rem}
 <header class="w">
 <h1>astro-health</h1>
 <p>Which astronomy data services are up, where each survey keeps its data, and how to use each service without overloading it.</p>
-<p>Last checked {{WHEN}}. {{NUP}} of {{NSRC}} sources are fully up. <span id="old" hidden>This check is more than two days old, so the status below may be wrong.</span></p>
+<p>Last checked {{WHEN}}. {{NUP}} of {{NSRC}} sources are fully up. <span id="old" hidden>This check is more than a day old, so the status below may be wrong.</span></p>
 <ul class="files"><li><a href="llms.txt">Text file for agents</a></li><li><a href="health.json">JSON</a></li><li><a href="sources.csv">Sources CSV</a></li><li><a href="surveys.csv">Surveys CSV</a></li><li><a href="{{REPO}}">Source on GitHub</a></li></ul>
 </header>
 <main class="w">
@@ -75,13 +75,13 @@ footer{margin:3rem 0;color:var(--mute);font-size:.9rem}
 <dt><span class="s refused">Can't tell</span></dt><dd>The server answers but refuses automated checks. It may work in your browser.</dd>
 <dt><span class="s key_needed">Key needed</span></dt><dd>The check needs an API key that is not set yet.</dd></dl>
 <h2>Reliability</h2>
-<p>Every daily check is logged. The score is the percentage of checks of the main service that passed over the last 90 days. A down event is a check going from working to down. A source is called fragile if it scores below 95%, or has 3 or more down events for each check. No score is shown until there are 14 days of data. Records began on December 29, 2026.</p>
+<p>Every check is logged. The score is the percentage of checks of the main service that passed over the last 90 days. A down event is a check going from working to down. A source is called fragile if it scores below 95%, or has 5 or more down events for each check. No score is shown until there are 14 days of data, which is 56 checks. Records began on December 29, 2026.</p>
 <h2>Limits of these checks</h2>
-<p>Checks run once a day from GitHub's servers, so a result can differ from what you see on your own network. Each check asks for one small, known item. It does not test every feature of a service.</p>
+<p>Checks run every 6 hours from GitHub's servers, so a result can differ from what you see on your own network. Each check asks for one small, known item. It does not test every feature of a service.</p>
 </main>
-<footer class="w"><p>The survey list began as a draft by an AI agent. The daily checks use fixed scripts and no AI. <a href="{{REPO}}/issues">Report an error or a missing service on GitHub</a>.</p></footer>
+<footer class="w"><p>The survey list began as a draft by an AI agent. The checks use fixed scripts and no AI. <a href="{{REPO}}/issues">Report an error or a missing service on GitHub</a>.</p></footer>
 <script>
-(()=>{const t=document.querySelector('time');if(t&&Date.now()-Date.parse(t.dateTime)>1728e5)document.getElementById('old').hidden=false;
+(()=>{const t=document.querySelector('time');if(t&&Date.now()-Date.parse(t.dateTime)>864e5)document.getElementById('old').hidden=false;
 document.querySelectorAll('.bar').forEach(bar=>{const tb=document.getElementById(bar.dataset.t),rows=[...tb.querySelectorAll('[data-s]')],gs=[...tb.querySelectorAll('.g')],q=bar.querySelector('input'),bs=[...bar.querySelectorAll('button')],out=bar.querySelector('.count');let st='';
 const f=()=>{const s=q.value.trim().toLowerCase();let n=0;rows.forEach(r=>{const m=(!st||r.dataset.s===st)&&(!s||(r.textContent+' '+(r.dataset.k||'')).toLowerCase().includes(s));r.hidden=!m;n+=m});
 gs.forEach(g=>{let x=g.nextElementSibling,any=false;while(x&&!x.classList.contains('g')){any=any||!x.hidden;x=x.nextElementSibling}g.hidden=!any});out.textContent=s||st?(n?n+' of '+rows.length+' shown':'Nothing matches'):''};

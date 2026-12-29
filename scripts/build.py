@@ -9,7 +9,7 @@ e = lambda s: html.escape(str(s), quote=True)
 LABEL = dict(up="Up", partial="Partly down", mirror="Mirror only", down="Down", refused="Can't tell", key_needed="Key needed", unchecked="Not checked yet", none="Not checked")
 ORDER = ["down", "mirror", "partial", "refused", "key_needed", "unchecked", "up"]
 ACCESS = dict(data="Public data", login="Account needed", info="Project page", paper="Paper")
-WINDOW, ENOUGH, STEADY, SOME = 90, 14, 99, 95   # days scored, days needed for a score, and the score bands
+WINDOW, ENOUGH, STEADY, SOME, MANY = 360, 56, 99, 95, 5   # checks scored (90 days at 4 a day), checks needed (14 days), score bands, down events that make a service fragile
 RULES = ["If a service's own notice for agents is stricter than these rules, follow the notice.",
  "Look at \"Down now\" before you start. If a service is down, use a mirror that is up or tell the user. Do not keep retrying it.",
  "Send one request at a time to each service, and leave at least one second between requests, unless its entry gives another limit.",
@@ -37,18 +37,18 @@ def survey_state(row, src):
     return "mirror" if st == "down" and s["state"] == "mirror" else st
 
 def reliability(logs):
-    """Score a list of daily logs (U up, D down, - unknown) over the last 90 days.
+    """Score a list of logs (U up, D down, - unknown; one letter each 6 hours) over the last 90 days.
     score = percentage of known results that were up. events = times a check went from not down to down."""
-    logs = [l[-WINDOW:] for l in logs]; known = sum(len(l)-l.count("-") for l in logs); days = max([len(l.strip("-")) for l in logs], default=0)
+    logs = [l[-WINDOW:] for l in logs]; known = sum(len(l)-l.count("-") for l in logs); runs = max([len(l.strip("-")) for l in logs], default=0)
     events = sum(b == "D" and a != "D" for l in logs for a, b in zip("U"+l.replace("-", ""), l.replace("-", "")))
     score = round(100*sum(l.count("U") for l in logs)/known, 1) if known else None
-    enough = days >= ENOUGH and known > 0
-    band = "unknown" if not enough else "fragile" if score < SOME or events >= 3*len(logs) else "steady" if score >= STEADY else "mostly steady"
-    return dict(band=band, score=score if enough else None, down_events=events, days=days)
+    enough = runs >= ENOUGH and known > 0
+    band = "unknown" if not enough else "fragile" if score < SOME or events >= MANY*len(logs) else "steady" if score >= STEADY else "mostly steady"
+    return dict(band=band, score=score if enough else None, down_events=events, runs=runs)
 
 def said(r):
-    if r["band"] == "unknown": return f"Reliability: not enough data yet ({r['days']} of {ENOUGH} days)"
-    return f"Reliability {r['score']:g}% ({r['band']}), {r['down_events']} down event{'' if r['down_events'] == 1 else 's'} in {r['days']} days"
+    if r["band"] == "unknown": return f"Reliability: not enough data yet ({r['runs']} of {ENOUGH} checks)"
+    return f"Reliability {r['score']:g}% ({r['band']}), {r['down_events']} down event{'' if r['down_events'] == 1 else 's'} in {r['runs']} checks"
 
 def gather():
     hist = json.loads((ROOT/"data"/"history.json").read_text("utf8"))["checks"] if (ROOT/"data"/"history.json").exists() else {}
@@ -78,8 +78,8 @@ def detail(r, checked):
 def limit(s): return f"{s['limit']} ({s['limit_url']})" if "limit" in s else ""
 
 def llms(checked, src, sv):
-    L = ["# astro-health", "", "> Which astronomy data services are up today, and how to use each one without overloading it. Fixed scripts test every service once a day.", "",
-         f"Last check: {checked or 'none yet'}. If that is more than 2 days ago, the status below is out of date.",
+    L = ["# astro-health", "", "> Which astronomy data services are up today, and how to use each one without overloading it. Fixed scripts test every service every 6 hours.", "",
+         f"Last check: {checked or 'none yet'}. If that is more than a day ago, the status below is out of date.",
          f"Web page: {SITE}", f"Same data as JSON: {SITE}health.json", f"Tables: {SITE}sources.csv and {SITE}surveys.csv", f"Source: {REPO}", "",
          "The checks run from GitHub's servers. Down means it failed from three of them. A service that blocks those can still work for you, and the other way round.", "", "## Down now", ""]
     down = [(s, [(c, r) for c, r in zip(s["checks"], s["results"]) if r["state"] == "down"]) for s in src.values()]
@@ -90,8 +90,8 @@ def llms(checked, src, sv):
                  (" Working: " + "; ".join(f"{c['n']} ({urlparse(c['u']).hostname})" for c in ok) + "." if ok else "") + (f" Service's own status page: {s['status_url']}" if "status_url" in s else ""))
     if not any(b for _, b in down): L.append("- Nothing is known to be down.")
     weak = sorted((s for s in src.values() if s["rel"]["band"] == "fragile"), key=lambda s: s["rel"]["score"])
-    L += ["", "## Fragile services", "", f"The score is the percentage of daily checks of the main service that passed over the last {WINDOW} days. Fragile means below {SOME}%, or 3 or more down events for each check. "
-          f"A service needs {ENOUGH} days of data to get a score. For a fragile service, save results as you go, make each step safe to repeat, and have a mirror or another source ready.", ""]
+    L += ["", "## Fragile services", "", f"The score is the percentage of 6-hourly checks of the main service that passed over the last 90 days. Fragile means below {SOME}%, or {MANY} or more down events for each check. "
+          f"A service needs {ENOUGH} checks (14 days) to get a score. For a fragile service, save results as you go, make each step safe to repeat, and have a mirror or another source ready.", ""]
     L += [f"- {s['name']}: {said(s['rel'])}" for s in weak] or ["- None so far." if any(s["rel"]["band"] != "unknown" for s in src.values()) else "- Not enough data yet. Records began on December 29, 2026."]
     unk = [f"- {s['name']}, {c['n']}: {r['note']}" for s in src.values() for c, r in zip(s["checks"], s["results"]) if r["state"] in ("refused", "key_needed")]
     L += ["", "## Status not known", ""] + (unk or ["- None."]) + ["", "## Rules for every service", ""] + [f"- {r}" for r in RULES] + ["", "## Best practice for each service", ""]
@@ -146,8 +146,8 @@ def main():
                 limit_source=s.get("limit_url"), agent_notice=s.get("agents"), agent_notice_source=s.get("agents_url"), reliability=s["rel"], key_needed_for_check=s["keys"], surveys=s["surveys"],
                 checks=[dict(name=c["n"], role=c.get("role", "main"), url=c["u"], **{k: r[k] for k in ("state", "note", "seconds", "since")}, reliability=v) for c, r, v in zip(s["checks"], s["results"], s["rels"])]) for s in src.values()]
     W("health.json", json.dumps(dict(title="astro-health", url=SITE, checked=checked, states=LABEL, rules=RULES, sources=pub, surveys=sv), ensure_ascii=False, indent=1)+"\n")
-    W("sources.csv", table(["id", "name", "state", "url", "holds", "published_limit", "limit_source", "best_practice", "agent_notice", "agent_notice_source", "reliability_score", "down_events", "days_recorded"],
-                           [dict(p, reliability_score=p["reliability"]["score"], down_events=p["reliability"]["down_events"], days_recorded=p["reliability"]["days"]) for p in pub]))
+    W("sources.csv", table(["id", "name", "state", "url", "holds", "published_limit", "limit_source", "best_practice", "agent_notice", "agent_notice_source", "reliability_score", "down_events", "checks_recorded"],
+                           [dict(p, reliability_score=p["reliability"]["score"], down_events=p["reliability"]["down_events"], checks_recorded=p["reliability"]["runs"]) for p in pub]))
     W("surveys.csv", table(["name", "access", "url", "label", "source", "state"], sv))
     W("llms.txt", llms(checked, src, sv)); W("index.html", page(checked, src, sv))
     print(len(src), "sources,", len(sv), "surveys, checked", checked or "never")

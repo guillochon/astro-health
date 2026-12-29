@@ -29,17 +29,18 @@ class Data(unittest.TestCase):
 
 class Reliability(unittest.TestCase):
     def test_score(self):
-        for logs, band, score, events in [(["U"*13], "unknown", None, 0), (["U"*14], "steady", 100, 0), (["U"*15+"DD"+"U"*3], "fragile", 90, 1), (["U"*49+"D"], "mostly steady", 98, 1),
-                                          (["D"*20], "fragile", 0, 1), (["U"*30+"DUDUD"+"U"*55], "fragile", 96.7, 3), (["U"*7+"-"*3+"U"*7], "steady", 100, 0), (["U"*7+"D-D"+"U"*90], "steady", 100, 0),
-                                          (["U"*20, "D"*20], "fragile", 50, 1), (["-"*20], "unknown", None, 0), ([], "unknown", None, 0)]:
+        U = "U"
+        for logs, band, score, events in [([U*55], "unknown", None, 0), ([U*56], "steady", 100, 0), ([U*70+"D"*10+U*20], "fragile", 90, 1), ([U*98+"DD"], "mostly steady", 98, 1), (["D"*60], "fragile", 0, 1),
+                                          ([U*300+"DU"*5+U*50], "fragile", 98.6, 5), ([U*30+"-"*3+U*30], "steady", 100, 0), ([U*100+"D-D"+U*200], "steady", 99.3, 1), (["D"*500+U*360], "steady", 100, 0),
+                                          ([U*60, "D"*60], "fragile", 50, 1), (["-"*60], "unknown", None, 0), ([], "unknown", None, 0)]:
             with self.subTest(logs=logs): r = build.reliability(logs); self.assertEqual((r["band"], r["score"], r["down_events"]), (band, score, events))
     def test_record(self):
         old = check.HISTORY
         with tempfile.TemporaryDirectory() as d:
             check.HISTORY = pathlib.Path(d)/"h.json"
             try:
-                check.record("2027-01-01", {"a/x": "up"}); check.record("2027-01-02", {"a/x": "down", "b/y": "up"}); check.record("2027-01-02", {"a/x": "up", "b/y": "key_needed"})
-                h = json.loads(check.HISTORY.read_text("utf8")); self.assertEqual(h, {"days": ["2027-01-01", "2027-01-02"], "checks": {"a/x": "UU", "b/y": "--"}})
+                check.record("t1", {"a/x": "up"}); check.record("t2", {"a/x": "down", "b/y": "up"}); check.record("t3", {"a/x": "up", "b/y": "key_needed"})
+                h = json.loads(check.HISTORY.read_text("utf8")); self.assertEqual(h, {"runs": ["t1", "t2", "t3"], "checks": {"a/x": "UDU", "b/y": "-U-"}})
             finally: check.HISTORY = old
 
 class Judge(unittest.TestCase):

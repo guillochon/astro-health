@@ -8,7 +8,7 @@ Which astronomy data services are up today, where each survey keeps its data, an
 
 ## How it works
 
-A GitHub Action runs once a day. It sends each service one or more small fixed requests, all in parallel, and looks for known text in the reply. A failed check is tried once more, then again from two other GitHub servers, because some of them cannot reach some sites. A service counts as down only if all three fail. The whole run takes a few minutes. No AI is used.
+A GitHub Action runs every 6 hours. It sends each service one or more small fixed requests, all in parallel, and looks for known text in the reply. A failed check is tried once more, then again from two other GitHub servers, because some of them cannot reach some sites. A service counts as down only if all three fail. The whole run takes a few minutes. No AI is used.
 
 A push only rebuilds the page. To check the services at once, start the workflow by hand from the Actions tab.
 
@@ -19,7 +19,7 @@ A push only rebuilds the page. To check the services at once, start the workflow
 | `data/sources.toml` | Every source: its checks, mirrors, published limits and best practice. Edit this to add a service. |
 | `data/surveys.tsv` | Every survey: name, access, URL, label, and the `id` of its source |
 | `data/status.json` | Result of the last check. Written by the Action. |
-| `data/history.json` | One letter per check per day (U up, D down, - not known), used for the reliability score. Written by the Action. |
+| `data/history.json` | One letter per check per run (U up, D down, - not known), used for the reliability score. Written by the Action. |
 | `scripts/check.py` | Runs the checks |
 | `scripts/build.py`, `scripts/template.html` | Build the page, `llms.txt`, JSON and CSV into `site/` |
 
@@ -33,7 +33,7 @@ Needs Python 3.11 or later and curl.
 
 ## Reliability score
 
-The percentage of checks of the main service that passed over the last 90 days, with the number of times one went down. A source is "fragile" below 95%, or with 3 or more down events for each check. It needs 14 days of data first. The numbers are set at the top of `scripts/build.py`.
+The percentage of checks of the main service that passed over the last 90 days, with the number of times one went down. A source is "fragile" below 95%, or with 5 or more down events for each check. It needs 14 days of data (56 checks) first. The numbers are set at the top of `scripts/build.py`.
 
 ## Notices for agents
 
