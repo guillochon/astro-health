@@ -18,7 +18,7 @@ jobs:
       # A push only rebuilds the page. The services are contacted once a day, or when started by hand.
       - name: Check every service
         if: github.event_name != 'push'
-        run: python3 scripts/check.py
+        run: python3 scripts/check.py --record
         env:
           ADS_API_TOKEN: ${{ secrets.ADS_API_TOKEN }}
           ASTROMETRY_API_KEY: ${{ secrets.ASTROMETRY_API_KEY }}
@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/status.json
+          git add data/status.json data/history.json
           git commit -m "Health check $(date -u +%F)"
           git pull --rebase && git push
       - name: Build the page

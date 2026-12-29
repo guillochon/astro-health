@@ -19,6 +19,7 @@ A push only rebuilds the page. To check the services at once, start the workflow
 | `data/sources.toml` | Every source: its checks, mirrors, published limits and best practice. Edit this to add a service. |
 | `data/surveys.tsv` | Every survey: name, access, URL, label, and the `id` of its source |
 | `data/status.json` | Result of the last check. Written by the Action. |
+| `data/history.json` | One letter per check per day (U up, D down, - not known), used for the reliability score. Written by the Action. |
 | `scripts/check.py` | Runs the checks |
 | `scripts/build.py`, `scripts/template.html` | Build the page, `llms.txt`, JSON and CSV into `site/` |
 
@@ -29,6 +30,14 @@ Needs Python 3.11 or later and curl.
     python -m unittest discover tests
     python scripts/check.py          # all services; add ids to check only some: check.py mast gaia
     python scripts/build.py
+
+## Reliability score
+
+The percentage of checks of the main service that passed over the last 90 days, with the number of times one went down. A source is "fragile" below 95%, or with 3 or more down events for each check. It needs 14 days of data first. The numbers are set at the top of `scripts/build.py`.
+
+## Notices for agents
+
+Some services publish rules for AI agents or robots. The `agents` field in `data/sources.toml` sums these up in our words, with a link. They were read by hand on 2026-12-29 and are not updated automatically.
 
 ## API keys
 

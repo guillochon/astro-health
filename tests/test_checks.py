@@ -1,5 +1,5 @@
 """Offline tests: the data files are well formed and replies are judged correctly. Run: python -m unittest discover tests"""
-import csv, pathlib, re, sys, unittest
+import json, pathlib, re, sys, tempfile, unittest
 from urllib.parse import urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT/"scripts"))
 import check, build
@@ -10,7 +10,7 @@ class Data(unittest.TestCase):
         for s in src:
             with self.subTest(s["id"]):
                 for k in ("name", "group", "holds", "url", "tips"): self.assertTrue(s[k])
-                self.assertEqual("limit" in s, "limit_url" in s)
+                self.assertEqual("limit" in s, "limit_url" in s); self.assertEqual("agents" in s, "agents_url" in s)
                 self.assertEqual(any("keys" in c for c in s["checks"]), "key_help" in s)
                 self.assertEqual(len(s["checks"]), len({c["n"] for c in s["checks"]}))
                 for c in s["checks"]:
@@ -26,6 +26,21 @@ class Data(unittest.TestCase):
     def test_workflow_passes_every_key(self):
         text = (ROOT/".github/workflows/health.yml").read_text("utf8")
         for k in {k for s in check.load() for c in s["checks"] for k in c.get("keys", [])}: self.assertIn(f"{k}: ${{{{ secrets.{k} }}}}", text)
+
+class Reliability(unittest.TestCase):
+    def test_score(self):
+        for logs, band, score, events in [(["U"*13], "unknown", None, 0), (["U"*14], "steady", 100, 0), (["U"*15+"DD"+"U"*3], "fragile", 90, 1), (["U"*49+"D"], "mostly steady", 98, 1),
+                                          (["D"*20], "fragile", 0, 1), (["U"*30+"DUDUD"+"U"*55], "fragile", 96.7, 3), (["U"*7+"-"*3+"U"*7], "steady", 100, 0), (["U"*7+"D-D"+"U"*90], "steady", 100, 0),
+                                          (["U"*20, "D"*20], "fragile", 50, 1), (["-"*20], "unknown", None, 0), ([], "unknown", None, 0)]:
+            with self.subTest(logs=logs): r = build.reliability(logs); self.assertEqual((r["band"], r["score"], r["down_events"]), (band, score, events))
+    def test_record(self):
+        old = check.HISTORY
+        with tempfile.TemporaryDirectory() as d:
+            check.HISTORY = pathlib.Path(d)/"h.json"
+            try:
+                check.record("2027-01-01", {"a/x": "up"}); check.record("2027-01-02", {"a/x": "down", "b/y": "up"}); check.record("2027-01-02", {"a/x": "up", "b/y": "key_needed"})
+                h = json.loads(check.HISTORY.read_text("utf8")); self.assertEqual(h, {"days": ["2027-01-01", "2027-01-02"], "checks": {"a/x": "UU", "b/y": "--"}})
+            finally: check.HISTORY = old
 
 class Judge(unittest.TestCase):
     c = dict(n="t", u="https://x.org", x="hello"); k = dict(c, keys=["K_X"])

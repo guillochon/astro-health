@@ -9,7 +9,9 @@ e = lambda s: html.escape(str(s), quote=True)
 LABEL = dict(up="Up", partial="Partly down", mirror="Mirror only", down="Down", refused="Can't tell", key_needed="Key needed", unchecked="Not checked yet", none="Not checked")
 ORDER = ["down", "mirror", "partial", "refused", "key_needed", "unchecked", "up"]
 ACCESS = dict(data="Public data", login="Account needed", info="Project page", paper="Paper")
-RULES = ["Look at \"Down now\" before you start. If a service is down, use a mirror that is up or tell the user. Do not keep retrying it.",
+WINDOW, ENOUGH, STEADY, SOME = 90, 14, 99, 95   # days scored, days needed for a score, and the score bands
+RULES = ["If a service's own notice for agents is stricter than these rules, follow the notice.",
+ "Look at \"Down now\" before you start. If a service is down, use a mirror that is up or tell the user. Do not keep retrying it.",
  "Send one request at a time to each service, and leave at least one second between requests, unless its entry gives another limit.",
  "Ask for many objects in one request (a list, a table upload or a TAP join). Never loop over single-object queries when a bulk route exists.",
  "Ask for the metadata first, then download only the files you need. Test a query with TOP 1 or a small radius before running it in full.",
@@ -34,7 +36,22 @@ def survey_state(row, src):
     st = overall([d for d, _ in same], [c for _, c in same])
     return "mirror" if st == "down" and s["state"] == "mirror" else st
 
+def reliability(logs):
+    """Score a list of daily logs (U up, D down, - unknown) over the last 90 days.
+    score = percentage of known results that were up. events = times a check went from not down to down."""
+    logs = [l[-WINDOW:] for l in logs]; known = sum(len(l)-l.count("-") for l in logs); days = max([len(l.strip("-")) for l in logs], default=0)
+    events = sum(b == "D" and a != "D" for l in logs for a, b in zip("U"+l.replace("-", ""), l.replace("-", "")))
+    score = round(100*sum(l.count("U") for l in logs)/known, 1) if known else None
+    enough = days >= ENOUGH and known > 0
+    band = "unknown" if not enough else "fragile" if score < SOME or events >= 3*len(logs) else "steady" if score >= STEADY else "mostly steady"
+    return dict(band=band, score=score if enough else None, down_events=events, days=days)
+
+def said(r):
+    if r["band"] == "unknown": return f"Reliability: not enough data yet ({r['days']} of {ENOUGH} days)"
+    return f"Reliability {r['score']:g}% ({r['band']}), {r['down_events']} down event{'' if r['down_events'] == 1 else 's'} in {r['days']} days"
+
 def gather():
+    hist = json.loads((ROOT/"data"/"history.json").read_text("utf8"))["checks"] if (ROOT/"data"/"history.json").exists() else {}
     status = json.loads((ROOT/"data"/"status.json").read_text("utf8")) if (ROOT/"data"/"status.json").exists() else dict(checked="", sources={})
     src = {}
     for s in load():
@@ -42,6 +59,8 @@ def gather():
         s["results"] = [by.get(c["n"], dict(state="unchecked", note="", seconds=None, since="")) for c in s["checks"]]
         s["state"] = "unchecked" if all(r["state"] == "unchecked" for r in s["results"]) else overall(s["checks"], [r for r in s["results"]])
         s["keys"] = sorted({k for c in s["checks"] for k in c.get("keys", [])}); s["surveys"] = []
+        logs = [hist.get(f"{s['id']}/{c['n']}", "") for c in s["checks"]]; main = [l for l, c in zip(logs, s["checks"]) if "role" not in c] or logs
+        s["rel"] = reliability(main); s["rels"] = [reliability([l]) for l in logs]
         src[s["id"]] = s
     sv = surveys()
     for r in sv:
@@ -70,14 +89,19 @@ def llms(checked, src, sv):
         L.append(f"- {s['name']}: {head}. Failing: " + "; ".join(f"{c['n']} ({detail(r, checked)})" for c, r in bad) + "." +
                  (" Working: " + "; ".join(f"{c['n']} ({urlparse(c['u']).hostname})" for c in ok) + "." if ok else "") + (f" Service's own status page: {s['status_url']}" if "status_url" in s else ""))
     if not any(b for _, b in down): L.append("- Nothing is known to be down.")
+    weak = sorted((s for s in src.values() if s["rel"]["band"] == "fragile"), key=lambda s: s["rel"]["score"])
+    L += ["", "## Fragile services", "", f"The score is the percentage of daily checks of the main service that passed over the last {WINDOW} days. Fragile means below {SOME}%, or 3 or more down events for each check. "
+          f"A service needs {ENOUGH} days of data to get a score. For a fragile service, save results as you go, make each step safe to repeat, and have a mirror or another source ready.", ""]
+    L += [f"- {s['name']}: {said(s['rel'])}" for s in weak] or ["- None so far." if any(s["rel"]["band"] != "unknown" for s in src.values()) else "- Not enough data yet. Records began on December 29, 2026."]
     unk = [f"- {s['name']}, {c['n']}: {r['note']}" for s in src.values() for c, r in zip(s["checks"], s["results"]) if r["state"] in ("refused", "key_needed")]
     L += ["", "## Status not known", ""] + (unk or ["- None."]) + ["", "## Rules for every service", ""] + [f"- {r}" for r in RULES] + ["", "## Best practice for each service", ""]
     group = None
     for s in src.values():
         if s["group"] != group: group = s["group"]; L += [f"### {group}", ""]
-        L += [f"#### {s['name']}", "", f"- Status: {LABEL[s['state']]}", f"- Holds: {s['holds']}", f"- Address: {s['url']}"]
+        L += [f"#### {s['name']}", "", f"- Status: {LABEL[s['state']]}", f"- {said(s['rel'])}", f"- Holds: {s['holds']}", f"- Address: {s['url']}"]
         L.append("- Published limit: " + (limit(s) or "none listed here, so follow the rules above"))
         L.append(f"- How to use it: {s['tips']}")
+        if "agents" in s: L.append(f"- The service's own notice for agents, in our words: {s['agents']} (Read December 29, 2026, at {s['agents_url']}. Check there for changes.)")
         if s["keys"]: L.append(f"- Key: {s['key_help']}")
         L.append("- Tested addresses: " + "; ".join(f"{c['n']}{' ['+c['role']+']' if 'role' in c else ''} {urlparse(c['u']).scheme}://{urlparse(c['u']).hostname} {LABEL[r['state']].lower()}" for c, r in zip(s["checks"], s["results"]))); L.append("")
     L += ["## Where each survey's data is", "", "Format: survey | access | address | source | source status", ""]
@@ -94,9 +118,10 @@ def page(checked, src, sv):
         if s["group"] != group: group = s["group"]; body.append(f'<tbody class="g"><tr><th colspan="4" scope="rowgroup">{e(group)}</th></tr></tbody>')
         key = f'<p class="key"><b>API key needed for {"this check" if len(s["checks"]) == 1 else "one check"}.</b> {e(s["key_help"])}. {"Not set yet." if any(r["state"] == "key_needed" for r in s["results"]) else "Set."}</p>' if s["keys"] else ""
         own = f'<p><a href="{e(s["status_url"])}">Its own status page</a></p>' if "status_url" in s and s["state"] != "up" else ""
+        ag = f'<p class="ag"><b>Its notice for agents:</b> {e(s["agents"])} <a href="{e(s["agents_url"])}">Source</a></p>' if "agents" in s else ""
         lim = f'<p class="lim">{e(s["limit"])} <a href="{e(s["limit_url"])}">Source</a></p>' if "limit" in s else ""
-        body.append(f'<tbody class="r" id="{e(s["id"])}" data-s="{s["state"]}" data-k="{e(" ".join(s["surveys"]))}"><tr><th scope="row"><a href="{e(s["url"])}">{e(s["name"])}</a><small>{e(s["holds"])}</small></th><td>{badge(s["state"])}{own}</td>'
-                    f'<td><ul>{"".join(check(c, r) for c, r in zip(s["checks"], s["results"]))}</ul>{key}</td><td class="tips">{lim}<p>{e(s["tips"])}</p></td></tr></tbody>')
+        body.append(f'<tbody class="r" id="{e(s["id"])}" data-s="{s["state"]}" data-k="{e(" ".join(s["surveys"]))}"><tr><th scope="row"><a href="{e(s["url"])}">{e(s["name"])}</a><small>{e(s["holds"])}</small></th><td>{badge(s["state"])}<small class="rel {s["rel"]["band"].split()[0]}">{e(said(s["rel"]))}</small>{own}</td>'
+                    f'<td><ul>{"".join(check(c, r) for c, r in zip(s["checks"], s["results"]))}</ul>{key}</td><td class="tips">{lim}<p>{e(s["tips"])}</p>{ag}</td></tr></tbody>')
     rows = "".join(f'<tr data-s="{r["state"]}"><th scope="row"><a href="{e(r["url"])}">{e(r["name"])}</a></th><td>{ACCESS[r["access"]]}</td><td>{e(r["label"])}</td>'
                    + (f'<td><a href="#{r["source"]}">{e(src[r["source"]]["name"])}</a></td><td>{badge(r["state"])}</td>' if r["source"] else '<td class="nil">None</td><td class="nil">Not checked</td>') + "</tr>" for r in sv)
     n = {k: sum(s["state"] == k for s in src.values()) for k in ORDER}
@@ -118,10 +143,11 @@ def main():
     checked, src, sv = gather(); site = ROOT/"site"; site.mkdir(exist_ok=True)
     W = lambda n, t: (site/n).write_text(t, encoding="utf8", newline="\n")
     pub = [dict(id=s["id"], name=s["name"], group=s["group"], state=s["state"], holds=s["holds"], url=s["url"], status_page=s.get("status_url"), best_practice=s["tips"], published_limit=s.get("limit"),
-                limit_source=s.get("limit_url"), key_needed_for_check=s["keys"], surveys=s["surveys"],
-                checks=[dict(name=c["n"], role=c.get("role", "main"), url=c["u"], **{k: r[k] for k in ("state", "note", "seconds", "since")}) for c, r in zip(s["checks"], s["results"])]) for s in src.values()]
+                limit_source=s.get("limit_url"), agent_notice=s.get("agents"), agent_notice_source=s.get("agents_url"), reliability=s["rel"], key_needed_for_check=s["keys"], surveys=s["surveys"],
+                checks=[dict(name=c["n"], role=c.get("role", "main"), url=c["u"], **{k: r[k] for k in ("state", "note", "seconds", "since")}, reliability=v) for c, r, v in zip(s["checks"], s["results"], s["rels"])]) for s in src.values()]
     W("health.json", json.dumps(dict(title="astro-health", url=SITE, checked=checked, states=LABEL, rules=RULES, sources=pub, surveys=sv), ensure_ascii=False, indent=1)+"\n")
-    W("sources.csv", table(["id", "name", "state", "url", "holds", "published_limit", "limit_source", "best_practice"], pub))
+    W("sources.csv", table(["id", "name", "state", "url", "holds", "published_limit", "limit_source", "best_practice", "agent_notice", "agent_notice_source", "reliability_score", "down_events", "days_recorded"],
+                           [dict(p, reliability_score=p["reliability"]["score"], down_events=p["reliability"]["down_events"], days_recorded=p["reliability"]["days"]) for p in pub]))
     W("surveys.csv", table(["name", "access", "url", "label", "source", "state"], sv))
     W("llms.txt", llms(checked, src, sv)); W("index.html", page(checked, src, sv))
     print(len(src), "sources,", len(sv), "surveys, checked", checked or "never")

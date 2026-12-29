@@ -3,6 +3,7 @@
 #   n = label, u = URL, x = expected text, role = "main" (default), "mirror" or "copy"
 #   keys = secrets the check needs; {NAME} in header, user or data is replaced by the secret
 #   header = one request header, user = "name:password", data = POST body
+# agents = the service's own notice for AI agents or robots, in our words, agents_url = where. Read on 2026-12-29.
 # limit = a limit the service itself publishes, limit_url = where. Leave both out if it publishes none.
 
 # ---------------------------------------------------------------- Mission and observatory archives
@@ -44,6 +45,8 @@ group = "Mission and observatory archives"
 holds = "NASA high-energy missions: Fermi, NICER, NuSTAR, Swift, RXTE, IXPE, ROSAT and older missions"
 url = "https://heasarc.gsfc.nasa.gov/"
 tips = "Search with TAP or astroquery.heasarc, then fetch only the observations you need. For bulk files use the public S3 bucket."
+agents = "Its robots.txt closes the file area (/FTP/) and the query scripts to crawlers. Fetch exact files found by a query, and use S3 for bulk copies."
+agents_url = "https://heasarc.gsfc.nasa.gov/robots.txt"
 checks = [
  { n = "TAP", u = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync?LANG=ADQL&REQUEST=doQuery&QUERY=SELECT+TOP+1+name+FROM+uhuru4", x = "<VOTABLE" },
  { n = "Files", u = "https://heasarc.gsfc.nasa.gov/FTP/", x = "Index of /FTP" },
@@ -59,6 +62,8 @@ group = "Mission and observatory archives"
 holds = "Chandra observations and the Chandra Source Catalog"
 url = "https://cda.harvard.edu/chaser/"
 tips = "Use the CIAO tools download_chandra_obsid and search_csc, or TAP. Fetch only the file types you need."
+agents = "Its robots.txt asks for 3 seconds between requests."
+agents_url = "https://cxc.cfa.harvard.edu/robots.txt"
 checks = [
  { n = "ChaSeR", u = "https://cda.harvard.edu/chaser/", x = "(?i)chaser" },
  { n = "Source catalog TAP", u = "http://cda.cfa.harvard.edu/csc21tap/availability", x = "available>\\s*true" },
@@ -106,6 +111,8 @@ group = "Mission and observatory archives"
 holds = "VLT, VLTI, La Silla, VISTA and VST: HARPS, ESPRESSO, NIRPS, GRAVITY, VVVX"
 url = "https://archive.eso.org/scienceportal/home"
 tips = "Query metadata with TAP first (astroquery.eso), then download only matching files. Prefer reduced products to raw frames."
+agents = "Its robots.txt asks crawlers to wait over 5 minutes between requests and closes the older query forms (/wdb/, /cgi-bin/). Use TAP and the official clients instead of web pages."
+agents_url = "https://archive.eso.org/robots.txt"
 checks = [
  { n = "TAP", u = "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+dp_id+FROM+dbo.raw", x = "dp_id\\s+\\S" },
  { n = "Science Portal", u = "https://archive.eso.org/scienceportal/home", x = "<html" },
@@ -131,6 +138,8 @@ group = "Mission and observatory archives"
 holds = "Gemini North and South, including MAROON-X"
 url = "https://archive.gemini.edu/"
 tips = "Many network ranges must log in first, because of heavy robot traffic. Always limit a search by date or programme."
+agents = "Blocks anonymous access from address ranges with heavy automated traffic, and names AI training robots as a cause. If you see its login notice, stop and ask the user to log in with an account."
+agents_url = "https://archive.gemini.edu/help/index.html"
 limit = "Up to 2,000 results when a search has a date or programme."
 limit_url = "https://archive.gemini.edu/help/index.html"
 key_help = "Session cookie from a free archive account"
@@ -155,7 +164,7 @@ name = "NEID Archive"
 group = "Mission and observatory archives"
 holds = "NEID spectra and radial velocities"
 url = "https://neid.ipac.caltech.edu/"
-tips = "Use the pyneid client or TAP."
+tips = "Use the nexsci-rv Python package, which replaced pyneid."
 checks = [ { n = "Website", u = "https://neid.ipac.caltech.edu/search.php", x = "NEID" } ]
 
 [[source]]
@@ -215,6 +224,8 @@ group = "Mission and observatory archives"
 holds = "Swift data and on-demand XRT light curves, spectra and positions"
 url = "https://www.swift.ac.uk/"
 tips = "Use the swifttools Python package. On-demand products use real compute time, so check for an existing product before asking for a new one."
+agents = "Its robots.txt asks for 10 seconds between requests and closes the archive folders and product pages to crawlers."
+agents_url = "https://www.swift.ac.uk/robots.txt"
 checks = [ { n = "Data portal", u = "https://www.swift.ac.uk/swift_portal/", x = "UKSSDC" } ]
 
 [[source]]
@@ -393,6 +404,8 @@ group = "Catalogues, names and literature"
 holds = "Galaxies and other extragalactic objects: names, redshifts, distances, photometry"
 url = "https://ned.ipac.caltech.edu/"
 tips = "Use TAP or the batch form for lists. Send one request at a time."
+agents = "Its robots.txt asks for 10 seconds between requests to its pages."
+agents_url = "https://ned.ipac.caltech.edu/robots.txt"
 checks = [
  { n = "Object lookup", u = "https://ned.ipac.caltech.edu/srs/ObjectLookup?name=M31", x = "MESSIER 031" },
  { n = "TAP", u = "https://ned.ipac.caltech.edu/tap/sync?QUERY=SELECT+TOP+1+prefname+FROM+objdir&LANG=ADQL&REQUEST=doQuery&FORMAT=text", x = "prefname" },
@@ -405,6 +418,8 @@ group = "Catalogues, names and literature"
 holds = "Astronomy papers, citations and full-text search"
 url = "https://scixplorer.org/"
 tips = "Use the API with your own free token, not the web pages. Ask for many papers in one call with bigquery, name only the fields you need, and read the X-RateLimit headers."
+agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and closes the search pages to all robots. Use the API with the user's own token, never the web pages."
+agents_url = "https://ui.adsabs.harvard.edu/robots.txt"
 limit = "5,000 API searches a day for each token."
 limit_url = "https://github.com/adsabs/adsabs-dev-api"
 key_help = "Free API token from your SciX or ADS account"
@@ -421,6 +436,8 @@ group = "Catalogues, names and literature"
 holds = "Preprints"
 url = "https://arxiv.org/"
 tips = "Send scripts to export.arxiv.org, not arxiv.org. For bulk text use the S3 buckets or Kaggle copy. Use OAI-PMH to harvest metadata."
+agents = "Does not permit indiscriminate automated downloads from the main site. Its robots.txt sets a 15-second delay for general crawlers."
+agents_url = "https://arxiv.org/robots.txt"
 limit = "One API request every 3 seconds, one connection at a time, across all your machines."
 limit_url = "https://info.arxiv.org/help/api/tou.html"
 checks = [
@@ -492,6 +509,8 @@ group = "Large sky surveys"
 holds = "Images, spectra and catalogues, including APOGEE and SDSS-V"
 url = "https://www.sdss.org/"
 tips = "Use CasJobs for big queries and SkyServer for small ones. For many spectra use rsync or Globus from the Science Archive Server, or its mirror."
+agents = "The file server's robots.txt closes it to all robots. Do not walk its folders. Work out the exact file paths from a catalogue query, then fetch only those."
+agents_url = "https://data.sdss.org/robots.txt"
 limit = "60 SkyServer queries a minute (stated on the DR9 help page)."
 limit_url = "https://skyserver.sdss.org/dr9/en/help/docs/limits.asp"
 checks = [
@@ -608,6 +627,8 @@ group = "Transients and alerts"
 holds = "Official names, discoveries and classifications of supernovae and other transients"
 url = "https://www.wis-tns.org/"
 tips = "Register a bot and send its tns_marker User-Agent. For searches over many objects, use the daily CSV files instead of the API. Cone searches have the lowest limit."
+agents = "Asks that a person review every candidate chosen by AI or automated tools before it is reported."
+agents_url = "https://www.wis-tns.org/content/tns-getting-started"
 limit = "A quota over each 60 seconds, higher for bots than for guests. The reply headers show what is left; going over returns 429."
 limit_url = "https://www.wis-tns.org/content/tns-getting-started"
 key_help = "Bot ID, bot name and API key from a free TNS account"
@@ -632,6 +653,8 @@ group = "Transients and alerts"
 holds = "Gravitational-wave events and strain data"
 url = "https://gwosc.org/"
 tips = "Use the gwosc and gwpy packages, which cache files. For live alerts use GCN rather than polling GraceDB."
+agents = "GraceDB's robots.txt closes its API, event and search pages to robots. Use GWOSC for published events and GCN for alerts."
+agents_url = "https://gracedb.ligo.org/robots.txt"
 checks = [
  { n = "GWOSC", u = "https://gwosc.org/api/v2/event-versions?pagesize=1", x = "results_count" },
  { n = "GraceDB", u = "https://gracedb.ligo.org/api/superevents/?count=1", x = "superevent_id" },
@@ -662,6 +685,8 @@ group = "Transients and alerts"
 holds = "ZTF and Rubin alert broker at NOIRLab"
 url = "https://antares.noirlab.edu/"
 tips = "Use the antares-client package. Subscribe to a stream for live alerts instead of polling."
+agents = "Its robots.txt, on both the website and the API host, turns away named AI crawlers and assistants, including GPTBot, ChatGPT-User and ClaudeBot. Ask the user before you contact it, and use the official client."
+agents_url = "https://api.antares.noirlab.edu/robots.txt"
 checks = [ { n = "API", u = "https://api.antares.noirlab.edu/v1/loci?page%5Blimit%5D=1", x = "locus_listing" } ]
 
 [[source]]
@@ -701,6 +726,8 @@ group = "Transients and alerts"
 holds = "Supernova and transient spectra"
 url = "https://www.wiserep.org/"
 tips = "Search by object and download spectra as one zip file, not one by one."
+agents = "Its robots.txt asks for 10 seconds between requests."
+agents_url = "https://www.wiserep.org/robots.txt"
 checks = [ { n = "Website", u = "https://www.wiserep.org/", x = "(?i)wiserep" } ]
 
 [[source]]
@@ -738,6 +765,8 @@ group = "Variable stars and light curves"
 holds = "Over a century of variable-star observations, the VSX index and APASS photometry"
 url = "https://www.aavso.org/"
 tips = "Look a star up in VSX by name. For the whole index use the VizieR copy, B/vsx. Request large light-curve sets from the data download form."
+agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training."
+agents_url = "https://www.aavso.org/robots.txt"
 checks = [
  { n = "VSX", u = "https://vsx.aavso.org/index.php?view=api.object&ident=RR+Lyr&format=json", x = "RR Lyr" },
  { n = "Website", u = "https://www.aavso.org/aavso-international-database-aid", x = "AAVSO" },
@@ -837,6 +866,8 @@ group = "Exoplanets and radial velocities"
 holds = "Confirmed planets and candidates, plus KELT, SuperWASP, CoRoT, TrES and XO light curves"
 url = "https://exoplanetarchive.ipac.caltech.edu/"
 tips = "Fetch the planet table once with TAP (ps or pscomppars) and work from that copy. Use the bulk download scripts for light curves."
+agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training. Use TAP or the bulk files, not the pages."
+agents_url = "https://exoplanetarchive.ipac.caltech.edu/robots.txt"
 checks = [
  { n = "TAP", u = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name+from+pscomppars+where+pl_name='51+Peg+b'&format=csv", x = "51 Peg b" },
  { n = "Bulk downloads", u = "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/", x = "(?i)bulk" },
@@ -849,6 +880,8 @@ group = "Exoplanets and radial velocities"
 holds = "Follow-up observations of TESS, Kepler and K2 planet candidates"
 url = "https://exofop.ipac.caltech.edu/tess/"
 tips = "Download the whole TOI table as one CSV file instead of opening a page for each target."
+agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training."
+agents_url = "https://exofop.ipac.caltech.edu/robots.txt"
 checks = [ { n = "Website", u = "https://exofop.ipac.caltech.edu/tess/", x = "ExoFOP" } ]
 
 [[source]]
@@ -879,6 +912,8 @@ group = "Exoplanets and radial velocities"
 holds = "ExoClock, Exoplanet Transit Database, HATNet and HATSouth"
 url = "https://www.exoclock.space/"
 tips = "ExoClock publishes its whole planet list as one JSON file. Fetch that, not one page per planet."
+agents = "ExoClock's robots.txt turns away AI crawlers and AI assistants by name, and closes its observation pages to all robots. Ask the user to download what they need."
+agents_url = "https://www.exoclock.space/robots.txt"
 checks = [
  { n = "ExoClock", u = "https://www.exoclock.space/database/planets_json", x = "priority" },
  { n = "ETD", u = "https://var.astro.cz/en/Exoplanets", x = "(?i)transit" },
@@ -932,6 +967,8 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "ASKAP (CASDA), Parkes pulsar data, the ATNF Pulsar Catalogue, ATCA and HIPASS"
 url = "https://data.csiro.au/"
 tips = "For pulsar parameters install psrqpy or the psrcat file once instead of querying the web form. Large CASDA files are staged from tape, so ask only for what you need."
+agents = "The data portal's robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training. The ATNF site asks for 10 seconds between requests."
+agents_url = "https://data.csiro.au/robots.txt"
 checks = [
  { n = "Data Access Portal", u = "https://data.csiro.au/dap/ws/v2/collections?q=PPTA&rpp=1", x = "totalResults" },
  { n = "CASDA TAP", u = "https://casda.csiro.au/casda_vo_tools/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
@@ -961,6 +998,8 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "Murchison Widefield Array data and GLEAM"
 url = "https://asvo.mwatelescope.org/"
 tips = "Find observations with TAP, then submit jobs with manta-ray-client or giant-squid. Data is staged from tape, so expect a wait."
+agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and closes the job API to robots. Submit jobs only for the user, with their key and an official client."
+agents_url = "https://asvo.mwatelescope.org/robots.txt"
 key_help = "Free API key from an MWA ASVO account"
 checks = [
  { n = "TAP", u = "http://vo.mwatelescope.org/mwa_asvo/tap/availability", x = "available>\\s*true" },
@@ -1008,7 +1047,9 @@ name = "Fast radio burst portals"
 group = "Radio, pulsars and fast radio bursts"
 holds = "CHIME/FRB catalogues and the DSA-110 archive"
 url = "https://www.chime-frb.ca/"
-tips = "Download the catalogue file once. Baseband data is on CANFAR."
+tips = "Use the CHIME/FRB JSON API or download the catalogue file once. Baseband data is on CANFAR."
+agents = "CHIME/FRB publishes a guide for agents. It offers a read-only JSON API with no key, at https://chime-frb.ca/api/v1. Fetch rows a page at a time, up to 1,000 each, and name the fields you want. A 503 reply is brief, so try again shortly. Cite the papers listed with each catalogue."
+agents_url = "https://www.chime-frb.ca/llms.txt"
 checks = [
  { n = "CHIME/FRB", u = "https://www.chime-frb.ca/catalog", x = "(?i)chime" },
  { n = "DSA-110", u = "https://code.deepsynoptic.org/dsa110-archive/", x = "(?i)dsa" },
@@ -1021,6 +1062,8 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "NANOGrav data releases and the Jodrell Bank glitch catalogue"
 url = "https://nanograv.org/science/data"
 tips = "NANOGrav releases are on Zenodo. The glitch table is one page: fetch it once."
+agents = "The Jodrell Bank site's robots.txt asks for 10 seconds between requests."
+agents_url = "https://www.jb.man.ac.uk/robots.txt"
 checks = [
  { n = "NANOGrav", u = "https://nanograv.org/science/data", x = "NANOGrav" },
  { n = "Jodrell Bank glitches", u = "https://www.jb.man.ac.uk/pulsar/glitches.html", x = "(?i)glitch" },
@@ -1061,6 +1104,8 @@ group = "Solar System, Sun and time"
 holds = "Asteroid and comet observations, orbits and designations"
 url = "https://www.minorplanetcenter.net/"
 tips = "Download MPCORB.DAT once a day at most, instead of asking for one orbit at a time. The APIs take a JSON body."
+agents = "Its robots.txt asks for 20 seconds between requests and closes the search pages (/db_search/) to robots. Use the APIs or the bulk files."
+agents_url = "https://www.minorplanetcenter.net/robots.txt"
 checks = [
  { n = "Website", u = "https://www.minorplanetcenter.net/", x = "Minor Planet Center" },
  { n = "API", method = "GET", header = "Content-Type: application/json", data = "{\"obscode\":\"500\"}", u = "https://data.minorplanetcenter.net/api/obscodes", x = "(?i)geocentric" },
@@ -1161,6 +1206,8 @@ group = "General repositories"
 holds = "Data sets and code behind many papers"
 url = "https://zenodo.org/"
 tips = "Fetch the record's JSON, then its files. Send a clear User-Agent. Do not scrape the web pages."
+agents = "Asks agents to fetch only a few known records through the API, and to use the monthly metadata dumps or OAI-PMH for many. Send one request at a time, with one honest User-Agent that says how to reach you. Do not crawl pages or list records through search. A search stops at 10,000 results. Get a person's approval before publishing a record."
+agents_url = "https://zenodo.org/llms.txt"
 limit = "Guests: 60 requests a minute and 2,000 an hour. Search: 30 a minute."
 limit_url = "https://developers.zenodo.org/"
 checks = [ { n = "API", u = "https://zenodo.org/api/records/8300645", x = "8300645" } ]
@@ -1181,6 +1228,8 @@ group = "General repositories"
 holds = "InPTA, IPTA and Pantheon+ data releases, and most astronomy software"
 url = "https://github.com/"
 tips = "Clone once with --depth 1 instead of fetching files through the API."
+agents = "GitHub asks anyone who wants to crawl it to contact them first, and points tools to its API."
+agents_url = "https://github.com/robots.txt"
 limit = "GitHub API: 60 requests an hour without a token."
 limit_url = "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
 checks = [

@@ -35,7 +35,7 @@ thead th{position:sticky;top:0;z-index:1;background:var(--panel);border:0;box-sh
 .r td:nth-child(2){width:9.5rem}.r td:nth-child(3){width:33%}.r{scroll-margin-top:3rem}.r:target{outline:2px solid var(--link);outline-offset:-2px}
 .r p{margin:0 0 .4rem;font-size:.88rem}.lim{font-weight:600}.lim a{font-weight:400}
 .r ul{margin:0;padding:0;list-style:none}.r li{padding:.12rem 0}.r li b{font-size:.82rem;margin-left:.25rem}.r li i{font-style:normal;font-size:.8rem;color:var(--mute)}
-.r li small{display:inline;margin-left:.4rem}.key{margin-top:.4rem!important;color:var(--mute)}
+.r li small{display:inline;margin-left:.4rem}.ag{border-top:1px dashed var(--line);padding-top:.4rem}.rel.fragile{color:var(--down)}.key{margin-top:.4rem!important;color:var(--mute)}
 .s{font-weight:600;white-space:nowrap}
 .s.up,li.up b{color:var(--up)}.s.down,li.down b{color:var(--down)}.s.partial,.s.mirror,.s.refused,.s.key_needed,li.refused b,li.key_needed b{color:var(--warn)}
 .s::before{content:"●";margin-right:.35em;font-size:.8em}.s.down::before{content:"✕"}.s.partial::before,.s.mirror::before{content:"◐"}.s.refused::before,.s.key_needed::before{content:"○"}
@@ -74,6 +74,9 @@ footer{margin:3rem 0;color:var(--mute);font-size:.9rem}
 <dt><span class="s down">Down</span></dt><dd>No reply, an error, a maintenance page, or a reply without the expected content, twice in a row.</dd>
 <dt><span class="s refused">Can't tell</span></dt><dd>The server answers but refuses automated checks. It may work in your browser.</dd>
 <dt><span class="s key_needed">Key needed</span></dt><dd>The check needs an API key that is not set yet.</dd></dl>
+<h2>Reliability</h2>
+<p>Every daily check is logged. The score is the percentage of checks of the main service that passed over the last 90 days. A down event is a check going from working to down. A source is called fragile if it scores below 95%, or has 3 or more down events for each check. No score is shown until there are 14 days of data. Records began on December 29, 2026.</p>
+<h2>Limits of these checks</h2>
 <p>Checks run once a day from GitHub's servers, so a result can differ from what you see on your own network. Each check asks for one small, known item. It does not test every feature of a service.</p>
 </main>
 <footer class="w"><p>The survey list began as a draft by an AI agent. The daily checks use fixed scripts and no AI. <a href="{{REPO}}/issues">Report an error or a missing service on GitHub</a>.</p></footer>
