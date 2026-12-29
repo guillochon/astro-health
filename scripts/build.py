@@ -116,7 +116,7 @@ def page(checked, src, sv):
     body, group = [], None
     for s in src.values():
         if s["group"] != group: group = s["group"]; body.append(f'<tbody class="g"><tr><th colspan="4" scope="rowgroup">{e(group)}</th></tr></tbody>')
-        key = f'<p class="key"><b>API key needed for {"this check" if len(s["checks"]) == 1 else "one check"}.</b> {e(s["key_help"])}. {"Not set yet." if any(r["state"] == "key_needed" for r in s["results"]) else "Set."}</p>' if s["keys"] else ""
+        key = f'<p class="key"><b>API key needed for {"this check" if len(s["checks"]) == 1 else "one check" if sum("keys" in c for c in s["checks"]) == 1 else "some checks"}.</b> {e(s["key_help"])}. {"Not set yet." if any(r["state"] == "key_needed" for r in s["results"]) else "Set."}</p>' if s["keys"] else ""
         own = f'<p><a href="{e(s["status_url"])}">Its own status page</a></p>' if "status_url" in s and s["state"] != "up" else ""
         ag = f'<p class="ag"><b>Its notice for agents:</b> {e(s["agents"])} <a href="{e(s["agents_url"])}">Source</a></p>' if "agents" in s else ""
         lim = f'<p class="lim">{e(s["limit"])} <a href="{e(s["limit_url"])}">Source</a></p>' if "limit" in s else ""

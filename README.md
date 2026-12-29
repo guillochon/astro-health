@@ -48,8 +48,9 @@ Some checks need a key. Until it is set, the page shows "Key needed". Add keys a
 | `AAVSO_API_KEY` | AAVSO account settings: the data API token, not a Target Tool key |
 | `ADS_API_TOKEN` | SciX or ADS account settings |
 | `ATLAS_TOKEN` | ATLAS forced photometry account |
-| `LASAIR_TOKEN` | Lasair (ZTF) profile page |
+| `LASAIR_TOKEN` | Lasair for Rubin (lasair.lsst.ac.uk) profile page, not the ZTF site |
 | `RUBIN_RSP_TOKEN` | Rubin Science Platform. Needs data rights. |
+| `GAIA_AIP_TOKEN` | Gaia@AIP: user name menu, then API Token. Only the token, without the word "Token" |
 | `GEMINI_SESSION` | The `gemini_archive_session` cookie of a Gemini archive login |
 | `HSC_USER`, `HSC_PASSWORD` | Hyper Suprime-Cam public data release account |
 | `MWA_ASVO_API_KEY` | MWA ASVO profile page |

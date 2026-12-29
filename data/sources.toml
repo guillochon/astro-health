@@ -98,12 +98,14 @@ name = "Gaia Archive"
 group = "Mission and observatory archives"
 holds = "Gaia positions, parallaxes, photometry, spectra and light curves"
 url = "https://gea.esac.esa.int/archive/"
-tips = "Use astroquery.gaia. Upload a target table and join it in one ADQL query rather than sending one query per star. Use async jobs for large results, and delete finished jobs. For the full catalogue, download the files."
+tips = "Use astroquery.gaia. Upload a target table and join it in one ADQL query rather than sending one query per star. Use async jobs for large results, and delete finished jobs. For the full catalogue, download the files. The AIP mirror needs a token: send it as \"Authorization: Token ...\", use asynchronous jobs and delete finished ones (https://gaia.aip.de/cms/services/scripted-access/)."
+key_help = "For the AIP Potsdam mirror: API token from your Gaia@AIP user menu"
 checks = [
  { n = "ESA TAP", u = "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id+FROM+gaiadr3.gaia_source", x = "source_id\\s+\\d" },
  { n = "ESA files", u = "https://cdn.gea.esac.esa.int/Gaia/gdr3/", x = "File Browser" },
  { n = "ARI Heidelberg", role = "mirror", u = "https://gaia.ari.uni-heidelberg.de/tap/availability", x = "available>\\s*true" },
- { n = "AIP Potsdam", role = "mirror", u = "https://gaia.aip.de/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id+FROM+gaiadr3.gaia_source", x = "source_id\\W+\\d" },
+ { n = "AIP Potsdam", role = "mirror", keys = ["GAIA_AIP_TOKEN"], header = "Authorization: Token {GAIA_AIP_TOKEN}", u = "https://gaia.aip.de/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id+FROM+gaiadr3.gaia_source", x = "source_id\\W+\\d" },
+ { n = "AIP Potsdam, jobs", role = "mirror", keys = ["GAIA_AIP_TOKEN"], header = "Authorization: Token {GAIA_AIP_TOKEN}", u = "https://gaia.aip.de/tap/async?LAST=1", x = "<(\\w+:)?jobs\\b" },
 ]
 
 [[source]]
@@ -700,10 +702,11 @@ url = "https://lasair.lsst.ac.uk/"
 tips = "Use the lasair client with your own token. Build a filter and read its Kafka stream instead of polling."
 limit = "100 API calls an hour and 10,000 rows a query. Power users can ask for more."
 limit_url = "https://lasair.readthedocs.io/en/main/core_functions/rest-api.html"
-key_help = "Free API token from a Lasair (ZTF) account"
+key_help = "Free API token from a Lasair (Rubin) account, made at lasair.lsst.ac.uk. The ZTF site has separate accounts"
 checks = [
- { n = "Website", u = "https://lasair.lsst.ac.uk/", x = "(?i)lasair" },
- { n = "ZTF API", keys = ["LASAIR_TOKEN"], header = "Authorization: Token {LASAIR_TOKEN}", u = "https://lasair-ztf.lsst.ac.uk/api/sherlock/position/?ra=10&dec=10&lite=true", x = "^\\s*\\{" },
+ { n = "Rubin website", u = "https://lasair.lsst.ac.uk/", x = "(?i)lasair" },
+ { n = "ZTF website", u = "https://lasair-ztf.lsst.ac.uk/", x = "(?i)lasair" },
+ { n = "Rubin API", keys = ["LASAIR_TOKEN"], header = "Authorization: Token {LASAIR_TOKEN}", u = "https://api.lasair.lsst.ac.uk/api/sherlock/position/?ra=10&dec=10&lite=true", x = "^\\s*\\{" },
 ]
 
 [[source]]

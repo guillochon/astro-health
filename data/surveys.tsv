@@ -182,6 +182,7 @@ RAVE	data	https://www.rave-survey.org/	RAVE DR6	rave
 Roman	info	https://roman.gsfc.nasa.gov/	Roman	
 ROSAT	data	https://heasarc.gsfc.nasa.gov/docs/rosat/rosgof.html	HEASARC	heasarc
 Rubin	login	https://rsp.lsst.io/	Rubin Science Platform (data rights needed)	rubin
+Rubin alerts	data	https://lasair.lsst.ac.uk/	Lasair	lasair
 RXTE	data	https://heasarc.gsfc.nasa.gov/docs/xte/xtegof.html	HEASARC	heasarc
 RXTE/ASM	data	https://heasarc.gsfc.nasa.gov/docs/xte/asm_products.html	ASM	heasarc
 SAMI	data	https://datacentral.org.au/	Data Central	datacentral
