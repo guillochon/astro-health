@@ -17,7 +17,7 @@ A push only rebuilds the page. To check the services at once, start the workflow
 | File | What it holds |
 |---|---|
 | `data/sources.toml` | Every source: its checks, mirrors, published limits and best practice. Edit this to add a service. |
-| `data/surveys.tsv` | Every survey: name, access, URL, label, and the `id` of its source |
+| `data/surveys.tsv` | Every survey: name, access, URL, label, the `id` of its source, and any notice for agents on its own site |
 | `data/status.json` | Result of the last check. Written by the Action. |
 | `data/history.json` | One letter per check per run (U up, D down, - not known), used for the reliability score. Written by the Action. |
 | `scripts/check.py` | Runs the checks |
@@ -37,7 +37,18 @@ The percentage of checks of the main service that passed over the last 90 days, 
 
 ## Notices for agents
 
-Some services publish rules for AI agents or robots. The `agents` field in `data/sources.toml` sums these up in our words, with a link. They were read by hand on 2026-12-29 and are not updated automatically.
+Some services publish rules for AI agents or robots. The `agents` field in `data/sources.toml` sums these up in our words, with a link. They are not updated automatically.
+
+`agents_read` is the last day someone looked for a notice, whether or not there was one. Looking means reading `/robots.txt`, `/llms.txt`, `/agents.md`, `/ai.txt` and `/.well-known/ai.txt` on each host the entry uses, and the page in `agents_url`. A site counts as read if its `robots.txt` answers with 200, 404 or 410.
+
+| Field | Sources (`data/sources.toml`) | Surveys (`data/surveys.tsv`, for the survey's own site) |
+|---|---|---|
+| `agents` | The notice, in our words. Left out if none | Empty if none |
+| `agents_url` | Where it is | Same |
+| `agents_read` | Date, as YYYY-MM-DD. Left out if the main site could never be read | Empty if never read |
+| `agents_unread` | Hosts that could not be read that day | Not used |
+
+To update an entry, read those files again, change `agents` if the notice changed, and set `agents_read` to today. If the site can't be read, keep the old date and list the host in `agents_unread`. Then run the tests and push: the page rebuilds without contacting any service.
 
 ## API keys
 

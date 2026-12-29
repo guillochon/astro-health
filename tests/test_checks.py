@@ -1,8 +1,9 @@
 """Offline tests: the data files are well formed and replies are judged correctly. Run: python -m unittest discover tests"""
-import json, pathlib, re, sys, tempfile, unittest
+import datetime as dt, json, pathlib, re, sys, tempfile, unittest
 from urllib.parse import urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT/"scripts"))
 import check, build
+TODAY = dt.date.today()+dt.timedelta(days=1)   # a day of slack for time zones
 
 class Data(unittest.TestCase):
     def test_sources(self):
@@ -11,6 +12,10 @@ class Data(unittest.TestCase):
             with self.subTest(s["id"]):
                 for k in ("name", "group", "holds", "url", "tips"): self.assertTrue(s[k])
                 self.assertEqual("limit" in s, "limit_url" in s); self.assertEqual("agents" in s, "agents_url" in s)
+                self.assertTrue("agents_read" in s or "agents_unread" in s and "agents" not in s)   # every service has been looked at, or says it could not be
+                if "agents_read" in s: self.assertIs(type(s["agents_read"]), dt.date); self.assertLessEqual(s["agents_read"], TODAY)
+                hosts = {urlparse(u).hostname for u in [s["url"], s.get("agents_url", s["url"])]+[c["u"] for c in s["checks"]]}
+                self.assertLessEqual(set(s.get("agents_unread", [])), hosts)
                 self.assertEqual(any("keys" in c for c in s["checks"]), "key_help" in s)
                 self.assertEqual(len(s["checks"]), len({c["n"] for c in s["checks"]}))
                 for c in s["checks"]:
@@ -22,7 +27,11 @@ class Data(unittest.TestCase):
     def test_surveys(self):
         ids = {s["id"] for s in check.load()}; rows = build.surveys(); self.assertEqual(len(rows), len({r["name"].lower() for r in rows}))
         for r in rows:
-            with self.subTest(r["name"]): self.assertIn(r["access"], build.ACCESS); self.assertTrue(r["source"] == "" or r["source"] in ids); self.assertTrue(r["url"].startswith("http"))
+            with self.subTest(r["name"]): self.assertIn(r["access"], build.ACCESS); self.assertTrue(r["source"] == "" or r["source"] in ids); self.assertTrue(r["url"].startswith("http")); self.assertEqual(bool(r["agents"]), bool(r["agents_url"])); self.assertTrue(r["agents_read"] or not r["agents"]); self.assertTrue(not r["agents_read"] or dt.date.fromisoformat(r["agents_read"]) <= TODAY)
+    def test_pages_build(self):
+        checked, src, sv = build.gather(); text, page = build.llms(checked, src, sv), build.page(checked, src, sv)
+        for s in src.values(): self.assertIn(f"#### {s['name']}\n", text); self.assertIn(f'id="{s["id"]}"', page)
+        self.assertEqual(text.count("own notice for agents, in our words:")+text.count("own notice for agents: "), len(src))
     def test_workflow_passes_every_key(self):
         text = (ROOT/".github/workflows/health.yml").read_text("utf8")
         for s in check.load():

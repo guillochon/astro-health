@@ -23,6 +23,10 @@ RULES = ["If a service's own notice for agents is stricter than these rules, fol
  "For bulk data use the cloud copy (S3) or a full download, not the interactive service.",
  "Keep API keys in environment variables. Never put them in code, logs or a URL you share."]
 
+def read_on(x):
+    """When the notice for agents was last looked for: 'read December 29, 2026', or that it never could be."""
+    return f"read {day(x['agents_read'])}" if x.get("agents_read") else "not read yet: the site did not let us"
+
 def surveys():
     rows = list(csv.DictReader(io.StringIO((ROOT/"data"/"surveys.tsv").read_text("utf8")), delimiter="\t", quoting=csv.QUOTE_NONE))
     return rows
@@ -68,7 +72,7 @@ def gather():
         if r["source"]: src[r["source"]]["surveys"].append(r["name"])
     return status["checked"], src, sv
 
-day = lambda t: dt.datetime.strptime(t, "%Y-%m-%dT%H:%MZ").strftime("%B %-d, %Y" if sys.platform != "win32" else "%B %#d, %Y")
+day = lambda t: dt.date.fromisoformat(str(t)[:10]).strftime("%B %-d, %Y" if sys.platform != "win32" else "%B %#d, %Y")
 def detail(r, checked):
     """'Timed out, since December 3' for one check."""
     out = [r["note"]] if r["note"] else []
@@ -101,11 +105,13 @@ def llms(checked, src, sv):
         L += [f"#### {s['name']}", "", f"- Status: {LABEL[s['state']]}", f"- {said(s['rel'])}", f"- Holds: {s['holds']}", f"- Address: {s['url']}"]
         L.append("- Published limit: " + (limit(s) or "none listed here, so follow the rules above"))
         L.append(f"- How to use it: {s['tips']}")
-        if "agents" in s: L.append(f"- The service's own notice for agents, in our words: {s['agents']} (Read December 29, 2026, at {s['agents_url']}. Check there for changes.)")
+        if "agents" in s: L.append(f"- The service's own notice for agents, in our words: {s['agents']} ({read_on(s).replace('read', 'Read', 1)}, at {s['agents_url']}. Check there for changes.)")
+        else: L.append("- The service's own notice for agents: " + (f"none found (looked {day(s['agents_read'])})" if "agents_read" in s else "not known, because its site did not let us look"))
+        if "agents_unread" in s: L.append(f"- Hosts whose rules for robots could not be read: {', '.join(s['agents_unread'])}")
         if s["keys"]: L.append(f"- Key: {s['key_help']}")
         L.append("- Tested addresses: " + "; ".join(f"{c['n']}{' ['+c['role']+']' if 'role' in c else ''} {urlparse(c['u']).scheme}://{urlparse(c['u']).hostname} {LABEL[r['state']].lower()}" for c, r in zip(s["checks"], s["results"]))); L.append("")
-    L += ["## Where each survey's data is", "", "Format: survey | access | address | source | source status", ""]
-    L += [f"- {r['name']} | {ACCESS[r['access']].lower()} | {r['url']} | {src[r['source']]['name'] if r['source'] else 'no data service'} | {LABEL[r['state']].lower()}" for r in sv]
+    L += ["## Where each survey's data is", "", "Format: survey | access | address | source | source status | the survey site's own notice for agents, if it has one", ""]
+    L += [f"- {r['name']} | {ACCESS[r['access']].lower()} | {r['url']} | {src[r['source']]['name'] if r['source'] else 'no data service'} | {LABEL[r['state']].lower()}" + (f" | {r['agents']} ({read_on(r).replace('read', 'Read', 1)}, at {r['agents_url']})" if r["agents"] else "") for r in sv]
     return "\n".join(L)+"\n"
 
 def page(checked, src, sv):
@@ -118,7 +124,7 @@ def page(checked, src, sv):
         if s["group"] != group: group = s["group"]; body.append(f'<tbody class="g"><tr><th colspan="4" scope="rowgroup">{e(group)}</th></tr></tbody>')
         key = f'<p class="key"><b>API key needed for {"this check" if len(s["checks"]) == 1 else "one check" if sum("keys" in c for c in s["checks"]) == 1 else "some checks"}.</b> {e(s["key_help"])}. {"Not set yet." if any(r["state"] == "key_needed" for r in s["results"]) else "Set."}</p>' if s["keys"] else ""
         own = f'<p><a href="{e(s["status_url"])}">Its own status page</a></p>' if "status_url" in s and s["state"] != "up" else ""
-        ag = f'<p class="ag"><b>Its notice for agents:</b> {e(s["agents"])} <a href="{e(s["agents_url"])}">Source</a></p>' if "agents" in s else ""
+        ag = f'<p class="ag"><b>Its notice for agents:</b> {e(s["agents"])} <a href="{e(s["agents_url"])}">Source</a>, {read_on(s)}</p>' if "agents" in s else ""
         lim = f'<p class="lim">{e(s["limit"])} <a href="{e(s["limit_url"])}">Source</a></p>' if "limit" in s else ""
         body.append(f'<tbody class="r" id="{e(s["id"])}" data-s="{s["state"]}" data-k="{e(" ".join(s["surveys"]))}"><tr><th scope="row"><a href="{e(s["url"])}">{e(s["name"])}</a><small>{e(s["holds"])}</small></th><td>{badge(s["state"])}<small class="rel {s["rel"]["band"].split()[0]}">{e(said(s["rel"]))}</small>{own}</td>'
                     f'<td><ul>{"".join(check(c, r) for c, r in zip(s["checks"], s["results"]))}</ul>{key}</td><td class="tips">{lim}<p>{e(s["tips"])}</p>{ag}</td></tr></tbody>')
@@ -143,12 +149,12 @@ def main():
     checked, src, sv = gather(); site = ROOT/"site"; site.mkdir(exist_ok=True)
     W = lambda n, t: (site/n).write_text(t, encoding="utf8", newline="\n")
     pub = [dict(id=s["id"], name=s["name"], group=s["group"], state=s["state"], holds=s["holds"], url=s["url"], status_page=s.get("status_url"), best_practice=s["tips"], published_limit=s.get("limit"),
-                limit_source=s.get("limit_url"), agent_notice=s.get("agents"), agent_notice_source=s.get("agents_url"), reliability=s["rel"], key_needed_for_check=s["keys"], surveys=s["surveys"],
+                limit_source=s.get("limit_url"), agent_notice=s.get("agents"), agent_notice_source=s.get("agents_url"), agent_notice_read=str(s["agents_read"]) if "agents_read" in s else None, agent_notice_unread_hosts=s.get("agents_unread", []), reliability=s["rel"], key_needed_for_check=s["keys"], surveys=s["surveys"],
                 checks=[dict(name=c["n"], role=c.get("role", "main"), url=c["u"], **{k: r[k] for k in ("state", "note", "seconds", "since")}, reliability=v) for c, r, v in zip(s["checks"], s["results"], s["rels"])]) for s in src.values()]
     W("health.json", json.dumps(dict(title="astro-health", url=SITE, checked=checked, states=LABEL, rules=RULES, sources=pub, surveys=sv), ensure_ascii=False, indent=1)+"\n")
-    W("sources.csv", table(["id", "name", "state", "url", "holds", "published_limit", "limit_source", "best_practice", "agent_notice", "agent_notice_source", "reliability_score", "down_events", "checks_recorded"],
+    W("sources.csv", table(["id", "name", "state", "url", "holds", "published_limit", "limit_source", "best_practice", "agent_notice", "agent_notice_source", "agent_notice_read", "reliability_score", "down_events", "checks_recorded"],
                            [dict(p, reliability_score=p["reliability"]["score"], down_events=p["reliability"]["down_events"], checks_recorded=p["reliability"]["runs"]) for p in pub]))
-    W("surveys.csv", table(["name", "access", "url", "label", "source", "state"], sv))
+    W("surveys.csv", table(["name", "access", "url", "label", "source", "state", "agents_read", "agents", "agents_url"], sv))
     W("llms.txt", llms(checked, src, sv)); W("index.html", page(checked, src, sv))
     print(len(src), "sources,", len(sv), "surveys, checked", checked or "never")
 

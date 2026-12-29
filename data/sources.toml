@@ -5,7 +5,10 @@
 #   header = one request header, user = "name:password", data = POST body
 #   blocked = true: does not answer GitHub's servers but works elsewhere, so no reply means "Can't tell", not "Down"
 #   from = the one machine that runs this check, for services that only accept a known address (see server/)
-# agents = the service's own notice for AI agents or robots, in our words, agents_url = where. Read on 2026-12-29.
+# agents = the service's own notice for AI agents or robots, in our words, agents_url = where.
+# agents_read = the last day someone read the service's robots.txt, llms.txt, agents.md and ai.txt (and agents_url) for such a notice,
+#   whether or not there was one. Left out if its main site has never let us read them: treat that as overdue.
+# agents_unread = its other or main hosts whose robots.txt could not be read that day (no reply or an error). Try them again.
 # limit = a limit the service itself publishes, limit_url = where. Leave both out if it publishes none.
 
 # ---------------------------------------------------------------- Mission and observatory archives
@@ -18,6 +21,7 @@ url = "https://archive.stsci.edu/"
 tips = "Use astroquery.mast. Find products with one query, then download only the files you need. For many TESS, Kepler or Hubble files, read the free public S3 bucket instead of the archive servers."
 limit = "Large queries return at most about 500,000 rows."
 limit_url = "https://mast.stsci.edu/api/v0/"
+agents_read = 2026-12-29
 checks = [
  { n = "Portal API", u = "https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A%22Mast.Name.Lookup%22%2C%22params%22%3A%7B%22input%22%3A%22M101%22%2C%22format%22%3A%22json%22%7D%7D", x = "resolvedCoordinate" },
  { n = "TAP", u = "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+dbo.obspointing", x = "obs_id\\s+\\S" },
@@ -34,6 +38,7 @@ group = "Mission and observatory archives"
 holds = "2MASS, WISE and NEOWISE, Spitzer, ZTF, PTF, Herschel, Planck, Euclid Q1 and SPHEREx"
 url = "https://irsa.ipac.caltech.edu/"
 tips = "Use TAP with small regions, and upload a table for many positions instead of looping over cone searches. Use async jobs for long queries. WISE and other bulk data are on public S3."
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://irsa.ipac.caltech.edu/TAP/sync?FORMAT=csv&QUERY=SELECT+table_name+FROM+TAP_SCHEMA.tables+WHERE+table_name='fp_psc'", x = "fp_psc" },
  { n = "ZTF light curves", u = "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?ID=686103400067717&FORMAT=csv&BAD_CATFLAGS_MASK=32768", x = "^oid,expid" },
@@ -49,6 +54,7 @@ url = "https://heasarc.gsfc.nasa.gov/"
 tips = "Search with TAP or astroquery.heasarc, then fetch only the observations you need. For bulk files use the public S3 bucket."
 agents = "Its robots.txt closes the file area (/FTP/) and the query scripts to crawlers. Fetch exact files found by a query, and use S3 for bulk copies."
 agents_url = "https://heasarc.gsfc.nasa.gov/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync?LANG=ADQL&REQUEST=doQuery&QUERY=SELECT+TOP+1+name+FROM+uhuru4", x = "<VOTABLE" },
  { n = "Files", u = "https://heasarc.gsfc.nasa.gov/FTP/", x = "Index of /FTP" },
@@ -66,6 +72,7 @@ url = "https://cda.harvard.edu/chaser/"
 tips = "Use the CIAO tools download_chandra_obsid and search_csc, or TAP. Fetch only the file types you need."
 agents = "Its robots.txt asks for 3 seconds between requests."
 agents_url = "https://cxc.cfa.harvard.edu/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "ChaSeR", u = "https://cda.harvard.edu/chaser/", x = "(?i)chaser" },
  { n = "Source catalog TAP", u = "http://cda.cfa.harvard.edu/csc21tap/availability", x = "available>\\s*true" },
@@ -79,6 +86,7 @@ group = "Mission and observatory archives"
 holds = "XMM-Newton, INTEGRAL, Herschel, Planck, Euclid, planetary missions, and ESA copies of Hubble and Webb"
 url = "https://www.cosmos.esa.int/web/esdc"
 tips = "Each mission has its own TAP service. Use astroquery's esa modules, prefer async jobs for anything slow, and log out of sessions you open."
+agents_read = 2026-12-29
 checks = [
  { n = "XMM-Newton", u = "https://nxsa.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+observation_id+FROM+xsa.v_public_observations", x = "observation_id\\s+\\S" },
  { n = "INTEGRAL", u = "https://isla.esac.esa.int/tap/tap/availability", x = "available>\\s*true" },
@@ -100,6 +108,7 @@ holds = "Gaia positions, parallaxes, photometry, spectra and light curves"
 url = "https://gea.esac.esa.int/archive/"
 tips = "Use astroquery.gaia. Upload a target table and join it in one ADQL query rather than sending one query per star. Use async jobs for large results, and delete finished jobs. For the full catalogue, download the files. The AIP mirror needs a token: send it as \"Authorization: Token ...\", use asynchronous jobs and delete finished ones (https://gaia.aip.de/cms/services/scripted-access/)."
 key_help = "For the AIP Potsdam mirror: API token from your Gaia@AIP user menu"
+agents_read = 2026-12-29
 checks = [
  { n = "ESA TAP", u = "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id+FROM+gaiadr3.gaia_source", x = "source_id\\s+\\d" },
  { n = "ESA files", u = "https://cdn.gea.esac.esa.int/Gaia/gdr3/", x = "File Browser" },
@@ -117,6 +126,7 @@ url = "https://archive.eso.org/scienceportal/home"
 tips = "Query metadata with TAP first (astroquery.eso), then download only matching files. Prefer reduced products to raw frames."
 agents = "Its robots.txt asks crawlers to wait over 5 minutes between requests and closes the older query forms (/wdb/, /cgi-bin/). Use TAP and the official clients instead of web pages."
 agents_url = "https://archive.eso.org/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+dp_id+FROM+dbo.raw", x = "dp_id\\s+\\S" },
  { n = "Science Portal", u = "https://archive.eso.org/scienceportal/home", x = "<html" },
@@ -129,6 +139,7 @@ group = "Mission and observatory archives"
 holds = "DECam, Mayall and other NOIRLab data; DES, Legacy Surveys and SMASH catalogues; SPARCL spectra"
 url = "https://astroarchive.noirlab.edu/"
 tips = "Use Data Lab for catalogue queries and run heavy work in its notebooks, next to the data. Use the archive API to find images before downloading."
+agents_read = 2026-12-29
 checks = [
  { n = "Archive API", u = "https://astroarchive.noirlab.edu/api/version/", x = "^\\s*\\d" },
  { n = "Data Lab TAP", u = "https://datalab.noirlab.edu/tap/availability", x = "available>\\s*true" },
@@ -147,6 +158,7 @@ agents_url = "https://archive.gemini.edu/help/index.html"
 limit = "Up to 2,000 results when a search has a date or programme."
 limit_url = "https://archive.gemini.edu/help/index.html"
 key_help = "Session cookie from a free archive account"
+agents_read = 2026-12-29
 checks = [
  { n = "JSON API", keys = ["GEMINI_SESSION"], header = "Cookie: gemini_archive_session={GEMINI_SESSION}", u = "https://archive.gemini.edu/jsonsummary/canonical/NotFail/20240101", x = "^\\s*\\[" },
 ]
@@ -158,6 +170,7 @@ group = "Mission and observatory archives"
 holds = "Keck instruments, including HIRES and KPF"
 url = "https://koa.ipac.caltech.edu/"
 tips = "Use the pykoa client or TAP to pick files, then download only those."
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://koa.ipac.caltech.edu/TAP/sync?query=select+koaid+from+koa_hires+where+rownum%3C2&format=csv", x = "koaid\\s+\\S" },
 ]
@@ -169,6 +182,7 @@ group = "Mission and observatory archives"
 holds = "NEID spectra and radial velocities"
 url = "https://neid.ipac.caltech.edu/"
 tips = "Use the nexsci-rv Python package, which replaced pyneid."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://neid.ipac.caltech.edu/search.php", x = "NEID" } ]
 
 [[source]]
@@ -178,6 +192,8 @@ group = "Mission and observatory archives"
 holds = "CFHT, SPIRou, MOST, JCMT, VLASS images, CHIME/FRB data, and copies of Hubble, Webb and TESS metadata"
 url = "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/"
 tips = "Use astroquery.cadc or TAP. Use the cutout service instead of whole images."
+agents_read = 2026-12-29
+agents_unread = ["ws-uv.canfar.net"]
 checks = [
  { n = "CADC TAP", u = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+observationID+FROM+caom2.Observation", x = "observationID\\s+\\S" },
  { n = "CANFAR", u = "https://ws-uv.canfar.net/youcat/availability", x = "available>\\s*true" },
@@ -191,6 +207,7 @@ holds = "Subaru and other Japanese telescopes (SMOKA); Hyper Suprime-Cam survey 
 url = "https://smoka.nao.ac.jp/"
 tips = "Both need a free account to download. For HSC use the cutout service or catalogue SQL, not whole tracts."
 key_help = "Free HSC public data release account"
+agents_read = 2026-12-29
 checks = [
  { n = "SMOKA", u = "https://smoka.nao.ac.jp/", x = "SMOKA" },
  { n = "HSC data release site", u = "https://hsc-release.mtk.nao.ac.jp/doc/", x = "Hyper Suprime-Cam" },
@@ -204,6 +221,8 @@ group = "Mission and observatory archives"
 holds = "JAXA missions: MAXI, Suzaku, Ginga, Hitomi, XRISM"
 url = "https://darts.isas.jaxa.jp/"
 tips = "Download from the public file tree with one connection. Suzaku and Ginga are also at HEASARC."
+agents_read = 2026-12-29
+agents_unread = ["data.darts.isas.jaxa.jp"]
 checks = [
  { n = "Website", u = "https://darts.isas.jaxa.jp/missions/maxi/", x = "DARTS" },
  { n = "Files", u = "https://data.darts.isas.jaxa.jp/pub/", x = "Index of /pub" },
@@ -216,6 +235,7 @@ group = "Mission and observatory archives"
 holds = "ASI missions: AGILE, BeppoSAX, and Italian copies of Swift, NuSTAR and Fermi data"
 url = "https://www.ssdc.asi.it/"
 tips = "Mostly web forms. Use HEASARC for scripted access to the shared missions."
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://www.ssdc.asi.it/", x = "SSDC" },
  { n = "AGILE", u = "https://agile.ssdc.asi.it/", x = "AGILE" },
@@ -230,6 +250,7 @@ url = "https://www.swift.ac.uk/"
 tips = "Use the swifttools Python package. On-demand products use real compute time, so check for an existing product before asking for a new one."
 agents = "Its robots.txt asks for 10 seconds between requests and closes the archive folders and product pages to crawlers."
 agents_url = "https://www.swift.ac.uk/robots.txt"
+agents_read = 2026-12-29
 checks = [ { n = "Data portal", u = "https://www.swift.ac.uk/swift_portal/", x = "UKSSDC" } ]
 
 [[source]]
@@ -239,6 +260,7 @@ group = "Mission and observatory archives"
 holds = "Cosmic microwave background data: COBE and DIRBE, WMAP, ACT, SPT"
 url = "https://lambda.gsfc.nasa.gov/"
 tips = "Static files. Download once and keep a local copy."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://lambda.gsfc.nasa.gov/product/cobe/", x = "LAMBDA" } ]
 
 [[source]]
@@ -248,6 +270,7 @@ group = "Mission and observatory archives"
 holds = "eROSITA all-sky survey release (eRASS1)"
 url = "https://erosita.mpe.mpg.de/dr1/"
 tips = "Catalogue files are static, so download once. The main catalogue is also in VizieR."
+agents_unread = ["erosita.mpe.mpg.de"]
 checks = [ { n = "Data release 1", u = "https://erosita.mpe.mpg.de/dr1/", x = "(?i)erosita" } ]
 
 [[source]]
@@ -257,6 +280,7 @@ group = "Mission and observatory archives"
 holds = "Images and spectra from the LCO robotic telescopes"
 url = "https://archive.lco.global/"
 tips = "The API pages its results: always filter by date, object or proposal, and do not walk the whole archive. Public data needs no token."
+agents_read = 2026-12-29
 checks = [ { n = "API", u = "https://archive-api.lco.global/frames/?limit=1", x = "\"results\"" } ]
 
 [[source]]
@@ -266,6 +290,7 @@ group = "Mission and observatory archives"
 holds = "Italian archives: Telescopio Nazionale Galileo with HARPS-N, LBT, Asiago"
 url = "http://archives.ia2.inaf.it/tng/"
 tips = "Use TAP for metadata, then download matching files."
+agents_unread = ["archives.ia2.inaf.it"]
 checks = [
  { n = "TNG portal", u = "http://archives.ia2.inaf.it/tng/", x = "<html" },
  { n = "TAP", u = "http://archives.ia2.inaf.it/vo/tap/projects/availability", x = "available>\\s*true" },
@@ -278,6 +303,8 @@ group = "Mission and observatory archives"
 holds = "Isaac Newton Group, Gran Telescopio Canarias and Nordic Optical Telescope"
 url = "http://casu.ast.cam.ac.uk/casuadc/ingarch/query"
 tips = "Three separate small archives with web forms. Search by date or object, one request at a time."
+agents_read = 2026-12-29
+agents_unread = ["gtc.sdc.cab.inta-csic.es"]
 checks = [
  { n = "ING", u = "http://casu.ast.cam.ac.uk/casuadc/ingarch/query", x = "(?i)isaac newton|\\bING\\b" },
  { n = "GTC", u = "https://gtc.sdc.cab.inta-csic.es/gtc/", x = "GTC" },
@@ -291,6 +318,7 @@ group = "Mission and observatory archives"
 holds = "VISTA (VVV, VHS, VIKING), UKIDSS, SuperCOSMOS and 6dFGS"
 url = "http://vsa.roe.ac.uk/"
 tips = "Use freeform SQL with a tight region, or CrossID with an uploaded list. Email results for long queries."
+agents_read = 2026-12-29
 checks = [
  { n = "VISTA", u = "http://vsa.roe.ac.uk/", x = "(?i)vista" },
  { n = "UKIDSS", u = "http://wsa.roe.ac.uk/", x = "(?i)wfcam" },
@@ -305,6 +333,7 @@ group = "Mission and observatory archives"
 holds = "SVOM gamma-ray bursts and data products"
 url = "https://fsc.svom.org/"
 tips = "Alerts also go out through GCN, which is the better channel for scripts."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://fsc.svom.org/", x = "FSC" } ]
 
 [[source]]
@@ -314,6 +343,7 @@ group = "Mission and observatory archives"
 holds = "Chinese X-ray missions"
 url = "http://archive.hxmt.cn/"
 tips = "Links from outside China can be slow. Use one connection and allow long timeouts."
+agents_read = 2026-12-29
 checks = [
  { n = "Insight-HXMT", u = "http://archive.hxmt.cn/", x = "HXMT" },
  { n = "Einstein Probe", u = "https://ep.bao.ac.cn/ep/", x = "(?i)einstein probe|\\bEP\\b" },
@@ -330,6 +360,9 @@ url = "https://simbad.cds.unistra.fr/simbad/"
 tips = "Never loop over single-object queries. Send a list of names, or upload a table and join it with TAP. If Strasbourg is down, use a mirror that is up: in astroquery, set Simbad().server to its host name. Mirrors can lag behind Strasbourg."
 limit = "More than about 5 to 10 queries a second gets an address blocked for up to an hour."
 limit_url = "https://astroquery.readthedocs.io/en/latest/simbad/simbad.html"
+agents = "The Harvard mirror's robots.txt closes it to general crawlers and asks for 10 seconds between requests. Use it only for the user's own lookups, slowly."
+agents_url = "https://simbad.cfa.harvard.edu/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "Strasbourg", u = "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M31&output.format=ASCII", x = "Object M" },
  { n = "Strasbourg TAP", u = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?request=doQuery&lang=adql&format=text&query=select+top+1+main_id+from+basic", x = "main_id" },
@@ -346,6 +379,8 @@ group = "Catalogues, names and literature"
 holds = "Over 20,000 published catalogues and tables"
 url = "https://vizier.cds.unistra.fr/"
 tips = "Ask only for the columns and rows you need. For many positions use CDS X-Match or a TAP upload. For a whole table, download it once. If Strasbourg is down, use a mirror that is up: in astroquery, Vizier(vizier_server=host). Not every mirror holds the largest catalogues, such as Gaia."
+agents_read = 2026-12-29
+agents_unread = ["tapvizier.cds.unistra.fr", "vizier.inasan.ru", "vizier.iucaa.in", "vizier.nao.ac.jp"]
 checks = [
  { n = "Strasbourg", u = "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
  { n = "Strasbourg TAP", u = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=select+top+1+HIP+from+%22I/239/hip_main%22", x = "HIP\\s+\\d" },
@@ -366,6 +401,7 @@ group = "Catalogues, names and literature"
 holds = "Name resolver: turns an object name into coordinates"
 url = "https://cds.unistra.fr/cgi-bin/Sesame"
 tips = "Resolve each name once and store the coordinates. astropy's SkyCoord.from_name uses this service."
+agents_read = 2026-12-29
 checks = [
  { n = "Strasbourg", u = "https://cds.unistra.fr/cgi-bin/nph-sesame/-oI?M31", x = "%J\\s+10\\.68" },
  { n = "Harvard", role = "mirror", u = "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oI?M31", x = "%J\\s+10\\.68" },
@@ -381,6 +417,7 @@ group = "Catalogues, names and literature"
 holds = "Fast matching of your table against VizieR, SIMBAD or Gaia"
 url = "http://cdsxmatch.u-strasbg.fr/"
 tips = "This is the right tool for thousands of positions. Send one uploaded table per request, one request at a time. If it is down, match locally with TOPCAT or STILTS."
+agents_unread = ["cdsxmatch.u-strasbg.fr"]
 checks = [ { n = "API", u = "http://cdsxmatch.u-strasbg.fr/xmatch/api/v1/sync?request=getVersion", x = "\\d+\\.\\d+" } ]
 
 [[source]]
@@ -391,6 +428,8 @@ group = "Catalogues, names and literature"
 holds = "All-sky image tiles and the hips2fits cutout service"
 url = "https://aladin.cds.unistra.fr/"
 tips = "Use hips2fits for a cutout instead of fetching tiles. Ask for the pixel size you need, and store the result."
+agents_read = 2026-12-29
+agents_unread = ["alaskybis.cds.unistra.fr"]
 checks = [
  { n = "Strasbourg 1", u = "https://alasky.cds.unistra.fr/DSS/DSSColor/properties", x = "creator_did" },
  { n = "hips2fits", u = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&width=8&height=8&fov=0.1&ra=10&dec=10&projection=TAN&format=fits", x = "SIMPLE" },
@@ -410,6 +449,7 @@ url = "https://ned.ipac.caltech.edu/"
 tips = "Use TAP or the batch form for lists. Send one request at a time."
 agents = "Its robots.txt asks for 10 seconds between requests to its pages."
 agents_url = "https://ned.ipac.caltech.edu/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "Object lookup", u = "https://ned.ipac.caltech.edu/srs/ObjectLookup?name=M31", x = "MESSIER 031" },
  { n = "TAP", u = "https://ned.ipac.caltech.edu/tap/sync?QUERY=SELECT+TOP+1+prefname+FROM+objdir&LANG=ADQL&REQUEST=doQuery&FORMAT=text", x = "prefname" },
@@ -427,6 +467,8 @@ agents_url = "https://ui.adsabs.harvard.edu/robots.txt"
 limit = "5,000 API searches a day for each token."
 limit_url = "https://github.com/adsabs/adsabs-dev-api"
 key_help = "Free API token from your SciX or ADS account"
+agents_read = 2026-12-29
+agents_unread = ["scixplorer.org"]
 checks = [
  { n = "SciX site", u = "https://scixplorer.org/", x = "Science Explorer" },
  { n = "ADS site", u = "https://ui.adsabs.harvard.edu/", x = "(?i)science explorer|astrophysics data system" },
@@ -444,6 +486,7 @@ agents = "Does not permit indiscriminate automated downloads from the main site.
 agents_url = "https://arxiv.org/robots.txt"
 limit = "One API request every 3 seconds, one connection at a time, across all your machines."
 limit_url = "https://info.arxiv.org/help/api/tou.html"
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://arxiv.org/abs/1708.09619", x = "UTMOST" },
  { n = "API", u = "https://export.arxiv.org/api/query?id_list=1708.09619", x = "UTMOST" },
@@ -457,6 +500,7 @@ group = "Catalogues, names and literature"
 holds = "Index of every VO data service; pyvo's registry search uses it"
 url = "https://dc.g-vo.org/"
 tips = "Search the registry once to find a service, then store its URL. GAVO also hosts many smaller data sets."
+agents_read = 2026-12-29
 checks = [
  { n = "GAVO", u = "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+ivoid+FROM+rr.resource", x = "ivo://" },
  { n = "ESA", role = "mirror", u = "https://registry.euro-vo.org/regtap/tap/availability", x = "available>\\s*true" },
@@ -470,6 +514,7 @@ group = "Catalogues, names and literature"
 holds = "Filter Profile Service, theoretical spectra, CARMENES archive"
 url = "https://svo2.cab.inta-csic.es/theory/fps/"
 tips = "Filter curves rarely change. Fetch each one once and store it."
+agents_unread = ["carmenes.cab.inta-csic.es", "svo2.cab.inta-csic.es"]
 checks = [
  { n = "Filter profiles", u = "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=2MASS/2MASS.J", x = "<VOTABLE" },
  { n = "CARMENES", u = "https://carmenes.cab.inta-csic.es/", x = "(?i)carmenes" },
@@ -482,6 +527,7 @@ group = "Catalogues, names and literature"
 holds = "Wavelengths, energy levels and transition strengths"
 url = "https://physics.nist.gov/asd"
 tips = "Query by element and a narrow wavelength range, and store the list. VALD needs registration and replies by email."
+agents_read = 2026-12-29
 checks = [
  { n = "NIST", u = "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&limits_type=0&low_w=656&upp_w=657&unit=1&format=3&line_out=0&en_unit=0&output=0&bibrefs=0&show_obs_wl=1&submit=Retrieve+Data", x = "(?i)obs_wl|wavelength|NIST" },
  { n = "VALD", u = "http://vald.astro.uu.se/", x = "VALD" },
@@ -494,6 +540,7 @@ group = "Catalogues, names and literature"
 holds = "Double and multiple stars"
 url = "http://www.astro.gsu.edu/wds/"
 tips = "Download the text file once. It is also in VizieR as B/wds."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "http://www.astro.gsu.edu/wds/", x = "Washington Double Star" } ]
 
 [[source]]
@@ -503,6 +550,7 @@ group = "Catalogues, names and literature"
 holds = "Very-high-energy gamma-ray sources"
 url = "http://tevcat.uchicago.edu/"
 tips = "Small catalogue: load it once and store it."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "http://tevcat.uchicago.edu/", x = "(?i)tevcat" } ]
 
 # ---------------------------------------------------------------- Large surveys
@@ -517,6 +565,7 @@ agents = "The file server's robots.txt closes it to all robots. Do not walk its 
 agents_url = "https://data.sdss.org/robots.txt"
 limit = "60 SkyServer queries a minute (stated on the DR9 help page)."
 limit_url = "https://skyserver.sdss.org/dr9/en/help/docs/limits.asp"
+agents_read = 2026-12-29
 checks = [
  { n = "SkyServer SQL", u = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=select+top+1+objid+from+photoobj&format=csv", x = "objid\\s+\\d" },
  { n = "CasJobs", u = "https://casjobs.sdss.org/CasJobs/", x = "CasJobs" },
@@ -531,6 +580,7 @@ group = "Large sky surveys"
 holds = "DESI spectra and redshifts"
 url = "https://data.desi.lbl.gov/doc/"
 tips = "For single spectra use SPARCL at NOIRLab. For bulk files use Globus or the public S3 bucket."
+agents_read = 2026-12-29
 checks = [
  { n = "Files", u = "https://data.desi.lbl.gov/public/dr1/", x = "Index of /public/dr1" },
  { n = "AWS S3", role = "copy", u = "https://desidata.s3.amazonaws.com/?list-type=2&max-keys=1", x = "<Contents>" },
@@ -543,6 +593,7 @@ group = "Large sky surveys"
 holds = "DECaLS, BASS and MzLS images and catalogues"
 url = "https://www.legacysurvey.org/"
 tips = "Use the viewer's cutout API for a few objects only. For many, download bricks from NERSC or query the catalogues at NOIRLab Data Lab."
+agents_read = 2026-12-29
 checks = [
  { n = "Viewer", u = "https://www.legacysurvey.org/viewer/", x = "(?i)legacy" },
  { n = "Files at NERSC", u = "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/", x = "Index of" },
@@ -555,6 +606,7 @@ group = "Large sky surveys"
 holds = "DES DR2 images and catalogues"
 url = "https://des.ncsa.illinois.edu/releases/dr2"
 tips = "Catalogue queries also work at NOIRLab Data Lab, which suits scripts better."
+agents_read = 2026-12-29
 checks = [ { n = "Release site", u = "https://des.ncsa.illinois.edu/releases/dr2", x = "DES" } ]
 
 [[source]]
@@ -564,6 +616,7 @@ group = "Large sky surveys"
 holds = "Southern sky images and photometry"
 url = "https://skymapper.anu.edu.au/"
 tips = "Use TAP for catalogues and the image cutout service for pictures."
+agents_read = 2026-12-29
 checks = [ { n = "TAP", u = "https://api.skymapper.nci.org.au/public/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+object_id+FROM+dr2.master", x = "object_id\\s+\\d" } ]
 
 [[source]]
@@ -574,6 +627,7 @@ holds = "Rubin Observatory images, catalogues and alerts-derived tables"
 url = "https://data.lsst.cloud/"
 tips = "Needs Rubin data rights. Run analysis inside the platform rather than copying data out. Alerts are public through the brokers."
 key_help = "Access token from a Rubin Science Platform account"
+agents_unread = ["data.lsst.cloud"]
 checks = [
  { n = "Portal", u = "https://data.lsst.cloud/", x = "(?i)rubin" },
  { n = "TAP", keys = ["RUBIN_RSP_TOKEN"], header = "Authorization: Bearer {RUBIN_RSP_TOKEN}", u = "https://data.lsst.cloud/api/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+table_name+FROM+tap_schema.tables", x = "table_name\\s+\\S" },
@@ -586,6 +640,7 @@ group = "Large sky surveys"
 holds = "Millions of stellar spectra"
 url = "https://www.lamost.org/lmusers/"
 tips = "Recent releases need an account. Download the catalogue file once, then fetch only the spectra you need."
+agents_read = 2026-12-29
 checks = [ { n = "DR10", u = "https://www.lamost.org/dr10/", x = "(?i)lamost" } ]
 
 [[source]]
@@ -595,6 +650,7 @@ group = "Large sky surveys"
 holds = "Australian surveys: GALAH, GAMA, SAMI, 2dFGRS, OzDES"
 url = "https://datacentral.org.au/"
 tips = "Use TAP for catalogues. GALAH's full tables are static files, so download them once."
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://datacentral.org.au/vo/tap/availability", x = "available>\\s*true" },
  { n = "GALAH files", u = "https://cloud.datacentral.org.au/teamdata/GALAH/public/", x = "Index of" },
@@ -608,6 +664,7 @@ group = "Large sky surveys"
 holds = "Radial velocities and stellar parameters (DR6)"
 url = "https://www.rave-survey.org/"
 tips = "Use TAP, or download the final tables once."
+agents_read = 2026-12-29
 checks = [ { n = "TAP", u = "https://www.rave-survey.org/tap/availability", x = "available>\\s*true" } ]
 
 [[source]]
@@ -618,6 +675,7 @@ holds = "Cosmological simulations, for comparison with surveys"
 url = "https://www.tng-project.org/data/"
 tips = "Snapshots are huge. Use the API's subhalo cutouts, or work in the project's own JupyterLab."
 key_help = "Free API key from a TNG account"
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://www.tng-project.org/data/", x = "IllustrisTNG" },
  { n = "API", keys = ["TNG_API_KEY"], header = "api-key: {TNG_API_KEY}", u = "https://www.tng-project.org/api/", x = "simulations" },
@@ -636,6 +694,7 @@ agents_url = "https://www.wis-tns.org/content/tns-getting-started"
 limit = "A quota over each 60 seconds, higher for bots than for guests. The reply headers show what is left; going over returns 429."
 limit_url = "https://www.wis-tns.org/content/tns-getting-started"
 key_help = "Bot ID, bot name and API key from a free TNS account"
+agents_read = 2026-12-29
 checks = [
  { n = "Website", from = "astrocrash.net", u = "https://www.wis-tns.org/", x = "(?i)transient name server" },
  { n = "API", from = "astrocrash.net", keys = ["TNS_API_KEY", "TNS_BOT_ID", "TNS_BOT_NAME"], header = "User-Agent: tns_marker{\"tns_id\":{TNS_BOT_ID},\"type\":\"bot\",\"name\":\"{TNS_BOT_NAME}\"}", data = "api_key={TNS_API_KEY}&data={\"objname\":\"2011fe\"}", u = "https://www.wis-tns.org/api/get/object", x = "2011fe" },
@@ -648,6 +707,7 @@ group = "Transients and alerts"
 holds = "Gamma-ray burst, gravitational-wave and neutrino alerts and circulars"
 url = "https://gcn.nasa.gov/"
 tips = "For live alerts subscribe with Kafka (gcn-kafka) instead of polling. For past circulars download the full archive file once."
+agents_read = 2026-12-29
 checks = [ { n = "Circulars", u = "https://gcn.nasa.gov/circulars/1.json", x = "BATSE" } ]
 
 [[source]]
@@ -659,6 +719,7 @@ url = "https://gwosc.org/"
 tips = "Use the gwosc and gwpy packages, which cache files. For live alerts use GCN rather than polling GraceDB."
 agents = "GraceDB's robots.txt closes its API, event and search pages to robots. Use GWOSC for published events and GCN for alerts."
 agents_url = "https://gracedb.ligo.org/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "GWOSC", u = "https://gwosc.org/api/v2/event-versions?pagesize=1", x = "results_count" },
  { n = "GraceDB", u = "https://gracedb.ligo.org/api/superevents/?count=1", x = "superevent_id" },
@@ -671,6 +732,7 @@ group = "Transients and alerts"
 holds = "ZTF and Rubin alert broker with classifications"
 url = "https://alerce.online/"
 tips = "Use the alerce Python client. For large samples ask for database access instead of looping over objects."
+agents_unread = ["alerce.online"]
 checks = [ { n = "ZTF API", u = "https://api.alerce.online/ztf/v1/objects/ZTF18abbuksn", x = "ZTF18abbuksn" } ]
 
 [[source]]
@@ -680,6 +742,7 @@ group = "Transients and alerts"
 holds = "ZTF and Rubin alert broker"
 url = "https://ztf.fink-portal.org/"
 tips = "Send several object names in one call. Use the Data Transfer service for bulk alerts."
+agents_read = 2026-12-29
 checks = [ { n = "ZTF API", u = "https://api.ztf.fink-portal.org/api/v1/schema", x = "Fink" } ]
 
 [[source]]
@@ -691,6 +754,7 @@ url = "https://antares.noirlab.edu/"
 tips = "Use the antares-client package. Subscribe to a stream for live alerts instead of polling."
 agents = "Its robots.txt, on both the website and the API host, turns away named AI crawlers and assistants, including GPTBot, ChatGPT-User and ClaudeBot. Ask the user before you contact it, and use the official client."
 agents_url = "https://api.antares.noirlab.edu/robots.txt"
+agents_read = 2026-12-29
 checks = [ { n = "API", u = "https://api.antares.noirlab.edu/v1/loci?page%5Blimit%5D=1", x = "locus_listing" } ]
 
 [[source]]
@@ -703,6 +767,7 @@ tips = "Use the lasair client with your own token. Build a filter and read its K
 limit = "100 API calls an hour and 10,000 rows a query. Power users can ask for more."
 limit_url = "https://lasair.readthedocs.io/en/main/core_functions/rest-api.html"
 key_help = "Free API tokens from Lasair accounts. The Rubin site (lasair.lsst.ac.uk) and the ZTF site (lasair-ztf.lsst.ac.uk) have separate accounts and tokens"
+agents_read = 2026-12-29
 checks = [
  { n = "Rubin website", u = "https://lasair.lsst.ac.uk/", x = "(?i)lasair" },
  { n = "ZTF website", u = "https://lasair-ztf.lsst.ac.uk/", x = "(?i)lasair" },
@@ -720,6 +785,7 @@ tips = "Jobs are queued. Submit a job, then check it every 10 seconds or slower,
 limit = "Requests are throttled. A 429 reply says how long to wait."
 limit_url = "https://fallingstar-data.com/forcedphot/apiguide/"
 key_help = "Free API token from an ATLAS account"
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://fallingstar-data.com/forcedphot/", x = "ATLAS" },
  { n = "API", keys = ["ATLAS_TOKEN"], header = "Authorization: Token {ATLAS_TOKEN}", u = "https://fallingstar-data.com/forcedphot/queue/?format=json", x = "results" },
@@ -734,6 +800,7 @@ url = "https://www.wiserep.org/"
 tips = "Search by object and download spectra as one zip file, not one by one."
 agents = "Its robots.txt asks for 10 seconds between requests."
 agents_url = "https://www.wiserep.org/robots.txt"
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://www.wiserep.org/", x = "(?i)wiserep" } ]
 
 [[source]]
@@ -743,6 +810,8 @@ group = "Transients and alerts"
 holds = "Carnegie (CSP), CfA, SDSS-II/SNLS (JLA), Union and Berkeley (LOSS) samples"
 url = "https://csp.obs.carnegiescience.edu/data"
 tips = "Fixed files on small university servers. Download each set once. Pantheon+ on GitHub combines many of them."
+agents_read = 2026-12-29
+agents_unread = ["heracles.astro.berkeley.edu"]
 checks = [
  { n = "CSP", u = "https://csp.obs.carnegiescience.edu/data", x = "(?i)carnegie" },
  { n = "CfA", u = "https://lweb.cfa.harvard.edu/supernova/", x = "Supernova" },
@@ -758,6 +827,7 @@ group = "Transients and alerts"
 holds = "HETE-2 and Konus-Wind"
 url = "http://www.ioffe.ru/LEA/"
 tips = "Small static sites. Fetch a page once."
+agents_read = 2026-12-29
 checks = [
  { n = "Konus-Wind", u = "http://www.ioffe.ru/LEA/", x = "(?i)konus|ioffe" },
  { n = "HETE-2", u = "https://space.mit.edu/HETE/", x = "HETE" },
@@ -774,8 +844,10 @@ tips = "Look a star up in VSX by name. For the whole index use the VizieR copy, 
 key_help = "API token from your AAVSO account settings"
 limit = "Data API: no more than one request every 10 seconds"
 limit_url = "https://docs.aavso.org/overview-1"
-agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training."
+agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training. VSX (vsx.aavso.org) turns away ClaudeBot by name and asks other robots for 10 seconds between requests."
 agents_url = "https://www.aavso.org/robots.txt"
+agents_read = 2026-12-29
+agents_unread = ["targettool.aavso.org"]
 checks = [
  { n = "VSX", u = "https://vsx.aavso.org/index.php?view=api.object&ident=RR+Lyr&format=json", x = "RR Lyr" },
  { n = "Website", u = "https://www.aavso.org/aavso-international-database-aid", x = "AAVSO" },
@@ -792,6 +864,7 @@ group = "Variable stars and light curves"
 holds = "All-sky light curves since 2012"
 url = "https://asas-sn.osu.edu/"
 tips = "Use the skypatrol Python client (version 2) for stored light curves. The version 1 site measures images on demand, so it is slow and should be used for single targets."
+agents_read = 2026-12-29
 checks = [
  { n = "Sky Patrol 1", u = "https://asas-sn.osu.edu/", x = "ASAS-SN" },
  { n = "Sky Patrol 2", u = "http://asas-sn.ifa.hawaii.edu/skypatrol/", x = "ASAS-SN" },
@@ -804,6 +877,7 @@ group = "Variable stars and light curves"
 holds = "Variable stars and microlensing in the bulge, disk and Magellanic Clouds; ASAS all-sky variables"
 url = "https://ogledb.astrouw.edu.pl/~ogle/OCVS/"
 tips = "Download the packaged catalogue files instead of one page per star."
+agents_unread = ["ogledb.astrouw.edu.pl"]
 checks = [
  { n = "Variable stars", u = "https://ogledb.astrouw.edu.pl/~ogle/OCVS/", x = "OGLE" },
  { n = "Files", u = "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/", x = "Index of" },
@@ -818,6 +892,7 @@ group = "Variable stars and light curves"
 holds = "Light curves of 500 million objects, 2005 to 2013"
 url = "http://nesssi.cacr.caltech.edu/DataRelease/"
 tips = "Use the multi-object form for lists. One request at a time."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "http://nesssi.cacr.caltech.edu/DataRelease/", x = "(?i)catalina|refresh" } ]
 
 [[source]]
@@ -827,6 +902,7 @@ group = "Variable stars and light curves"
 holds = "Microlensing survey light curves, 1992 to 1999"
 url = "https://macho.nci.org.au/"
 tips = "Fixed data. Download each field once."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://macho.nci.org.au/", x = "(?i)macho" } ]
 
 [[source]]
@@ -836,6 +912,7 @@ group = "Variable stars and light curves"
 holds = "DASCH (Harvard) and APPLAUSE (Hamburg, Bamberg, Potsdam, Tartu)"
 url = "https://dasch.cfa.harvard.edu/"
 tips = "Use the daschlab package for DASCH and TAP for APPLAUSE. Plate scans are very large, so ask for cutouts."
+agents_read = 2026-12-29
 checks = [
  { n = "DASCH", u = "https://dasch.cfa.harvard.edu/", x = "DASCH" },
  { n = "StarGlass", u = "https://starglass.cfa.harvard.edu/", x = "(?i)starglass" },
@@ -849,6 +926,7 @@ group = "Variable stars and light curves"
 holds = "AFOEV, BAA, VSOLJ, BAV, CBA, Konkoly and the Kraków O−C atlas"
 url = "https://britastro.org/photdb/"
 tips = "Run by volunteers and small institutes on small servers. One request at a time, and store what you fetch. Many of these observations are also in the AAVSO database."
+agents_read = 2026-12-29
 checks = [
  { n = "AFOEV", u = "http://cdsarc.u-strasbg.fr/afoev/", x = "AFOEV" },
  { n = "BAA", u = "https://britastro.org/photdb/", x = "(?i)british astronomical|photometry" },
@@ -866,6 +944,7 @@ group = "Variable stars and light curves"
 holds = "SDSS Stripe 82 variables (Washington) and KAIT Fermi AGN light curves (Berkeley)"
 url = "https://faculty.washington.edu/ivezic/sdss/catalogs/S82variables.html"
 tips = "Fixed files on personal or department pages. Download once and keep a copy."
+agents_read = 2026-12-29
 checks = [
  { n = "Stripe 82", u = "https://faculty.washington.edu/ivezic/sdss/catalogs/S82variables.html", x = "(?i)sloan" },
  { n = "KAIT", u = "http://herculesii.astro.berkeley.edu/kait/agn/", x = "(?i)kait" },
@@ -881,6 +960,7 @@ url = "https://exoplanetarchive.ipac.caltech.edu/"
 tips = "Fetch the planet table once with TAP (ps or pscomppars) and work from that copy. Use the bulk download scripts for light curves."
 agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training. Use TAP or the bulk files, not the pages."
 agents_url = "https://exoplanetarchive.ipac.caltech.edu/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name+from+pscomppars+where+pl_name='51+Peg+b'&format=csv", x = "51 Peg b" },
  { n = "Bulk downloads", u = "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/", x = "(?i)bulk" },
@@ -895,6 +975,7 @@ url = "https://exofop.ipac.caltech.edu/tess/"
 tips = "Download the whole TOI table as one CSV file instead of opening a page for each target."
 agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training."
 agents_url = "https://exofop.ipac.caltech.edu/robots.txt"
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://exofop.ipac.caltech.edu/tess/", x = "ExoFOP" } ]
 
 [[source]]
@@ -904,6 +985,7 @@ group = "Exoplanets and radial velocities"
 holds = "exoplanet.eu planet catalogue"
 url = "https://exoplanet.eu/catalog/"
 tips = "Download the whole catalogue as one file, or use TAP. Do not fetch planet pages one by one."
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://exoplanet.eu/catalog/", x = "Catalogue of Exoplanets" },
  { n = "TAP", u = "http://voparis-tap-planeto.obspm.fr/tap/availability", x = "available>\\s*true" },
@@ -916,6 +998,7 @@ group = "Exoplanets and radial velocities"
 holds = "Geneva data platform: CORALIE, HARPS and CHEOPS products"
 url = "https://dace.unige.ch/"
 tips = "Use the dace-query Python package. Some data needs an account."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://dace.unige.ch/dashboard/", x = "(?i)dace" } ]
 
 [[source]]
@@ -927,6 +1010,7 @@ url = "https://www.exoclock.space/"
 tips = "ExoClock publishes its whole planet list as one JSON file. Fetch that, not one page per planet."
 agents = "ExoClock's robots.txt turns away AI crawlers and AI assistants by name, and closes its observation pages to all robots. Ask the user to download what they need."
 agents_url = "https://www.exoclock.space/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "ExoClock", u = "https://www.exoclock.space/database/planets_json", x = "priority" },
  { n = "ETD", u = "https://var.astro.cz/en/Exoplanets", x = "(?i)transit" },
@@ -941,6 +1025,7 @@ group = "Exoplanets and radial velocities"
 holds = "ELODIE and SOPHIE spectra; ESPaDOnS and NARVAL polarised spectra"
 url = "http://atlas.obs-hp.fr/elodie/"
 tips = "Search by star, then download only those spectra."
+agents_unread = ["atlas.obs-hp.fr"]
 checks = [
  { n = "ELODIE", u = "http://atlas.obs-hp.fr/elodie/", x = "ELODIE" },
  { n = "PolarBase", u = "http://polarbase.irap.omp.eu/", x = "(?i)polarbase" },
@@ -955,6 +1040,7 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "VLA, VLBA, GBT and VLASS"
 url = "https://data.nrao.edu/portal/"
 tips = "Find observations with TAP, then request files through the archive tool. Ask for calibrated or averaged data to save bandwidth. NRAO posts outages at status.nrao.edu."
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://data-query.nrao.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+tap_schema.obscore", x = "obs_id\\s+\\S" },
  { n = "Portal", u = "https://data.nrao.edu/portal/", x = "(?i)archive" },
@@ -967,6 +1053,7 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "ALMA observations. Three regional centres serve the same data"
 url = "https://almascience.org/aq/"
 tips = "Use astroquery.alma or TAP, and the regional centre nearest you. Download product files before asking for raw data."
+agents_read = 2026-12-29
 checks = [
  { n = "Europe (ESO)", role = "mirror", u = "https://almascience.eso.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
  { n = "North America (NRAO)", role = "mirror", u = "https://almascience.nrao.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
@@ -982,6 +1069,7 @@ url = "https://data.csiro.au/"
 tips = "For pulsar parameters install psrqpy or the psrcat file once instead of querying the web form. Large CASDA files are staged from tape, so ask only for what you need."
 agents = "The data portal's robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and does not allow use for AI training. The ATNF site asks for 10 seconds between requests."
 agents_url = "https://data.csiro.au/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "Data Access Portal", u = "https://data.csiro.au/dap/ws/v2/collections?q=PPTA&rpp=1", x = "totalResults" },
  { n = "CASDA TAP", u = "https://casda.csiro.au/casda_vo_tools/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
@@ -997,6 +1085,7 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "LOFAR Long-Term Archive, LoTSS, Apertif, WSRT"
 url = "https://vo.astron.nl/"
 tips = "Use the VO service for catalogues and images. Raw LOFAR data is staged from tape and needs an account: request small batches."
+agents_read = 2026-12-29
 checks = [
  { n = "VO TAP", u = "https://vo.astron.nl/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
  { n = "Data Explorer", u = "https://science.astron.nl/sdc/astron-data-explorer/", x = "ASTRON Data Explorer" },
@@ -1014,6 +1103,7 @@ tips = "Find observations with TAP, then submit jobs with manta-ray-client or gi
 agents = "Its robots.txt turns away named AI crawlers (GPTBot, ClaudeBot and others) and closes the job API to robots. Submit jobs only for the user, with their key and an official client."
 agents_url = "https://asvo.mwatelescope.org/robots.txt"
 key_help = "Free API key from an MWA ASVO account"
+agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "http://vo.mwatelescope.org/mwa_asvo/tap/availability", x = "available>\\s*true" },
  { n = "Website", u = "https://asvo.mwatelescope.org/", x = "MWA ASVO" },
@@ -1028,6 +1118,7 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "SARAO archive and the MeerTime pulsar portal"
 url = "https://archive.sarao.ac.za/"
 tips = "Raw data needs an account and is very large. Look for released products first. Pulsar data is at pulsars.org.au."
+agents_read = 2026-12-29
 checks = [
  { n = "SARAO archive", u = "https://archive.sarao.ac.za/", x = "MeerKAT" },
  { n = "Pulsar portal", u = "https://pulsars.org.au/", x = "(?i)pulsar" },
@@ -1040,6 +1131,7 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "Giant Metrewave Radio Telescope data"
 url = "https://naps.ncra.tifr.res.in/goa/"
 tips = "Needs an account to request data. Files are prepared on request, so ask for a few at a time."
+agents_read = 2026-12-29
 checks = [ { n = "Website", u = "https://naps.ncra.tifr.res.in/goa/", x = "GMRT Online Archive" } ]
 
 [[source]]
@@ -1049,6 +1141,7 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "FAST telescope data and the GPPS pulsar survey"
 url = "https://fast.bao.ac.cn/"
 tips = "Data is released on request after the private period. The GPPS page is a small static site."
+agents_read = 2026-12-29
 checks = [
  { n = "FAST", u = "https://fast.bao.ac.cn/cms/category/data_access_en/", x = "(?i)fast" },
  { n = "GPPS", u = "http://zmtt.bao.ac.cn/GPPS/", x = "GPPS" },
@@ -1063,6 +1156,7 @@ url = "https://www.chime-frb.ca/"
 tips = "Use the CHIME/FRB JSON API or download the catalogue file once. Baseband data is on CANFAR."
 agents = "CHIME/FRB publishes a guide for agents. It offers a read-only JSON API with no key, at https://chime-frb.ca/api/v1. Fetch rows a page at a time, up to 1,000 each, and name the fields you want. A 503 reply is brief, so try again shortly. Cite the papers listed with each catalogue."
 agents_url = "https://www.chime-frb.ca/llms.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "CHIME/FRB", u = "https://www.chime-frb.ca/catalog", x = "(?i)chime" },
  { n = "DSA-110", u = "https://code.deepsynoptic.org/dsa110-archive/", x = "(?i)dsa" },
@@ -1077,6 +1171,7 @@ url = "https://nanograv.org/science/data"
 tips = "NANOGrav releases are on Zenodo. The glitch table is one page: fetch it once."
 agents = "The Jodrell Bank site's robots.txt asks for 10 seconds between requests."
 agents_url = "https://www.jb.man.ac.uk/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "NANOGrav", u = "https://nanograv.org/science/data", x = "NANOGrav" },
  { n = "Jodrell Bank glitches", u = "https://www.jb.man.ac.uk/pulsar/glitches.html", x = "(?i)glitch" },
@@ -1089,6 +1184,9 @@ group = "Radio, pulsars and fast radio bursts"
 holds = "ALFALFA, VAST, WALLABY, BeSSeL and VERA"
 url = "http://egg.astro.cornell.edu/alfalfa/data/"
 tips = "Small project sites with fixed catalogue files. Download once. ASKAP images are in CASDA."
+agents = "The VERA site's robots.txt asks for 10 seconds between requests."
+agents_url = "https://www.miz.nao.ac.jp/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "ALFALFA", u = "http://egg.astro.cornell.edu/alfalfa/data/", x = "(?i)alfa" },
  { n = "VAST", u = "https://www.vast-survey.org/", x = "VAST" },
@@ -1105,6 +1203,7 @@ group = "Solar System, Sun and time"
 holds = "Ephemerides and small-body data"
 url = "https://ssd.jpl.nasa.gov/"
 tips = "Send one request at a time and wait for each reply. Ask for a whole time range in one call. For heavy use, download SPICE kernels and compute locally."
+agents_read = 2026-12-29
 checks = [
  { n = "Horizons API", u = "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='YES'&MAKE_EPHEM='NO'", x = "Horizons API" },
  { n = "Small-Body Database", u = "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=433", x = "Eros" },
@@ -1119,6 +1218,7 @@ url = "https://www.minorplanetcenter.net/"
 tips = "Download MPCORB.DAT once a day at most, instead of asking for one orbit at a time. The APIs take a JSON body."
 agents = "Its robots.txt asks for 20 seconds between requests and closes the search pages (/db_search/) to robots. Use the APIs or the bulk files."
 agents_url = "https://www.minorplanetcenter.net/robots.txt"
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://www.minorplanetcenter.net/", x = "Minor Planet Center" },
  { n = "API", method = "GET", header = "Content-Type: application/json", data = "{\"obscode\":\"500\"}", u = "https://data.minorplanetcenter.net/api/obscodes", x = "(?i)geocentric" },
@@ -1131,6 +1231,7 @@ group = "Solar System, Sun and time"
 holds = "Miriade ephemerides, SkyBoT (known asteroids in a field) and SsODNet names"
 url = "https://ssp.imcce.fr/webservices/"
 tips = "SkyBoT cone searches are slow. Keep fields small and send one at a time."
+agents_read = 2026-12-29
 checks = [
  { n = "Miriade", u = "https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php?-name=p:Mars&-ep=2460000.5&-nbd=1&-mime=json", x = "Mars" },
  { n = "SsODNet", u = "https://api.ssodnet.imcce.fr/quaero/1/sso/Ceres", x = "Ceres" },
@@ -1143,6 +1244,7 @@ group = "Solar System, Sun and time"
 holds = "Data from planetary missions"
 url = "https://pds.nasa.gov/"
 tips = "Search with the registry API, then download from the node that holds the data."
+agents_read = 2026-12-29
 checks = [
  { n = "Registry API", u = "https://pds.nasa.gov/api/search/1/products?limit=1", x = "\"hits\"" },
  { n = "Website", u = "https://pds.nasa.gov/", x = "(?i)planetary data system" },
@@ -1155,6 +1257,7 @@ group = "Solar System, Sun and time"
 holds = "UT1−UTC, polar motion and leap seconds. astropy needs these for precise times"
 url = "https://datacenter.iers.org/"
 tips = "astropy downloads and caches this file for you. Do not clear the cache in each job, and turn off auto-download on clusters."
+agents_read = 2026-12-29
 checks = [
  { n = "IERS data centre", u = "https://datacenter.iers.org/data/latestVersion/bulletinA.txt", x = "(?i)earth orientation" },
  { n = "Paris", role = "mirror", u = "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat", x = "INTERNATIONAL EARTH ROTATION" },
@@ -1168,6 +1271,7 @@ group = "Solar System, Sun and time"
 holds = "Ephemerides, site lists and example files that astropy downloads"
 url = "https://data.astropy.org/"
 tips = "Keep astropy's cache between runs. It tries the mirror by itself."
+agents_unread = ["data.astropy.org"]
 checks = [
  { n = "Main", u = "http://data.astropy.org/", x = "(?i)astropy" },
  { n = "Mirror", role = "mirror", u = "https://www.astropy.org/astropy-data/", x = "(?i)astropy" },
@@ -1180,6 +1284,7 @@ group = "Solar System, Sun and time"
 holds = "SDO images and magnetograms, and the Virtual Solar Observatory"
 url = "http://jsoc.stanford.edu/"
 tips = "Use sunpy's Fido. JSOC exports need a registered email address: ask for cutouts and a coarser cadence."
+agents_read = 2026-12-29
 checks = [
  { n = "JSOC", u = "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?op=series_struct&ds=hmi.M_720s", x = "magnetograms" },
  { n = "VSO", u = "https://sdac.virtualsolar.org/cgi/search", x = "(?i)virtual solar" },
@@ -1192,6 +1297,7 @@ group = "Solar System, Sun and time"
 holds = "Ground-based helioseismology and magnetograms of the Sun from the National Solar Observatory"
 url = "https://gong.nso.edu/data/"
 tips = "It does not answer some hosting providers, GitHub included, so a timeout from a cloud server does not mean it is down: try from another network."
+agents_read = 2026-12-29
 checks = [
  { n = "GONG", blocked = true, u = "https://gong2.nso.edu/archive/patch.pl", x = "(?i)gong" },
 ]
@@ -1203,6 +1309,7 @@ group = "Solar System, Sun and time"
 holds = "BiSON open data and the SONG archive"
 url = "http://bison.ph.bham.ac.uk/opendata"
 tips = "BiSON files are fixed: download once. SONG needs an account for data."
+agents_unread = ["bison.ph.bham.ac.uk"]
 checks = [
  { n = "BiSON", u = "http://bison.ph.bham.ac.uk/opendata", x = "BiSON" },
  { n = "SONG", u = "https://soda.phys.au.dk/", x = "(?i)song|soda" },
@@ -1216,6 +1323,7 @@ holds = "Finds the sky position of any image"
 url = "https://nova.astrometry.net/"
 tips = "For more than a few images install the solver locally with its index files. Give a scale and rough position to shorten each job."
 key_help = "Free API key from an Astrometry.net account"
+agents_read = 2026-12-29
 checks = [
  { n = "Website", u = "https://nova.astrometry.net/", x = "(?i)astrometry" },
  { n = "API", keys = ["ASTROMETRY_API_KEY"], data = "request-json={\"apikey\":\"{ASTROMETRY_API_KEY}\"}", u = "https://nova.astrometry.net/api/login", x = "success" },
@@ -1233,6 +1341,7 @@ agents = "Asks agents to fetch only a few known records through the API, and to 
 agents_url = "https://zenodo.org/llms.txt"
 limit = "Guests: 60 requests a minute and 2,000 an hour. Search: 30 a minute."
 limit_url = "https://developers.zenodo.org/"
+agents_read = 2026-12-29
 checks = [ { n = "API", u = "https://zenodo.org/api/records/8300645", x = "8300645" } ]
 
 [[source]]
@@ -1242,6 +1351,7 @@ group = "General repositories"
 holds = "Data sets, including Mount Wilson HK"
 url = "https://dataverse.harvard.edu/"
 tips = "Use the API to list a data set's files, then download the ones you need."
+agents_unread = ["dataverse.harvard.edu"]
 checks = [ { n = "API", u = "https://dataverse.harvard.edu/api/info/version", x = "\"status\"\\s*:\\s*\"OK\"" } ]
 
 [[source]]
@@ -1255,6 +1365,7 @@ agents = "GitHub asks anyone who wants to crawl it to contact them first, and po
 agents_url = "https://github.com/robots.txt"
 limit = "GitHub API: 60 requests an hour without a token."
 limit_url = "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+agents_read = 2026-12-29
 checks = [
  { n = "GitHub", u = "https://github.com/inpta/InPTA.DR1", x = "InPTA" },
  { n = "GitLab", u = "https://gitlab.com/api/v4/projects/IPTA%2FDR2", x = "IPTA" },
