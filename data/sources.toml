@@ -3,6 +3,7 @@
 #   n = label, u = URL, x = expected text, role = "main" (default), "mirror" or "copy"
 #   keys = secrets the check needs; {NAME} in header, user or data is replaced by the secret
 #   header = one request header, user = "name:password", data = POST body
+#   blocked = true: does not answer GitHub's servers but works elsewhere, so no reply means "Can't tell", not "Down"
 # agents = the service's own notice for AI agents or robots, in our words, agents_url = where. Read on 2026-12-29.
 # limit = a limit the service itself publishes, limit_url = where. Leave both out if it publishes none.
 
@@ -1169,7 +1170,7 @@ url = "http://jsoc.stanford.edu/"
 tips = "Use sunpy's Fido. JSOC exports need a registered email address: ask for cutouts and a coarser cadence."
 checks = [
  { n = "JSOC", u = "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?op=series_struct&ds=hmi.M_720s", x = "magnetograms" },
- { n = "GONG", u = "https://gong2.nso.edu/archive/patch.pl", x = "(?i)gong" },
+ { n = "GONG", blocked = true, u = "https://gong2.nso.edu/archive/patch.pl", x = "(?i)gong" },
  { n = "VSO", u = "https://sdac.virtualsolar.org/cgi/search", x = "(?i)virtual solar" },
 ]
 

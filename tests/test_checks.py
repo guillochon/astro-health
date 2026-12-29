@@ -48,7 +48,7 @@ class Judge(unittest.TestCase):
     def test_states(self):
         for want, args in [("up", (self.c, 0, 200, "say hello")), ("up", (self.c, 28, 200, "hello, then cut off")), ("down", (self.c, 0, 200, "nothing")), ("down", (self.c, 28, 0, "")), ("down", (self.c, 0, 503, "hello")),
                            ("down", (self.c, 0, 200, "<title>LTA down for maintenance</title> hello")), ("down", (self.c, 0, 200, "hello, currently offline for maintenance")),
-                           ("up", (self.c, 0, 200, "hello. Another service is currently unavailable")), ("refused", (self.c, 0, 403, "")), ("refused", (self.c, 0, 429, "")), ("down", (self.c, 0, 403, "archive is temporarily unavailable")), ("refused", (self.k, 0, 401, ""))]:
+                           ("up", (self.c, 0, 200, "hello. Another service is currently unavailable")), ("refused", (self.c, 0, 403, "")), ("refused", (self.c, 0, 429, "")), ("down", (self.c, 0, 403, "archive is temporarily unavailable")), ("refused", (self.k, 0, 401, "")), ("refused", (dict(self.c, blocked=True), 28, 0, "")), ("down", (dict(self.c, blocked=True), 0, 500, ""))]:
             with self.subTest(args=args[1:]): self.assertEqual(check.judge(*args)[0], want)
     def test_no_key(self): self.assertEqual(check.run(self.k, (1, 1), {"K_X": " "})["state"], "key_needed")
     def test_overall(self):

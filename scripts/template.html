@@ -72,7 +72,7 @@ footer{margin:3rem 0;color:var(--mute);font-size:.9rem}
 <dt><span class="s partial">Partly down</span></dt><dd>The main site works, but at least one check failed.</dd>
 <dt><span class="s mirror">Mirror only</span></dt><dd>The main site failed. A mirror or cloud copy works, though it may hold less or older data.</dd>
 <dt><span class="s down">Down</span></dt><dd>No reply, an error, a maintenance page, or a reply without the expected content. Failures are retried from two other servers, and all three must fail.</dd>
-<dt><span class="s refused">Can't tell</span></dt><dd>The server answers but refuses automated checks. It may work in your browser.</dd>
+<dt><span class="s refused">Can't tell</span></dt><dd>The server refuses automated checks, or does not answer GitHub's servers. It may work for you.</dd>
 <dt><span class="s key_needed">Key needed</span></dt><dd>The check needs an API key that is not set yet.</dd></dl>
 <h2>Reliability</h2>
 <p>Every check is logged. The score is the percentage of checks of the main service that passed over the last 90 days. A down event is a check going from working to down. A source is called fragile if it scores below 95%, or has 5 or more down events for each check. No score is shown until there are 14 days of data, which is 56 checks. Records began on December 29, 2026.</p>

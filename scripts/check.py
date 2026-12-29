@@ -49,6 +49,7 @@ def judge(c, code, http, body):
     """Turn a reply into (state, note). States: up, down, refused, key_needed."""
     found = re.search(c["x"], body)
     if http == 200 and found and not DOWN_TEXT.search(body): return "up", ""   # also when a long download was cut off
+    if code in (7, 28) and c.get("blocked"): return "refused", "Does not answer GitHub's servers, though it has worked from elsewhere"
     if code: return "down", CURL_ERR.get(code, f"Connection failed (curl {code})")
     if http != 200 and re.search(r"(?i)temporarily unavailable", body): return "down", f"Says it is temporarily unavailable (HTTP {http})"
     if http in (401, 403) and c.get("keys"): return "refused", f"Key was refused (HTTP {http})"
