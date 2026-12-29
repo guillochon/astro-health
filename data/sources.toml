@@ -1,0 +1,1189 @@
+# One [[source]] per service. Each line of `checks` is one fixed request; the check passes only if
+# the server answers 200 and the first part of the reply matches `x`, a regular expression.
+#   n = label, u = URL, x = expected text, role = "main" (default), "mirror" or "copy"
+#   keys = secrets the check needs; {NAME} in header, user or data is replaced by the secret
+#   header = one request header, user = "name:password", data = POST body
+# limit = a limit the service itself publishes, limit_url = where. Leave both out if it publishes none.
+
+# ---------------------------------------------------------------- Mission and observatory archives
+[[source]]
+id = "mast"
+name = "MAST"
+group = "Mission and observatory archives"
+holds = "Hubble, Webb, Kepler, K2, TESS, GALEX and Pan-STARRS"
+url = "https://archive.stsci.edu/"
+tips = "Use astroquery.mast. Find products with one query, then download only the files you need. For many TESS, Kepler or Hubble files, read the free public S3 bucket instead of the archive servers."
+limit = "Large queries return at most about 500,000 rows."
+limit_url = "https://mast.stsci.edu/api/v0/"
+checks = [
+ { n = "Portal API", u = "https://mast.stsci.edu/api/v0/invoke?request=%7B%22service%22%3A%22Mast.Name.Lookup%22%2C%22params%22%3A%7B%22input%22%3A%22M101%22%2C%22format%22%3A%22json%22%7D%7D", x = "resolvedCoordinate" },
+ { n = "TAP", u = "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+dbo.obspointing", x = "obs_id\\s+\\S" },
+ { n = "Pan-STARRS catalogue", u = "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=210.8&dec=54.3&radius=0.01", x = "objName" },
+ { n = "Pan-STARRS images", u = "https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=210.8&dec=54.3&filters=g", x = "projcell" },
+ { n = "TESScut", u = "https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=10&dec=10", x = "sectorName" },
+ { n = "AWS S3", role = "copy", u = "https://stpubdata.s3.amazonaws.com/?list-type=2&max-keys=1&prefix=tess/public/", x = "<Contents>" },
+]
+
+[[source]]
+id = "irsa"
+name = "IRSA"
+group = "Mission and observatory archives"
+holds = "2MASS, WISE and NEOWISE, Spitzer, ZTF, PTF, Herschel, Planck, Euclid Q1 and SPHEREx"
+url = "https://irsa.ipac.caltech.edu/"
+tips = "Use TAP with small regions, and upload a table for many positions instead of looping over cone searches. Use async jobs for long queries. WISE and other bulk data are on public S3."
+checks = [
+ { n = "TAP", u = "https://irsa.ipac.caltech.edu/TAP/sync?FORMAT=csv&QUERY=SELECT+table_name+FROM+TAP_SCHEMA.tables+WHERE+table_name='fp_psc'", x = "fp_psc" },
+ { n = "ZTF light curves", u = "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?ID=686103400067717&FORMAT=csv&BAD_CATFLAGS_MASK=32768", x = "^oid,expid" },
+ { n = "AWS S3", role = "copy", u = "https://nasa-irsa-wise.s3.amazonaws.com/?list-type=2&max-keys=1", x = "<Contents>" },
+]
+
+[[source]]
+id = "heasarc"
+name = "HEASARC"
+group = "Mission and observatory archives"
+holds = "NASA high-energy missions: Fermi, NICER, NuSTAR, Swift, RXTE, IXPE, ROSAT and older missions"
+url = "https://heasarc.gsfc.nasa.gov/"
+tips = "Search with TAP or astroquery.heasarc, then fetch only the observations you need. For bulk files use the public S3 bucket."
+checks = [
+ { n = "TAP", u = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync?LANG=ADQL&REQUEST=doQuery&QUERY=SELECT+TOP+1+name+FROM+uhuru4", x = "<VOTABLE" },
+ { n = "Files", u = "https://heasarc.gsfc.nasa.gov/FTP/", x = "Index of /FTP" },
+ { n = "Fermi FSSC", u = "https://fermi.gsfc.nasa.gov/ssc/data/access/", x = "FSSC" },
+ { n = "Swift GSFC", u = "https://swift.gsfc.nasa.gov/results/transients/", x = "(?i)swift" },
+ { n = "AWS S3", role = "copy", u = "https://nasa-heasarc.s3.amazonaws.com/?list-type=2&max-keys=1", x = "<Contents>" },
+]
+
+[[source]]
+id = "chandra"
+name = "Chandra Data Archive"
+group = "Mission and observatory archives"
+holds = "Chandra observations and the Chandra Source Catalog"
+url = "https://cda.harvard.edu/chaser/"
+tips = "Use the CIAO tools download_chandra_obsid and search_csc, or TAP. Fetch only the file types you need."
+checks = [
+ { n = "ChaSeR", u = "https://cda.harvard.edu/chaser/", x = "(?i)chaser" },
+ { n = "Source catalog TAP", u = "http://cda.cfa.harvard.edu/csc21tap/availability", x = "available>\\s*true" },
+ { n = "Files", u = "https://cxc.cfa.harvard.edu/cdaftp/byobsid/", x = "Index of /cdaftp" },
+]
+
+[[source]]
+id = "esa"
+name = "ESA science archives"
+group = "Mission and observatory archives"
+holds = "XMM-Newton, INTEGRAL, Herschel, Planck, Euclid, planetary missions, and ESA copies of Hubble and Webb"
+url = "https://www.cosmos.esa.int/web/esdc"
+tips = "Each mission has its own TAP service. Use astroquery's esa modules, prefer async jobs for anything slow, and log out of sessions you open."
+checks = [
+ { n = "XMM-Newton", u = "https://nxsa.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+observation_id+FROM+xsa.v_public_observations", x = "observation_id\\s+\\S" },
+ { n = "INTEGRAL", u = "https://isla.esac.esa.int/tap/tap/availability", x = "available>\\s*true" },
+ { n = "Euclid", u = "https://eas.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+table_name+FROM+tap_schema.tables", x = "table_name\\s+\\S" },
+ { n = "Herschel", u = "https://archives.esac.esa.int/hsa/whsa-tap-server/tap/availability", x = "available>\\s*true" },
+ { n = "Planck", u = "https://pla.esac.esa.int/", x = "(?i)planck" },
+ { n = "Planetary (PSA)", u = "https://psa.esa.int/psa-tap/tap/availability", x = "available>\\s*true" },
+ { n = "ESASky", u = "https://sky.esa.int/esasky-tap/tap/availability", x = "available>\\s*true" },
+ { n = "Hipparcos and COSMOS pages", u = "https://www.cosmos.esa.int/web/hipparcos", x = "Hipparcos" },
+ { n = "Hubble copy", role = "copy", u = "https://hst.esac.esa.int/tap-server/tap/availability", x = "available>\\s*true" },
+ { n = "Webb copy", role = "copy", u = "https://jwst.esac.esa.int/server/tap/availability", x = "available>\\s*true" },
+]
+
+[[source]]
+id = "gaia"
+name = "Gaia Archive"
+group = "Mission and observatory archives"
+holds = "Gaia positions, parallaxes, photometry, spectra and light curves"
+url = "https://gea.esac.esa.int/archive/"
+tips = "Use astroquery.gaia. Upload a target table and join it in one ADQL query rather than sending one query per star. Use async jobs for large results, and delete finished jobs. For the full catalogue, download the files."
+checks = [
+ { n = "ESA TAP", u = "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id+FROM+gaiadr3.gaia_source", x = "source_id\\s+\\d" },
+ { n = "ESA files", u = "https://cdn.gea.esac.esa.int/Gaia/gdr3/", x = "File Browser" },
+ { n = "ARI Heidelberg", role = "mirror", u = "https://gaia.ari.uni-heidelberg.de/tap/availability", x = "available>\\s*true" },
+ { n = "AIP Potsdam", role = "mirror", u = "https://gaia.aip.de/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id+FROM+gaiadr3.gaia_source", x = "source_id\\W+\\d" },
+]
+
+[[source]]
+id = "eso"
+name = "ESO Science Archive"
+group = "Mission and observatory archives"
+holds = "VLT, VLTI, La Silla, VISTA and VST: HARPS, ESPRESSO, NIRPS, GRAVITY, VVVX"
+url = "https://archive.eso.org/scienceportal/home"
+tips = "Query metadata with TAP first (astroquery.eso), then download only matching files. Prefer reduced products to raw frames."
+checks = [
+ { n = "TAP", u = "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+dp_id+FROM+dbo.raw", x = "dp_id\\s+\\S" },
+ { n = "Science Portal", u = "https://archive.eso.org/scienceportal/home", x = "<html" },
+]
+
+[[source]]
+id = "noirlab"
+name = "NOIRLab Astro Data Archive and Data Lab"
+group = "Mission and observatory archives"
+holds = "DECam, Mayall and other NOIRLab data; DES, Legacy Surveys and SMASH catalogues; SPARCL spectra"
+url = "https://astroarchive.noirlab.edu/"
+tips = "Use Data Lab for catalogue queries and run heavy work in its notebooks, next to the data. Use the archive API to find images before downloading."
+checks = [
+ { n = "Archive API", u = "https://astroarchive.noirlab.edu/api/version/", x = "^\\s*\\d" },
+ { n = "Data Lab TAP", u = "https://datalab.noirlab.edu/tap/availability", x = "available>\\s*true" },
+ { n = "SPARCL", u = "https://astrosparcl.datalab.noirlab.edu/api/version/", x = "^\\s*\\d" },
+]
+
+[[source]]
+id = "gemini"
+name = "Gemini Observatory Archive"
+group = "Mission and observatory archives"
+holds = "Gemini North and South, including MAROON-X"
+url = "https://archive.gemini.edu/"
+tips = "Many network ranges must log in first, because of heavy robot traffic. Always limit a search by date or programme."
+limit = "Up to 2,000 results when a search has a date or programme."
+limit_url = "https://archive.gemini.edu/help/index.html"
+key_help = "Session cookie from a free archive account"
+checks = [
+ { n = "JSON API", keys = ["GEMINI_SESSION"], header = "Cookie: gemini_archive_session={GEMINI_SESSION}", u = "https://archive.gemini.edu/jsonsummary/canonical/NotFail/20240101", x = "^\\s*\\[" },
+]
+
+[[source]]
+id = "koa"
+name = "Keck Observatory Archive"
+group = "Mission and observatory archives"
+holds = "Keck instruments, including HIRES and KPF"
+url = "https://koa.ipac.caltech.edu/"
+tips = "Use the pykoa client or TAP to pick files, then download only those."
+checks = [
+ { n = "TAP", u = "https://koa.ipac.caltech.edu/TAP/sync?query=select+koaid+from+koa_hires+where+rownum%3C2&format=csv", x = "koaid\\s+\\S" },
+]
+
+[[source]]
+id = "neid"
+name = "NEID Archive"
+group = "Mission and observatory archives"
+holds = "NEID spectra and radial velocities"
+url = "https://neid.ipac.caltech.edu/"
+tips = "Use the pyneid client or TAP."
+checks = [ { n = "Website", u = "https://neid.ipac.caltech.edu/search.php", x = "NEID" } ]
+
+[[source]]
+id = "cadc"
+name = "CADC and CANFAR"
+group = "Mission and observatory archives"
+holds = "CFHT, SPIRou, MOST, JCMT, VLASS images, CHIME/FRB data, and copies of Hubble, Webb and TESS metadata"
+url = "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/"
+tips = "Use astroquery.cadc or TAP. Use the cutout service instead of whole images."
+checks = [
+ { n = "CADC TAP", u = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+observationID+FROM+caom2.Observation", x = "observationID\\s+\\S" },
+ { n = "CANFAR", u = "https://ws-uv.canfar.net/youcat/availability", x = "available>\\s*true" },
+]
+
+[[source]]
+id = "subaru"
+name = "Subaru: SMOKA and HSC"
+group = "Mission and observatory archives"
+holds = "Subaru and other Japanese telescopes (SMOKA); Hyper Suprime-Cam survey releases"
+url = "https://smoka.nao.ac.jp/"
+tips = "Both need a free account to download. For HSC use the cutout service or catalogue SQL, not whole tracts."
+key_help = "Free HSC public data release account"
+checks = [
+ { n = "SMOKA", u = "https://smoka.nao.ac.jp/", x = "SMOKA" },
+ { n = "HSC data release site", u = "https://hsc-release.mtk.nao.ac.jp/doc/", x = "Hyper Suprime-Cam" },
+ { n = "HSC files", keys = ["HSC_USER", "HSC_PASSWORD"], user = "{HSC_USER}:{HSC_PASSWORD}", u = "https://hsc-release.mtk.nao.ac.jp/archive/filetree/", x = "(?i)index of|<html" },
+]
+
+[[source]]
+id = "darts"
+name = "DARTS"
+group = "Mission and observatory archives"
+holds = "JAXA missions: MAXI, Suzaku, Ginga, Hitomi, XRISM"
+url = "https://darts.isas.jaxa.jp/"
+tips = "Download from the public file tree with one connection. Suzaku and Ginga are also at HEASARC."
+checks = [
+ { n = "Website", u = "https://darts.isas.jaxa.jp/missions/maxi/", x = "DARTS" },
+ { n = "Files", u = "https://data.darts.isas.jaxa.jp/pub/", x = "Index of /pub" },
+]
+
+[[source]]
+id = "ssdc"
+name = "SSDC"
+group = "Mission and observatory archives"
+holds = "ASI missions: AGILE, BeppoSAX, and Italian copies of Swift, NuSTAR and Fermi data"
+url = "https://www.ssdc.asi.it/"
+tips = "Mostly web forms. Use HEASARC for scripted access to the shared missions."
+checks = [
+ { n = "Website", u = "https://www.ssdc.asi.it/", x = "SSDC" },
+ { n = "AGILE", u = "https://agile.ssdc.asi.it/", x = "AGILE" },
+]
+
+[[source]]
+id = "ukssdc"
+name = "UK Swift Science Data Centre"
+group = "Mission and observatory archives"
+holds = "Swift data and on-demand XRT light curves, spectra and positions"
+url = "https://www.swift.ac.uk/"
+tips = "Use the swifttools Python package. On-demand products use real compute time, so check for an existing product before asking for a new one."
+checks = [ { n = "Data portal", u = "https://www.swift.ac.uk/swift_portal/", x = "UKSSDC" } ]
+
+[[source]]
+id = "lambda"
+name = "LAMBDA"
+group = "Mission and observatory archives"
+holds = "Cosmic microwave background data: COBE and DIRBE, WMAP, ACT, SPT"
+url = "https://lambda.gsfc.nasa.gov/"
+tips = "Static files. Download once and keep a local copy."
+checks = [ { n = "Website", u = "https://lambda.gsfc.nasa.gov/product/cobe/", x = "LAMBDA" } ]
+
+[[source]]
+id = "erosita"
+name = "eROSITA-DE"
+group = "Mission and observatory archives"
+holds = "eROSITA all-sky survey release (eRASS1)"
+url = "https://erosita.mpe.mpg.de/dr1/"
+tips = "Catalogue files are static, so download once. The main catalogue is also in VizieR."
+checks = [ { n = "Data release 1", u = "https://erosita.mpe.mpg.de/dr1/", x = "(?i)erosita" } ]
+
+[[source]]
+id = "lco"
+name = "Las Cumbres Observatory Archive"
+group = "Mission and observatory archives"
+holds = "Images and spectra from the LCO robotic telescopes"
+url = "https://archive.lco.global/"
+tips = "The API pages its results: always filter by date, object or proposal, and do not walk the whole archive. Public data needs no token."
+checks = [ { n = "API", u = "https://archive-api.lco.global/frames/?limit=1", x = "\"results\"" } ]
+
+[[source]]
+id = "ia2"
+name = "IA2"
+group = "Mission and observatory archives"
+holds = "Italian archives: Telescopio Nazionale Galileo with HARPS-N, LBT, Asiago"
+url = "http://archives.ia2.inaf.it/tng/"
+tips = "Use TAP for metadata, then download matching files."
+checks = [
+ { n = "TNG portal", u = "http://archives.ia2.inaf.it/tng/", x = "<html" },
+ { n = "TAP", u = "http://archives.ia2.inaf.it/vo/tap/projects/availability", x = "available>\\s*true" },
+]
+
+[[source]]
+id = "lapalma"
+name = "La Palma archives"
+group = "Mission and observatory archives"
+holds = "Isaac Newton Group, Gran Telescopio Canarias and Nordic Optical Telescope"
+url = "http://casu.ast.cam.ac.uk/casuadc/ingarch/query"
+tips = "Three separate small archives with web forms. Search by date or object, one request at a time."
+checks = [
+ { n = "ING", u = "http://casu.ast.cam.ac.uk/casuadc/ingarch/query", x = "(?i)isaac newton|\\bING\\b" },
+ { n = "GTC", u = "https://gtc.sdc.cab.inta-csic.es/gtc/", x = "GTC" },
+ { n = "NOT", u = "https://www.not.iac.es/observing/forms/fitsarchive/", x = "Nordic Optical Telescope" },
+]
+
+[[source]]
+id = "wfau"
+name = "WFAU Edinburgh"
+group = "Mission and observatory archives"
+holds = "VISTA (VVV, VHS, VIKING), UKIDSS, SuperCOSMOS and 6dFGS"
+url = "http://vsa.roe.ac.uk/"
+tips = "Use freeform SQL with a tight region, or CrossID with an uploaded list. Email results for long queries."
+checks = [
+ { n = "VISTA", u = "http://vsa.roe.ac.uk/", x = "(?i)vista" },
+ { n = "UKIDSS", u = "http://wsa.roe.ac.uk/", x = "(?i)wfcam" },
+ { n = "SuperCOSMOS", u = "http://ssa.roe.ac.uk/", x = "(?i)supercosmos" },
+ { n = "6dFGS", u = "http://www-wfau.roe.ac.uk/6dFGS/", x = "6dF" },
+]
+
+[[source]]
+id = "svom"
+name = "SVOM French Science Centre"
+group = "Mission and observatory archives"
+holds = "SVOM gamma-ray bursts and data products"
+url = "https://fsc.svom.org/"
+tips = "Alerts also go out through GCN, which is the better channel for scripts."
+checks = [ { n = "Website", u = "https://fsc.svom.org/", x = "FSC" } ]
+
+[[source]]
+id = "chinaxray"
+name = "Insight-HXMT and Einstein Probe"
+group = "Mission and observatory archives"
+holds = "Chinese X-ray missions"
+url = "http://archive.hxmt.cn/"
+tips = "Links from outside China can be slow. Use one connection and allow long timeouts."
+checks = [
+ { n = "Insight-HXMT", u = "http://archive.hxmt.cn/", x = "HXMT" },
+ { n = "Einstein Probe", u = "https://ep.bao.ac.cn/ep/", x = "(?i)einstein probe|\\bEP\\b" },
+]
+
+# ---------------------------------------------------------------- Catalogues, names and literature
+[[source]]
+id = "simbad"
+status_url = "https://cds.unistra.fr/"
+name = "SIMBAD"
+group = "Catalogues, names and literature"
+holds = "Object names, types, positions and references"
+url = "https://simbad.cds.unistra.fr/simbad/"
+tips = "Never loop over single-object queries. Send a list of names, or upload a table and join it with TAP. If Strasbourg is down, use a mirror that is up: in astroquery, set Simbad().server to its host name. Mirrors can lag behind Strasbourg."
+limit = "More than about 5 to 10 queries a second gets an address blocked for up to an hour."
+limit_url = "https://astroquery.readthedocs.io/en/latest/simbad/simbad.html"
+checks = [
+ { n = "Strasbourg", u = "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M31&output.format=ASCII", x = "Object M" },
+ { n = "Strasbourg TAP", u = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?request=doQuery&lang=adql&format=text&query=select+top+1+main_id+from+basic", x = "main_id" },
+ { n = "Harvard", role = "mirror", u = "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=M31&output.format=ASCII", x = "Object M" },
+ { n = "Cape Town (IDIA)", role = "mirror", u = "https://simbad.idia.ac.za/simbad/sim-id?Ident=M31&output.format=ASCII", x = "Object M" },
+ { n = "Cape Town TAP", role = "mirror", u = "https://simbad.idia.ac.za/simbad/sim-tap/sync?request=doQuery&lang=adql&format=text&query=select+top+1+main_id+from+basic", x = "main_id" },
+]
+
+[[source]]
+id = "vizier"
+status_url = "https://cds.unistra.fr/"
+name = "VizieR"
+group = "Catalogues, names and literature"
+holds = "Over 20,000 published catalogues and tables"
+url = "https://vizier.cds.unistra.fr/"
+tips = "Ask only for the columns and rows you need. For many positions use CDS X-Match or a TAP upload. For a whole table, download it once. If Strasbourg is down, use a mirror that is up: in astroquery, Vizier(vizier_server=host). Not every mirror holds the largest catalogues, such as Gaia."
+checks = [
+ { n = "Strasbourg", u = "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+ { n = "Strasbourg TAP", u = "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=select+top+1+HIP+from+%22I/239/hip_main%22", x = "HIP\\s+\\d" },
+ { n = "Strasbourg files", u = "https://cdsarc.cds.unistra.fr/ftp/I/239/ReadMe", x = "Hipparcos" },
+ { n = "Harvard", role = "mirror", u = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+ { n = "Tokyo (NAOJ)", role = "mirror", u = "https://vizier.nao.ac.jp/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+ { n = "Pune (IUCAA)", role = "mirror", u = "https://vizier.iucaa.in/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+ { n = "Beijing (NAOC)", role = "mirror", u = "http://vizier.china-vo.org/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+ { n = "Moscow (INASAN)", role = "mirror", u = "http://vizier.inasan.ru/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+ { n = "Cape Town (IDIA)", role = "mirror", u = "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=I/239/hip_main&HIP=1&-out=HIP,Vmag", x = "(?m)^\\s*1\\t" },
+]
+
+[[source]]
+id = "sesame"
+status_url = "https://cds.unistra.fr/"
+name = "Sesame"
+group = "Catalogues, names and literature"
+holds = "Name resolver: turns an object name into coordinates"
+url = "https://cds.unistra.fr/cgi-bin/Sesame"
+tips = "Resolve each name once and store the coordinates. astropy's SkyCoord.from_name uses this service."
+checks = [
+ { n = "Strasbourg", u = "https://cds.unistra.fr/cgi-bin/nph-sesame/-oI?M31", x = "%J\\s+10\\.68" },
+ { n = "Harvard", role = "mirror", u = "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oI?M31", x = "%J\\s+10\\.68" },
+ { n = "Beijing", role = "mirror", u = "https://vizier.china-vo.org/viz-bin/nph-sesame/-oI?M31", x = "%J\\s+10\\.68" },
+ { n = "Cape Town", role = "mirror", u = "https://vizier.idia.ac.za/viz-bin/nph-sesame/-oI?M31", x = "%J\\s+10\\.68" },
+]
+
+[[source]]
+id = "xmatch"
+status_url = "https://cds.unistra.fr/"
+name = "CDS X-Match"
+group = "Catalogues, names and literature"
+holds = "Fast matching of your table against VizieR, SIMBAD or Gaia"
+url = "http://cdsxmatch.u-strasbg.fr/"
+tips = "This is the right tool for thousands of positions. Send one uploaded table per request, one request at a time. If it is down, match locally with TOPCAT or STILTS."
+checks = [ { n = "API", u = "http://cdsxmatch.u-strasbg.fr/xmatch/api/v1/sync?request=getVersion", x = "\\d+\\.\\d+" } ]
+
+[[source]]
+id = "hips"
+status_url = "https://cds.unistra.fr/"
+name = "Aladin and HiPS image servers"
+group = "Catalogues, names and literature"
+holds = "All-sky image tiles and the hips2fits cutout service"
+url = "https://aladin.cds.unistra.fr/"
+tips = "Use hips2fits for a cutout instead of fetching tiles. Ask for the pixel size you need, and store the result."
+checks = [
+ { n = "Strasbourg 1", u = "https://alasky.cds.unistra.fr/DSS/DSSColor/properties", x = "creator_did" },
+ { n = "hips2fits", u = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&width=8&height=8&fov=0.1&ra=10&dec=10&projection=TAN&format=fits", x = "SIMPLE" },
+ { n = "MOCServer", u = "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FDSS2%2Fcolor&get=record", x = "CDS/P/DSS2/color" },
+ { n = "Strasbourg 2", role = "mirror", u = "https://alaskybis.cds.unistra.fr/DSS/DSSColor/properties", x = "creator_did" },
+ { n = "ESA", role = "mirror", u = "https://skies.esac.esa.int/DSSColor/properties", x = "creator_did" },
+ { n = "Beijing", role = "mirror", u = "https://hips.china-vo.org/hipslist", x = "hips_service_url" },
+ { n = "IRSA", role = "mirror", u = "https://irsa.ipac.caltech.edu/data/hips/list", x = "(?i)hipslist" },
+]
+
+[[source]]
+id = "ned"
+name = "NED"
+group = "Catalogues, names and literature"
+holds = "Galaxies and other extragalactic objects: names, redshifts, distances, photometry"
+url = "https://ned.ipac.caltech.edu/"
+tips = "Use TAP or the batch form for lists. Send one request at a time."
+checks = [
+ { n = "Object lookup", u = "https://ned.ipac.caltech.edu/srs/ObjectLookup?name=M31", x = "MESSIER 031" },
+ { n = "TAP", u = "https://ned.ipac.caltech.edu/tap/sync?QUERY=SELECT+TOP+1+prefname+FROM+objdir&LANG=ADQL&REQUEST=doQuery&FORMAT=text", x = "prefname" },
+]
+
+[[source]]
+id = "scix"
+name = "SciX and ADS"
+group = "Catalogues, names and literature"
+holds = "Astronomy papers, citations and full-text search"
+url = "https://scixplorer.org/"
+tips = "Use the API with your own free token, not the web pages. Ask for many papers in one call with bigquery, name only the fields you need, and read the X-RateLimit headers."
+limit = "5,000 API searches a day for each token."
+limit_url = "https://github.com/adsabs/adsabs-dev-api"
+key_help = "Free API token from your SciX or ADS account"
+checks = [
+ { n = "SciX site", u = "https://scixplorer.org/", x = "Science Explorer" },
+ { n = "ADS site", u = "https://ui.adsabs.harvard.edu/", x = "(?i)science explorer|astrophysics data system" },
+ { n = "API", keys = ["ADS_API_TOKEN"], header = "Authorization: Bearer {ADS_API_TOKEN}", u = "https://api.adsabs.harvard.edu/v1/search/query?q=star&fl=bibcode&rows=1", x = "numFound" },
+]
+
+[[source]]
+id = "arxiv"
+name = "arXiv"
+group = "Catalogues, names and literature"
+holds = "Preprints"
+url = "https://arxiv.org/"
+tips = "Send scripts to export.arxiv.org, not arxiv.org. For bulk text use the S3 buckets or Kaggle copy. Use OAI-PMH to harvest metadata."
+limit = "One API request every 3 seconds, one connection at a time, across all your machines."
+limit_url = "https://info.arxiv.org/help/api/tou.html"
+checks = [
+ { n = "Website", u = "https://arxiv.org/abs/1708.09619", x = "UTMOST" },
+ { n = "API", u = "https://export.arxiv.org/api/query?id_list=1708.09619", x = "UTMOST" },
+ { n = "export.arxiv.org", role = "mirror", u = "https://export.arxiv.org/abs/1708.09619", x = "UTMOST" },
+]
+
+[[source]]
+id = "voregistry"
+name = "Virtual Observatory registry"
+group = "Catalogues, names and literature"
+holds = "Index of every VO data service; pyvo's registry search uses it"
+url = "https://dc.g-vo.org/"
+tips = "Search the registry once to find a service, then store its URL. GAVO also hosts many smaller data sets."
+checks = [
+ { n = "GAVO", u = "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+ivoid+FROM+rr.resource", x = "ivo://" },
+ { n = "ESA", role = "mirror", u = "https://registry.euro-vo.org/regtap/tap/availability", x = "available>\\s*true" },
+ { n = "Paris", role = "mirror", u = "http://voparis-rr.obspm.fr/tap/availability", x = "available>\\s*true" },
+]
+
+[[source]]
+id = "svo"
+name = "SVO and CAB Madrid"
+group = "Catalogues, names and literature"
+holds = "Filter Profile Service, theoretical spectra, CARMENES archive"
+url = "https://svo2.cab.inta-csic.es/theory/fps/"
+tips = "Filter curves rarely change. Fetch each one once and store it."
+checks = [
+ { n = "Filter profiles", u = "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=2MASS/2MASS.J", x = "<VOTABLE" },
+ { n = "CARMENES", u = "https://carmenes.cab.inta-csic.es/", x = "(?i)carmenes" },
+]
+
+[[source]]
+id = "lines"
+name = "Atomic line lists: NIST and VALD"
+group = "Catalogues, names and literature"
+holds = "Wavelengths, energy levels and transition strengths"
+url = "https://physics.nist.gov/asd"
+tips = "Query by element and a narrow wavelength range, and store the list. VALD needs registration and replies by email."
+checks = [
+ { n = "NIST", u = "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&limits_type=0&low_w=656&upp_w=657&unit=1&format=3&line_out=0&en_unit=0&output=0&bibrefs=0&show_obs_wl=1&submit=Retrieve+Data", x = "(?i)obs_wl|wavelength|NIST" },
+ { n = "VALD", u = "http://vald.astro.uu.se/", x = "VALD" },
+]
+
+[[source]]
+id = "wds"
+name = "Washington Double Star Catalog"
+group = "Catalogues, names and literature"
+holds = "Double and multiple stars"
+url = "http://www.astro.gsu.edu/wds/"
+tips = "Download the text file once. It is also in VizieR as B/wds."
+checks = [ { n = "Website", u = "http://www.astro.gsu.edu/wds/", x = "Washington Double Star" } ]
+
+[[source]]
+id = "tevcat"
+name = "TeVCat"
+group = "Catalogues, names and literature"
+holds = "Very-high-energy gamma-ray sources"
+url = "http://tevcat.uchicago.edu/"
+tips = "Small catalogue: load it once and store it."
+checks = [ { n = "Website", u = "http://tevcat.uchicago.edu/", x = "(?i)tevcat" } ]
+
+# ---------------------------------------------------------------- Large surveys
+[[source]]
+id = "sdss"
+name = "SDSS"
+group = "Large sky surveys"
+holds = "Images, spectra and catalogues, including APOGEE and SDSS-V"
+url = "https://www.sdss.org/"
+tips = "Use CasJobs for big queries and SkyServer for small ones. For many spectra use rsync or Globus from the Science Archive Server, or its mirror."
+limit = "60 SkyServer queries a minute (stated on the DR9 help page)."
+limit_url = "https://skyserver.sdss.org/dr9/en/help/docs/limits.asp"
+checks = [
+ { n = "SkyServer SQL", u = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=select+top+1+objid+from+photoobj&format=csv", x = "objid\\s+\\d" },
+ { n = "CasJobs", u = "https://casjobs.sdss.org/CasJobs/", x = "CasJobs" },
+ { n = "Files", u = "https://data.sdss.org/sas/dr19/", x = "(?i)<html" },
+ { n = "Files mirror", role = "mirror", u = "https://data.mirror.sdss.org/sas/dr19/", x = "(?i)<html" },
+]
+
+[[source]]
+id = "desi"
+name = "DESI"
+group = "Large sky surveys"
+holds = "DESI spectra and redshifts"
+url = "https://data.desi.lbl.gov/doc/"
+tips = "For single spectra use SPARCL at NOIRLab. For bulk files use Globus or the public S3 bucket."
+checks = [
+ { n = "Files", u = "https://data.desi.lbl.gov/public/dr1/", x = "Index of /public/dr1" },
+ { n = "AWS S3", role = "copy", u = "https://desidata.s3.amazonaws.com/?list-type=2&max-keys=1", x = "<Contents>" },
+]
+
+[[source]]
+id = "legacy"
+name = "DESI Legacy Imaging Surveys"
+group = "Large sky surveys"
+holds = "DECaLS, BASS and MzLS images and catalogues"
+url = "https://www.legacysurvey.org/"
+tips = "Use the viewer's cutout API for a few objects only. For many, download bricks from NERSC or query the catalogues at NOIRLab Data Lab."
+checks = [
+ { n = "Viewer", u = "https://www.legacysurvey.org/viewer/", x = "(?i)legacy" },
+ { n = "Files at NERSC", u = "https://portal.nersc.gov/cfs/cosmo/data/legacysurvey/dr10/", x = "Index of" },
+]
+
+[[source]]
+id = "des"
+name = "Dark Energy Survey"
+group = "Large sky surveys"
+holds = "DES DR2 images and catalogues"
+url = "https://des.ncsa.illinois.edu/releases/dr2"
+tips = "Catalogue queries also work at NOIRLab Data Lab, which suits scripts better."
+checks = [ { n = "Release site", u = "https://des.ncsa.illinois.edu/releases/dr2", x = "DES" } ]
+
+[[source]]
+id = "skymapper"
+name = "SkyMapper"
+group = "Large sky surveys"
+holds = "Southern sky images and photometry"
+url = "https://skymapper.anu.edu.au/"
+tips = "Use TAP for catalogues and the image cutout service for pictures."
+checks = [ { n = "TAP", u = "https://api.skymapper.nci.org.au/public/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+object_id+FROM+dr2.master", x = "object_id\\s+\\d" } ]
+
+[[source]]
+id = "rubin"
+name = "Rubin Science Platform"
+group = "Large sky surveys"
+holds = "Rubin Observatory images, catalogues and alerts-derived tables"
+url = "https://data.lsst.cloud/"
+tips = "Needs Rubin data rights. Run analysis inside the platform rather than copying data out. Alerts are public through the brokers."
+key_help = "Access token from a Rubin Science Platform account"
+checks = [
+ { n = "Portal", u = "https://data.lsst.cloud/", x = "(?i)rubin" },
+ { n = "TAP", keys = ["RUBIN_RSP_TOKEN"], header = "Authorization: Bearer {RUBIN_RSP_TOKEN}", u = "https://data.lsst.cloud/api/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+table_name+FROM+tap_schema.tables", x = "table_name\\s+\\S" },
+]
+
+[[source]]
+id = "lamost"
+name = "LAMOST"
+group = "Large sky surveys"
+holds = "Millions of stellar spectra"
+url = "https://www.lamost.org/lmusers/"
+tips = "Recent releases need an account. Download the catalogue file once, then fetch only the spectra you need."
+checks = [ { n = "DR10", u = "https://www.lamost.org/dr10/", x = "(?i)lamost" } ]
+
+[[source]]
+id = "datacentral"
+name = "Data Central and GALAH"
+group = "Large sky surveys"
+holds = "Australian surveys: GALAH, GAMA, SAMI, 2dFGRS, OzDES"
+url = "https://datacentral.org.au/"
+tips = "Use TAP for catalogues. GALAH's full tables are static files, so download them once."
+checks = [
+ { n = "TAP", u = "https://datacentral.org.au/vo/tap/availability", x = "available>\\s*true" },
+ { n = "GALAH files", u = "https://cloud.datacentral.org.au/teamdata/GALAH/public/", x = "Index of" },
+ { n = "GALAH site", u = "https://www.galah-survey.org/", x = "GALAH" },
+]
+
+[[source]]
+id = "rave"
+name = "RAVE"
+group = "Large sky surveys"
+holds = "Radial velocities and stellar parameters (DR6)"
+url = "https://www.rave-survey.org/"
+tips = "Use TAP, or download the final tables once."
+checks = [ { n = "TAP", u = "https://www.rave-survey.org/tap/availability", x = "available>\\s*true" } ]
+
+[[source]]
+id = "tng"
+name = "IllustrisTNG"
+group = "Large sky surveys"
+holds = "Cosmological simulations, for comparison with surveys"
+url = "https://www.tng-project.org/data/"
+tips = "Snapshots are huge. Use the API's subhalo cutouts, or work in the project's own JupyterLab."
+key_help = "Free API key from a TNG account"
+checks = [
+ { n = "Website", u = "https://www.tng-project.org/data/", x = "IllustrisTNG" },
+ { n = "API", keys = ["TNG_API_KEY"], header = "api-key: {TNG_API_KEY}", u = "https://www.tng-project.org/api/", x = "simulations" },
+]
+
+# ---------------------------------------------------------------- Transients and alerts
+[[source]]
+id = "tns"
+name = "Transient Name Server"
+group = "Transients and alerts"
+holds = "Official names, discoveries and classifications of supernovae and other transients"
+url = "https://www.wis-tns.org/"
+tips = "Register a bot and send its tns_marker User-Agent. For searches over many objects, use the daily CSV files instead of the API. Cone searches have the lowest limit."
+limit = "A quota over each 60 seconds, higher for bots than for guests. The reply headers show what is left; going over returns 429."
+limit_url = "https://www.wis-tns.org/content/tns-getting-started"
+key_help = "Bot ID, bot name and API key from a free TNS account"
+checks = [
+ { n = "Website", u = "https://www.wis-tns.org/", x = "(?i)transient name server" },
+ { n = "API", keys = ["TNS_API_KEY", "TNS_BOT_ID", "TNS_BOT_NAME"], header = "User-Agent: tns_marker{\"tns_id\":{TNS_BOT_ID},\"type\":\"bot\",\"name\":\"{TNS_BOT_NAME}\"}", data = "api_key={TNS_API_KEY}&data={\"objname\":\"2011fe\"}", u = "https://www.wis-tns.org/api/get/object", x = "2011fe" },
+]
+
+[[source]]
+id = "gcn"
+name = "GCN"
+group = "Transients and alerts"
+holds = "Gamma-ray burst, gravitational-wave and neutrino alerts and circulars"
+url = "https://gcn.nasa.gov/"
+tips = "For live alerts subscribe with Kafka (gcn-kafka) instead of polling. For past circulars download the full archive file once."
+checks = [ { n = "Circulars", u = "https://gcn.nasa.gov/circulars/1.json", x = "BATSE" } ]
+
+[[source]]
+id = "gw"
+name = "GWOSC and GraceDB"
+group = "Transients and alerts"
+holds = "Gravitational-wave events and strain data"
+url = "https://gwosc.org/"
+tips = "Use the gwosc and gwpy packages, which cache files. For live alerts use GCN rather than polling GraceDB."
+checks = [
+ { n = "GWOSC", u = "https://gwosc.org/api/v2/event-versions?pagesize=1", x = "results_count" },
+ { n = "GraceDB", u = "https://gracedb.ligo.org/api/superevents/?count=1", x = "superevent_id" },
+]
+
+[[source]]
+id = "alerce"
+name = "ALeRCE"
+group = "Transients and alerts"
+holds = "ZTF and Rubin alert broker with classifications"
+url = "https://alerce.online/"
+tips = "Use the alerce Python client. For large samples ask for database access instead of looping over objects."
+checks = [ { n = "ZTF API", u = "https://api.alerce.online/ztf/v1/objects/ZTF18abbuksn", x = "ZTF18abbuksn" } ]
+
+[[source]]
+id = "fink"
+name = "Fink"
+group = "Transients and alerts"
+holds = "ZTF and Rubin alert broker"
+url = "https://ztf.fink-portal.org/"
+tips = "Send several object names in one call. Use the Data Transfer service for bulk alerts."
+checks = [ { n = "ZTF API", u = "https://api.ztf.fink-portal.org/api/v1/schema", x = "Fink" } ]
+
+[[source]]
+id = "antares"
+name = "ANTARES"
+group = "Transients and alerts"
+holds = "ZTF and Rubin alert broker at NOIRLab"
+url = "https://antares.noirlab.edu/"
+tips = "Use the antares-client package. Subscribe to a stream for live alerts instead of polling."
+checks = [ { n = "API", u = "https://api.antares.noirlab.edu/v1/loci?page%5Blimit%5D=1", x = "locus_listing" } ]
+
+[[source]]
+id = "lasair"
+name = "Lasair"
+group = "Transients and alerts"
+holds = "UK alert broker for ZTF and Rubin, with Sherlock host matching"
+url = "https://lasair.lsst.ac.uk/"
+tips = "Use the lasair client with your own token. Build a filter and read its Kafka stream instead of polling."
+limit = "100 API calls an hour and 10,000 rows a query. Power users can ask for more."
+limit_url = "https://lasair.readthedocs.io/en/main/core_functions/rest-api.html"
+key_help = "Free API token from a Lasair (ZTF) account"
+checks = [
+ { n = "Website", u = "https://lasair.lsst.ac.uk/", x = "(?i)lasair" },
+ { n = "ZTF API", keys = ["LASAIR_TOKEN"], header = "Authorization: Token {LASAIR_TOKEN}", u = "https://lasair-ztf.lsst.ac.uk/api/sherlock/position/?ra=10&dec=10&lite=true", x = "^\\s*\\{" },
+]
+
+[[source]]
+id = "atlas"
+name = "ATLAS forced photometry"
+group = "Transients and alerts"
+holds = "Light curves at any position from the ATLAS survey"
+url = "https://fallingstar-data.com/forcedphot/"
+tips = "Jobs are queued. Submit a job, then check it every 10 seconds or slower, and delete it when done. On a 429 reply wait as long as it says."
+limit = "Requests are throttled. A 429 reply says how long to wait."
+limit_url = "https://fallingstar-data.com/forcedphot/apiguide/"
+key_help = "Free API token from an ATLAS account"
+checks = [
+ { n = "Website", u = "https://fallingstar-data.com/forcedphot/", x = "ATLAS" },
+ { n = "API", keys = ["ATLAS_TOKEN"], header = "Authorization: Token {ATLAS_TOKEN}", u = "https://fallingstar-data.com/forcedphot/queue/?format=json", x = "results" },
+]
+
+[[source]]
+id = "wiserep"
+name = "WISeREP"
+group = "Transients and alerts"
+holds = "Supernova and transient spectra"
+url = "https://www.wiserep.org/"
+tips = "Search by object and download spectra as one zip file, not one by one."
+checks = [ { n = "Website", u = "https://www.wiserep.org/", x = "(?i)wiserep" } ]
+
+[[source]]
+id = "snsets"
+name = "Supernova data sets"
+group = "Transients and alerts"
+holds = "Carnegie (CSP), CfA, SDSS-II/SNLS (JLA), Union and Berkeley (LOSS) samples"
+url = "https://csp.obs.carnegiescience.edu/data"
+tips = "Fixed files on small university servers. Download each set once. Pantheon+ on GitHub combines many of them."
+checks = [
+ { n = "CSP", u = "https://csp.obs.carnegiescience.edu/data", x = "(?i)carnegie" },
+ { n = "CfA", u = "https://lweb.cfa.harvard.edu/supernova/", x = "Supernova" },
+ { n = "JLA", u = "https://supernovae.in2p3.fr/sdss_snls_jla/ReadMe.html", x = "Joint Light-curve" },
+ { n = "Union", u = "https://supernova.lbl.gov/Union/", x = "(?i)union" },
+ { n = "Berkeley (LOSS)", u = "http://heracles.astro.berkeley.edu/sndb/", x = "(?i)supernova" },
+]
+
+[[source]]
+id = "grbsites"
+name = "Gamma-ray burst instrument sites"
+group = "Transients and alerts"
+holds = "HETE-2 and Konus-Wind"
+url = "http://www.ioffe.ru/LEA/"
+tips = "Small static sites. Fetch a page once."
+checks = [
+ { n = "Konus-Wind", u = "http://www.ioffe.ru/LEA/", x = "(?i)konus|ioffe" },
+ { n = "HETE-2", u = "https://space.mit.edu/HETE/", x = "HETE" },
+]
+
+# ---------------------------------------------------------------- Variable stars and time-domain
+[[source]]
+id = "aavso"
+name = "AAVSO"
+group = "Variable stars and light curves"
+holds = "Over a century of variable-star observations, the VSX index and APASS photometry"
+url = "https://www.aavso.org/"
+tips = "Look a star up in VSX by name. For the whole index use the VizieR copy, B/vsx. Request large light-curve sets from the data download form."
+checks = [
+ { n = "VSX", u = "https://vsx.aavso.org/index.php?view=api.object&ident=RR+Lyr&format=json", x = "RR Lyr" },
+ { n = "Website", u = "https://www.aavso.org/aavso-international-database-aid", x = "AAVSO" },
+]
+
+[[source]]
+id = "asassn"
+name = "ASAS-SN Sky Patrol"
+group = "Variable stars and light curves"
+holds = "All-sky light curves since 2012"
+url = "https://asas-sn.osu.edu/"
+tips = "Use the skypatrol Python client (version 2) for stored light curves. The version 1 site measures images on demand, so it is slow and should be used for single targets."
+checks = [
+ { n = "Sky Patrol 1", u = "https://asas-sn.osu.edu/", x = "ASAS-SN" },
+ { n = "Sky Patrol 2", u = "http://asas-sn.ifa.hawaii.edu/skypatrol/", x = "ASAS-SN" },
+]
+
+[[source]]
+id = "ogle"
+name = "OGLE and ASAS (Warsaw)"
+group = "Variable stars and light curves"
+holds = "Variable stars and microlensing in the bulge, disk and Magellanic Clouds; ASAS all-sky variables"
+url = "https://ogledb.astrouw.edu.pl/~ogle/OCVS/"
+tips = "Download the packaged catalogue files instead of one page per star."
+checks = [
+ { n = "Variable stars", u = "https://ogledb.astrouw.edu.pl/~ogle/OCVS/", x = "OGLE" },
+ { n = "Files", u = "https://www.astrouw.edu.pl/ogle/ogle4/OCVS/", x = "Index of" },
+ { n = "Microlensing alerts", u = "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html", x = "EARLY\\s+WARNING" },
+ { n = "ASAS", u = "https://www.astrouw.edu.pl/asas/", x = "(?i)asas" },
+]
+
+[[source]]
+id = "crts"
+name = "Catalina Surveys (CRTS)"
+group = "Variable stars and light curves"
+holds = "Light curves of 500 million objects, 2005 to 2013"
+url = "http://nesssi.cacr.caltech.edu/DataRelease/"
+tips = "Use the multi-object form for lists. One request at a time."
+checks = [ { n = "Website", u = "http://nesssi.cacr.caltech.edu/DataRelease/", x = "(?i)catalina|refresh" } ]
+
+[[source]]
+id = "macho"
+name = "MACHO"
+group = "Variable stars and light curves"
+holds = "Microlensing survey light curves, 1992 to 1999"
+url = "https://macho.nci.org.au/"
+tips = "Fixed data. Download each field once."
+checks = [ { n = "Website", u = "https://macho.nci.org.au/", x = "(?i)macho" } ]
+
+[[source]]
+id = "plates"
+name = "Photographic plate archives"
+group = "Variable stars and light curves"
+holds = "DASCH (Harvard) and APPLAUSE (Hamburg, Bamberg, Potsdam, Tartu)"
+url = "https://dasch.cfa.harvard.edu/"
+tips = "Use the daschlab package for DASCH and TAP for APPLAUSE. Plate scans are very large, so ask for cutouts."
+checks = [
+ { n = "DASCH", u = "https://dasch.cfa.harvard.edu/", x = "DASCH" },
+ { n = "StarGlass", u = "https://starglass.cfa.harvard.edu/", x = "(?i)starglass" },
+ { n = "APPLAUSE TAP", u = "https://www.plate-archive.org/tap/availability", x = "available>\\s*true" },
+]
+
+[[source]]
+id = "observers"
+name = "Variable-star observer groups"
+group = "Variable stars and light curves"
+holds = "AFOEV, BAA, VSOLJ, BAV, CBA, Konkoly and the Kraków O−C atlas"
+url = "https://britastro.org/photdb/"
+tips = "Run by volunteers and small institutes on small servers. One request at a time, and store what you fetch. Many of these observations are also in the AAVSO database."
+checks = [
+ { n = "AFOEV", u = "http://cdsarc.u-strasbg.fr/afoev/", x = "AFOEV" },
+ { n = "BAA", u = "https://britastro.org/photdb/", x = "(?i)british astronomical|photometry" },
+ { n = "VSOLJ", u = "http://vsolj.cetus-net.org/", x = "VSOLJ" },
+ { n = "BAV", u = "https://www.bav-astro.eu/", x = "BAV" },
+ { n = "CBA", u = "https://cbastro.org/", x = "(?i)backyard|CBA" },
+ { n = "Kraków", u = "https://www.as.up.krakow.pl/ephem/", x = "(?i)ephemerides" },
+ { n = "Konkoly", u = "https://konkoly.hu/", x = "(?i)konkoly" },
+]
+
+[[source]]
+id = "uwsdss"
+name = "University-hosted variability catalogues"
+group = "Variable stars and light curves"
+holds = "SDSS Stripe 82 variables (Washington) and KAIT Fermi AGN light curves (Berkeley)"
+url = "https://faculty.washington.edu/ivezic/sdss/catalogs/S82variables.html"
+tips = "Fixed files on personal or department pages. Download once and keep a copy."
+checks = [
+ { n = "Stripe 82", u = "https://faculty.washington.edu/ivezic/sdss/catalogs/S82variables.html", x = "(?i)sloan" },
+ { n = "KAIT", u = "http://herculesii.astro.berkeley.edu/kait/agn/", x = "(?i)kait" },
+]
+
+# ---------------------------------------------------------------- Exoplanets and radial velocities
+[[source]]
+id = "exoarchive"
+name = "NASA Exoplanet Archive"
+group = "Exoplanets and radial velocities"
+holds = "Confirmed planets and candidates, plus KELT, SuperWASP, CoRoT, TrES and XO light curves"
+url = "https://exoplanetarchive.ipac.caltech.edu/"
+tips = "Fetch the planet table once with TAP (ps or pscomppars) and work from that copy. Use the bulk download scripts for light curves."
+checks = [
+ { n = "TAP", u = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name+from+pscomppars+where+pl_name='51+Peg+b'&format=csv", x = "51 Peg b" },
+ { n = "Bulk downloads", u = "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/", x = "(?i)bulk" },
+]
+
+[[source]]
+id = "exofop"
+name = "ExoFOP"
+group = "Exoplanets and radial velocities"
+holds = "Follow-up observations of TESS, Kepler and K2 planet candidates"
+url = "https://exofop.ipac.caltech.edu/tess/"
+tips = "Download the whole TOI table as one CSV file instead of opening a page for each target."
+checks = [ { n = "Website", u = "https://exofop.ipac.caltech.edu/tess/", x = "ExoFOP" } ]
+
+[[source]]
+id = "exoeu"
+name = "Encyclopaedia of Exoplanetary Systems"
+group = "Exoplanets and radial velocities"
+holds = "exoplanet.eu planet catalogue"
+url = "https://exoplanet.eu/catalog/"
+tips = "Download the whole catalogue as one file, or use TAP. Do not fetch planet pages one by one."
+checks = [
+ { n = "Website", u = "https://exoplanet.eu/catalog/", x = "Catalogue of Exoplanets" },
+ { n = "TAP", u = "http://voparis-tap-planeto.obspm.fr/tap/availability", x = "available>\\s*true" },
+]
+
+[[source]]
+id = "dace"
+name = "DACE"
+group = "Exoplanets and radial velocities"
+holds = "Geneva data platform: CORALIE, HARPS and CHEOPS products"
+url = "https://dace.unige.ch/"
+tips = "Use the dace-query Python package. Some data needs an account."
+checks = [ { n = "Website", u = "https://dace.unige.ch/dashboard/", x = "(?i)dace" } ]
+
+[[source]]
+id = "transits"
+name = "Transit timing and survey sites"
+group = "Exoplanets and radial velocities"
+holds = "ExoClock, Exoplanet Transit Database, HATNet and HATSouth"
+url = "https://www.exoclock.space/"
+tips = "ExoClock publishes its whole planet list as one JSON file. Fetch that, not one page per planet."
+checks = [
+ { n = "ExoClock", u = "https://www.exoclock.space/database/planets_json", x = "priority" },
+ { n = "ETD", u = "https://var.astro.cz/en/Exoplanets", x = "(?i)transit" },
+ { n = "HATNet", u = "https://hatnet.org/", x = "(?i)hatnet" },
+ { n = "HATSouth", u = "https://hatsouth.org/", x = "(?i)hatsouth" },
+]
+
+[[source]]
+id = "ohp"
+name = "OHP archives and PolarBase"
+group = "Exoplanets and radial velocities"
+holds = "ELODIE and SOPHIE spectra; ESPaDOnS and NARVAL polarised spectra"
+url = "http://atlas.obs-hp.fr/elodie/"
+tips = "Search by star, then download only those spectra."
+checks = [
+ { n = "ELODIE", u = "http://atlas.obs-hp.fr/elodie/", x = "ELODIE" },
+ { n = "PolarBase", u = "http://polarbase.irap.omp.eu/", x = "(?i)polarbase" },
+]
+
+# ---------------------------------------------------------------- Radio, pulsars and fast radio bursts
+[[source]]
+id = "nrao"
+status_url = "https://status.nrao.edu/"
+name = "NRAO Archive"
+group = "Radio, pulsars and fast radio bursts"
+holds = "VLA, VLBA, GBT and VLASS"
+url = "https://data.nrao.edu/portal/"
+tips = "Find observations with TAP, then request files through the archive tool. Ask for calibrated or averaged data to save bandwidth. NRAO posts outages at status.nrao.edu."
+checks = [
+ { n = "TAP", u = "https://data-query.nrao.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+tap_schema.obscore", x = "obs_id\\s+\\S" },
+ { n = "Portal", u = "https://data.nrao.edu/portal/", x = "(?i)archive" },
+]
+
+[[source]]
+id = "alma"
+name = "ALMA Science Archive"
+group = "Radio, pulsars and fast radio bursts"
+holds = "ALMA observations. Three regional centres serve the same data"
+url = "https://almascience.org/aq/"
+tips = "Use astroquery.alma or TAP, and the regional centre nearest you. Download product files before asking for raw data."
+checks = [
+ { n = "Europe (ESO)", role = "mirror", u = "https://almascience.eso.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
+ { n = "North America (NRAO)", role = "mirror", u = "https://almascience.nrao.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
+ { n = "East Asia (NAOJ)", role = "mirror", u = "https://almascience.nao.ac.jp/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
+]
+
+[[source]]
+id = "csiro"
+name = "CSIRO and ATNF"
+group = "Radio, pulsars and fast radio bursts"
+holds = "ASKAP (CASDA), Parkes pulsar data, the ATNF Pulsar Catalogue, ATCA and HIPASS"
+url = "https://data.csiro.au/"
+tips = "For pulsar parameters install psrqpy or the psrcat file once instead of querying the web form. Large CASDA files are staged from tape, so ask only for what you need."
+checks = [
+ { n = "Data Access Portal", u = "https://data.csiro.au/dap/ws/v2/collections?q=PPTA&rpp=1", x = "totalResults" },
+ { n = "CASDA TAP", u = "https://casda.csiro.au/casda_vo_tools/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
+ { n = "Pulsar catalogue", u = "https://www.atnf.csiro.au/research/pulsar/psrcat/", x = "Pulsar Catalogue" },
+ { n = "Telescope archive (ATOA)", u = "https://atoa.atnf.csiro.au/", x = "Australia Telescope Online Archive" },
+ { n = "HIPASS", u = "https://www.atnf.csiro.au/research/multibeam/release/", x = "HIPASS" },
+]
+
+[[source]]
+id = "astron"
+name = "ASTRON"
+group = "Radio, pulsars and fast radio bursts"
+holds = "LOFAR Long-Term Archive, LoTSS, Apertif, WSRT"
+url = "https://vo.astron.nl/"
+tips = "Use the VO service for catalogues and images. Raw LOFAR data is staged from tape and needs an account: request small batches."
+checks = [
+ { n = "VO TAP", u = "https://vo.astron.nl/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
+ { n = "Data Explorer", u = "https://science.astron.nl/sdc/astron-data-explorer/", x = "ASTRON Data Explorer" },
+ { n = "LOFAR archive", u = "https://lta.lofar.eu/", x = "(?i)lofar" },
+ { n = "LOFAR surveys", u = "https://lofar-surveys.org/", x = "(?i)lofar" },
+]
+
+[[source]]
+id = "mwa"
+name = "MWA"
+group = "Radio, pulsars and fast radio bursts"
+holds = "Murchison Widefield Array data and GLEAM"
+url = "https://asvo.mwatelescope.org/"
+tips = "Find observations with TAP, then submit jobs with manta-ray-client or giant-squid. Data is staged from tape, so expect a wait."
+key_help = "Free API key from an MWA ASVO account"
+checks = [
+ { n = "TAP", u = "http://vo.mwatelescope.org/mwa_asvo/tap/availability", x = "available>\\s*true" },
+ { n = "Website", u = "https://asvo.mwatelescope.org/", x = "MWA ASVO" },
+ { n = "GLEAM", u = "https://www.mwatelescope.org/science/galactic-science/gleam/", x = "GLEAM" },
+ { n = "Job API", keys = ["MWA_ASVO_API_KEY"], user = "mantaray-clientv2.0:{MWA_ASVO_API_KEY}", data = "", u = "https://asvo.mwatelescope.org/api/api_login", x = "." },
+]
+
+[[source]]
+id = "meerkat"
+name = "MeerKAT"
+group = "Radio, pulsars and fast radio bursts"
+holds = "SARAO archive and the MeerTime pulsar portal"
+url = "https://archive.sarao.ac.za/"
+tips = "Raw data needs an account and is very large. Look for released products first. Pulsar data is at pulsars.org.au."
+checks = [
+ { n = "SARAO archive", u = "https://archive.sarao.ac.za/", x = "MeerKAT" },
+ { n = "Pulsar portal", u = "https://pulsars.org.au/", x = "(?i)pulsar" },
+]
+
+[[source]]
+id = "gmrt"
+name = "GMRT Online Archive"
+group = "Radio, pulsars and fast radio bursts"
+holds = "Giant Metrewave Radio Telescope data"
+url = "https://naps.ncra.tifr.res.in/goa/"
+tips = "Needs an account to request data. Files are prepared on request, so ask for a few at a time."
+checks = [ { n = "Website", u = "https://naps.ncra.tifr.res.in/goa/", x = "GMRT Online Archive" } ]
+
+[[source]]
+id = "fast"
+name = "FAST"
+group = "Radio, pulsars and fast radio bursts"
+holds = "FAST telescope data and the GPPS pulsar survey"
+url = "https://fast.bao.ac.cn/"
+tips = "Data is released on request after the private period. The GPPS page is a small static site."
+checks = [
+ { n = "FAST", u = "https://fast.bao.ac.cn/cms/category/data_access_en/", x = "(?i)fast" },
+ { n = "GPPS", u = "http://zmtt.bao.ac.cn/GPPS/", x = "GPPS" },
+]
+
+[[source]]
+id = "frb"
+name = "Fast radio burst portals"
+group = "Radio, pulsars and fast radio bursts"
+holds = "CHIME/FRB catalogues and the DSA-110 archive"
+url = "https://www.chime-frb.ca/"
+tips = "Download the catalogue file once. Baseband data is on CANFAR."
+checks = [
+ { n = "CHIME/FRB", u = "https://www.chime-frb.ca/catalog", x = "(?i)chime" },
+ { n = "DSA-110", u = "https://code.deepsynoptic.org/dsa110-archive/", x = "(?i)dsa" },
+]
+
+[[source]]
+id = "pulsarsites"
+name = "Pulsar timing sites"
+group = "Radio, pulsars and fast radio bursts"
+holds = "NANOGrav data releases and the Jodrell Bank glitch catalogue"
+url = "https://nanograv.org/science/data"
+tips = "NANOGrav releases are on Zenodo. The glitch table is one page: fetch it once."
+checks = [
+ { n = "NANOGrav", u = "https://nanograv.org/science/data", x = "NANOGrav" },
+ { n = "Jodrell Bank glitches", u = "https://www.jb.man.ac.uk/pulsar/glitches.html", x = "(?i)glitch" },
+]
+
+[[source]]
+id = "radiosites"
+name = "Radio survey sites"
+group = "Radio, pulsars and fast radio bursts"
+holds = "ALFALFA, VAST, WALLABY, BeSSeL and VERA"
+url = "http://egg.astro.cornell.edu/alfalfa/data/"
+tips = "Small project sites with fixed catalogue files. Download once. ASKAP images are in CASDA."
+checks = [
+ { n = "ALFALFA", u = "http://egg.astro.cornell.edu/alfalfa/data/", x = "(?i)alfa" },
+ { n = "VAST", u = "https://www.vast-survey.org/", x = "VAST" },
+ { n = "WALLABY", u = "https://wallaby-survey.org/data/", x = "WALLABY" },
+ { n = "BeSSeL", u = "http://bessel.vlbi-astrometry.org/", x = "BeSSeL" },
+ { n = "VERA", u = "https://www.miz.nao.ac.jp/veraserver/", x = "VERA" },
+]
+
+# ---------------------------------------------------------------- Solar System, Sun, time and reference
+[[source]]
+id = "jpl"
+name = "JPL Horizons and Solar System Dynamics"
+group = "Solar System, Sun and time"
+holds = "Ephemerides and small-body data"
+url = "https://ssd.jpl.nasa.gov/"
+tips = "Send one request at a time and wait for each reply. Ask for a whole time range in one call. For heavy use, download SPICE kernels and compute locally."
+checks = [
+ { n = "Horizons API", u = "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='YES'&MAKE_EPHEM='NO'", x = "Horizons API" },
+ { n = "Small-Body Database", u = "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=433", x = "Eros" },
+]
+
+[[source]]
+id = "mpc"
+name = "Minor Planet Center"
+group = "Solar System, Sun and time"
+holds = "Asteroid and comet observations, orbits and designations"
+url = "https://www.minorplanetcenter.net/"
+tips = "Download MPCORB.DAT once a day at most, instead of asking for one orbit at a time. The APIs take a JSON body."
+checks = [
+ { n = "Website", u = "https://www.minorplanetcenter.net/", x = "Minor Planet Center" },
+ { n = "API", method = "GET", header = "Content-Type: application/json", data = "{\"obscode\":\"500\"}", u = "https://data.minorplanetcenter.net/api/obscodes", x = "(?i)geocentric" },
+]
+
+[[source]]
+id = "imcce"
+name = "IMCCE"
+group = "Solar System, Sun and time"
+holds = "Miriade ephemerides, SkyBoT (known asteroids in a field) and SsODNet names"
+url = "https://ssp.imcce.fr/webservices/"
+tips = "SkyBoT cone searches are slow. Keep fields small and send one at a time."
+checks = [
+ { n = "Miriade", u = "https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php?-name=p:Mars&-ep=2460000.5&-nbd=1&-mime=json", x = "Mars" },
+ { n = "SsODNet", u = "https://api.ssodnet.imcce.fr/quaero/1/sso/Ceres", x = "Ceres" },
+]
+
+[[source]]
+id = "pds"
+name = "NASA Planetary Data System"
+group = "Solar System, Sun and time"
+holds = "Data from planetary missions"
+url = "https://pds.nasa.gov/"
+tips = "Search with the registry API, then download from the node that holds the data."
+checks = [
+ { n = "Registry API", u = "https://pds.nasa.gov/api/search/1/products?limit=1", x = "\"hits\"" },
+ { n = "Website", u = "https://pds.nasa.gov/", x = "(?i)planetary data system" },
+]
+
+[[source]]
+id = "iers"
+name = "IERS Earth orientation data"
+group = "Solar System, Sun and time"
+holds = "UT1−UTC, polar motion and leap seconds. astropy needs these for precise times"
+url = "https://datacenter.iers.org/"
+tips = "astropy downloads and caches this file for you. Do not clear the cache in each job, and turn off auto-download on clusters."
+checks = [
+ { n = "IERS data centre", u = "https://datacenter.iers.org/data/latestVersion/bulletinA.txt", x = "(?i)earth orientation" },
+ { n = "Paris", role = "mirror", u = "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat", x = "INTERNATIONAL EARTH ROTATION" },
+ { n = "US Naval Observatory", role = "mirror", u = "https://maia.usno.navy.mil/ser7/ser7.dat", x = "(?i)earth orientation" },
+]
+
+[[source]]
+id = "astropydata"
+name = "Astropy data server"
+group = "Solar System, Sun and time"
+holds = "Ephemerides, site lists and example files that astropy downloads"
+url = "https://data.astropy.org/"
+tips = "Keep astropy's cache between runs. It tries the mirror by itself."
+checks = [
+ { n = "Main", u = "http://data.astropy.org/", x = "(?i)astropy" },
+ { n = "Mirror", role = "mirror", u = "https://www.astropy.org/astropy-data/", x = "(?i)astropy" },
+]
+
+[[source]]
+id = "sun"
+name = "Solar data: JSOC, GONG and VSO"
+group = "Solar System, Sun and time"
+holds = "SDO images and magnetograms, GONG helioseismology, and the Virtual Solar Observatory"
+url = "http://jsoc.stanford.edu/"
+tips = "Use sunpy's Fido. JSOC exports need a registered email address: ask for cutouts and a coarser cadence."
+checks = [
+ { n = "JSOC", u = "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?op=series_struct&ds=hmi.M_720s", x = "magnetograms" },
+ { n = "GONG", u = "https://gong2.nso.edu/archive/patch.pl", x = "(?i)gong" },
+ { n = "VSO", u = "https://sdac.virtualsolar.org/cgi/search", x = "(?i)virtual solar" },
+]
+
+[[source]]
+id = "seismo"
+name = "Sun-as-a-star and stellar oscillation archives"
+group = "Solar System, Sun and time"
+holds = "BiSON open data and the SONG archive"
+url = "http://bison.ph.bham.ac.uk/opendata"
+tips = "BiSON files are fixed: download once. SONG needs an account for data."
+checks = [
+ { n = "BiSON", u = "http://bison.ph.bham.ac.uk/opendata", x = "BiSON" },
+ { n = "SONG", u = "https://soda.phys.au.dk/", x = "(?i)song|soda" },
+]
+
+[[source]]
+id = "astrometry"
+name = "Astrometry.net"
+group = "Solar System, Sun and time"
+holds = "Finds the sky position of any image"
+url = "https://nova.astrometry.net/"
+tips = "For more than a few images install the solver locally with its index files. Give a scale and rough position to shorten each job."
+key_help = "Free API key from an Astrometry.net account"
+checks = [
+ { n = "Website", u = "https://nova.astrometry.net/", x = "(?i)astrometry" },
+ { n = "API", keys = ["ASTROMETRY_API_KEY"], data = "request-json={\"apikey\":\"{ASTROMETRY_API_KEY}\"}", u = "https://nova.astrometry.net/api/login", x = "success" },
+]
+
+# ---------------------------------------------------------------- General repositories
+[[source]]
+id = "zenodo"
+name = "Zenodo"
+group = "General repositories"
+holds = "Data sets and code behind many papers"
+url = "https://zenodo.org/"
+tips = "Fetch the record's JSON, then its files. Send a clear User-Agent. Do not scrape the web pages."
+limit = "Guests: 60 requests a minute and 2,000 an hour. Search: 30 a minute."
+limit_url = "https://developers.zenodo.org/"
+checks = [ { n = "API", u = "https://zenodo.org/api/records/8300645", x = "8300645" } ]
+
+[[source]]
+id = "dataverse"
+name = "Harvard Dataverse"
+group = "General repositories"
+holds = "Data sets, including Mount Wilson HK"
+url = "https://dataverse.harvard.edu/"
+tips = "Use the API to list a data set's files, then download the ones you need."
+checks = [ { n = "API", u = "https://dataverse.harvard.edu/api/info/version", x = "\"status\"\\s*:\\s*\"OK\"" } ]
+
+[[source]]
+id = "githost"
+name = "GitHub and GitLab"
+group = "General repositories"
+holds = "InPTA, IPTA and Pantheon+ data releases, and most astronomy software"
+url = "https://github.com/"
+tips = "Clone once with --depth 1 instead of fetching files through the API."
+limit = "GitHub API: 60 requests an hour without a token."
+limit_url = "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+checks = [
+ { n = "GitHub", u = "https://github.com/inpta/InPTA.DR1", x = "InPTA" },
+ { n = "GitLab", u = "https://gitlab.com/api/v4/projects/IPTA%2FDR2", x = "IPTA" },
+]

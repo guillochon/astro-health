@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>astro-health: which astronomy data services are up</title>
+<meta name="description" content="Daily health checks of {{NSRC}} astronomy data sources and their mirrors, and where to find the data of {{NSV}} surveys.">
+<link rel="canonical" href="{{SITE}}">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain text for agents">
+<link rel="alternate" type="application/json" href="health.json" title="JSON">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l4-10 6 19 4-9h7' fill='none' stroke='%230b5f73' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--panel:#fff;--ink:#1b2422;--mute:#5a6663;--line:#d5dbd8;--link:#0b5f73;--up:#1d6b45;--down:#a3261d;--warn:#8a5200;--head:#e9eeeb}
+@media(prefers-color-scheme:dark){:root{--bg:#111716;--panel:#182120;--ink:#e4eae7;--mute:#9aa7a3;--line:#2e3a38;--link:#7cc7d8;--up:#7fcfa3;--down:#ff9b8f;--warn:#ecb765;--head:#202b29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:82rem;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3rem);margin:2.75rem 0 .75rem}h2{font-size:1.6rem;margin:2.75rem 0 .75rem}
+p{max-width:68ch;margin:.6rem 0}a{color:var(--link);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.files,.list{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1rem 0;padding:0;list-style:none}.files li:first-child{font-weight:600}
+#old{color:var(--down);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 .8rem}
+input,.bar button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.45rem .7rem}
+input{flex:0 1 19rem;min-width:0}.bar button{cursor:pointer;font-size:.9rem}.bar button:hover{border-color:var(--link)}.bar button b{font-variant-numeric:tabular-nums}
+.bar [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:.9rem}
+.tw{background:var(--panel);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.7rem .8rem;border-top:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:1;background:var(--panel);border:0;box-shadow:inset 0 -2px var(--ink)}
+.g th{background:var(--head);padding:.45rem .8rem}
+.r th{width:23%}.r th a{font-size:1rem}.r small,li small{display:block;font-weight:400;color:var(--mute);font-size:.82rem}
+.r td:nth-child(2){width:9.5rem}.r td:nth-child(3){width:33%}.r{scroll-margin-top:3rem}.r:target{outline:2px solid var(--link);outline-offset:-2px}
+.r p{margin:0 0 .4rem;font-size:.88rem}.lim{font-weight:600}.lim a{font-weight:400}
+.r ul{margin:0;padding:0;list-style:none}.r li{padding:.12rem 0}.r li b{font-size:.82rem;margin-left:.25rem}.r li i{font-style:normal;font-size:.8rem;color:var(--mute)}
+.r li small{display:inline;margin-left:.4rem}.key{margin-top:.4rem!important;color:var(--mute)}
+.s{font-weight:600;white-space:nowrap}
+.s.up,li.up b{color:var(--up)}.s.down,li.down b{color:var(--down)}.s.partial,.s.mirror,.s.refused,.s.key_needed,li.refused b,li.key_needed b{color:var(--warn)}
+.s::before{content:"●";margin-right:.35em;font-size:.8em}.s.down::before{content:"✕"}.s.partial::before,.s.mirror::before{content:"◐"}.s.refused::before,.s.key_needed::before{content:"○"}
+#sv th{font-weight:400}#sv thead th{font-weight:600}#sv th,#sv td{padding:.45rem .8rem}.nil{color:var(--mute)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;max-width:68ch}dd{margin:0}
+[hidden]{display:none!important}
+footer{margin:3rem 0;color:var(--mute);font-size:.9rem}
+@media(max-width:52rem){thead{display:none}table,tbody,tr,th,td{display:block;width:auto!important}th,td{border:0;padding:.25rem .9rem!important}
+.r,#sv tbody tr{border-top:1px solid var(--line);padding:.6rem 0}.g th{padding:.45rem .9rem!important}input{flex:1 1 100%}dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}
+</style>
+</head>
+<body>
+<header class="w">
+<h1>astro-health</h1>
+<p>Which astronomy data services are up, where each survey keeps its data, and how to use each service without overloading it.</p>
+<p>Last checked {{WHEN}}. {{NUP}} of {{NSRC}} sources are fully up. <span id="old" hidden>This check is more than two days old, so the status below may be wrong.</span></p>
+<ul class="files"><li><a href="llms.txt">Text file for agents</a></li><li><a href="health.json">JSON</a></li><li><a href="sources.csv">Sources CSV</a></li><li><a href="surveys.csv">Surveys CSV</a></li><li><a href="{{REPO}}">Source on GitHub</a></li></ul>
+</header>
+<main class="w">
+<h2>Main site down</h2>
+{{DOWN}}
+<h2 id="sources">Sources</h2>
+<p>{{NSRC}} archives and services, with {{NCHK}} separate checks. Mirrors are checked too.</p>
+<div class="bar" data-t="src"><input type="search" placeholder="Filter by name, mission or survey" aria-label="Filter sources">{{CHIPS}}<span class="count" role="status"></span></div>
+<div class="tw"><table id="src"><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Checks</th><th scope="col">Limits and good practice</th></tr></thead>
+{{SOURCES}}
+</table></div>
+<h2 id="surveys">Surveys</h2>
+<p>{{NSV}} surveys, missions and instruments. The status is that of the source holding the data. Project pages with no data service are not checked.</p>
+<div class="bar" data-t="sv"><input type="search" placeholder="Filter by survey or source" aria-label="Filter surveys"><span class="count" role="status"></span></div>
+<div class="tw"><table id="sv"><thead><tr><th scope="col">Survey</th><th scope="col">Access</th><th scope="col">Link goes to</th><th scope="col">Source</th><th scope="col">Source status</th></tr></thead><tbody>{{SURVEYS}}</tbody></table></div>
+<h2>What the status means</h2>
+<dl><dt><span class="s up">Up</span></dt><dd>Every check returned the expected content.</dd>
+<dt><span class="s partial">Partly down</span></dt><dd>The main site works, but at least one check failed.</dd>
+<dt><span class="s mirror">Mirror only</span></dt><dd>The main site failed. A mirror or cloud copy works, though it may hold less or older data.</dd>
+<dt><span class="s down">Down</span></dt><dd>No reply, an error, a maintenance page, or a reply without the expected content, twice in a row.</dd>
+<dt><span class="s refused">Can't tell</span></dt><dd>The server answers but refuses automated checks. It may work in your browser.</dd>
+<dt><span class="s key_needed">Key needed</span></dt><dd>The check needs an API key that is not set yet.</dd></dl>
+<p>Checks run once a day from GitHub's servers, so a result can differ from what you see on your own network. Each check asks for one small, known item. It does not test every feature of a service.</p>
+</main>
+<footer class="w"><p>The survey list began as a draft by an AI agent. The daily checks use fixed scripts and no AI. <a href="{{REPO}}/issues">Report an error or a missing service on GitHub</a>.</p></footer>
+<script>
+(()=>{const t=document.querySelector('time');if(t&&Date.now()-Date.parse(t.dateTime)>1728e5)document.getElementById('old').hidden=false;
+document.querySelectorAll('.bar').forEach(bar=>{const tb=document.getElementById(bar.dataset.t),rows=[...tb.querySelectorAll('[data-s]')],gs=[...tb.querySelectorAll('.g')],q=bar.querySelector('input'),bs=[...bar.querySelectorAll('button')],out=bar.querySelector('.count');let st='';
+const f=()=>{const s=q.value.trim().toLowerCase();let n=0;rows.forEach(r=>{const m=(!st||r.dataset.s===st)&&(!s||(r.textContent+' '+(r.dataset.k||'')).toLowerCase().includes(s));r.hidden=!m;n+=m});
+gs.forEach(g=>{let x=g.nextElementSibling,any=false;while(x&&!x.classList.contains('g')){any=any||!x.hidden;x=x.nextElementSibling}g.hidden=!any});out.textContent=s||st?(n?n+' of '+rows.length+' shown':'Nothing matches'):''};
+q.oninput=f;bs.forEach(b=>b.onclick=()=>{st=st===b.dataset.f?'':b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===st));f()});
+bar.reset=()=>{q.value='';st='';bs.forEach(x=>x.setAttribute('aria-pressed',false));f()}});
+const go=()=>{const r=document.getElementById(location.hash.slice(1));if(r&&r.hidden){document.querySelector('.bar[data-t=src]').reset();r.scrollIntoView()}};addEventListener('hashchange',go);
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a){const r=document.getElementById(a.hash.slice(1));if(r&&r.hidden)document.querySelector('.bar[data-t=src]').reset()}})})();
+</script>
+</body>
+</html>
