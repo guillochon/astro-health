@@ -20,7 +20,7 @@ jobs:
       HSC_PASSWORD: ${{ secrets.HSC_PASSWORD }}
       HSC_USER: ${{ secrets.HSC_USER }}
       LASAIR_TOKEN: ${{ secrets.LASAIR_TOKEN }}
-      MWA_ASVO_API_KEY: ${{ secrets.MWA_ASVO_API_KEY || secrets.MWA_AVSO_API_KEY }}   # either spelling
+      MWA_ASVO_API_KEY: ${{ secrets.MWA_ASVO_API_KEY }}
       RUBIN_RSP_TOKEN: ${{ secrets.RUBIN_RSP_TOKEN }}
       TNG_API_KEY: ${{ secrets.TNG_API_KEY }}
       TNS_API_KEY: ${{ secrets.TNS_API_KEY }}
