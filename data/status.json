@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T20:06Z",
+ "checked": "2026-12-29T20:18Z",
  "sources": {
   "mast": {
    "state": "up",
@@ -9,7 +9,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -17,7 +17,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -25,7 +25,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -33,7 +33,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 5.7,
+     "seconds": 10.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -41,7 +41,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -49,7 +49,7 @@
      "role": "copy",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -62,7 +62,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -70,7 +70,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 4.1,
+     "seconds": 3.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -78,7 +78,7 @@
      "role": "copy",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -91,7 +91,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.8,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -99,7 +99,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -107,7 +107,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -115,7 +115,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 2.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -123,7 +123,7 @@
      "role": "copy",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -136,7 +136,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -144,7 +144,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 1.6,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -152,7 +152,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -165,7 +165,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -173,7 +173,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 1.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -181,7 +181,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -189,7 +189,7 @@
      "role": "main",
      "state": "down",
      "note": "Shows a maintenance or outage page",
-     "seconds": 0.9,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -197,7 +197,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -205,7 +205,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 1.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -213,7 +213,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -221,7 +221,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.2,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -229,7 +229,7 @@
      "role": "copy",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -237,7 +237,7 @@
      "role": "copy",
      "state": "up",
      "note": "",
-     "seconds": 0.8,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -250,7 +250,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.4,
+     "seconds": 6.0,
      "since": "2026-12-29T19:26Z"
     },
     {
@@ -258,7 +258,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -272,10 +272,18 @@
     {
      "name": "AIP Potsdam",
      "role": "mirror",
-     "state": "down",
-     "note": "HTTP 503",
-     "seconds": 0.3,
-     "since": "2026-12-29T19:11Z"
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T20:18Z"
+    },
+    {
+     "name": "AIP Potsdam, jobs",
+     "role": "mirror",
+     "state": "key_needed",
+     "note": "No key set, so not checked",
+     "seconds": null,
+     "since": "2026-12-29T20:18Z"
     }
    ]
   },
@@ -287,7 +295,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 6.8,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -295,36 +303,36 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 7.1,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
   },
   "noirlab": {
-   "state": "partial",
+   "state": "up",
    "checks": [
     {
      "name": "Archive API",
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
      "name": "Data Lab TAP",
      "role": "main",
-     "state": "down",
-     "note": "Timed out",
-     "seconds": 20.0,
-     "since": "2026-12-29T19:55Z"
+     "state": "up",
+     "note": "",
+     "seconds": 0.8,
+     "since": "2026-12-29T20:18Z"
     },
     {
      "name": "SPARCL",
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -350,7 +358,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 3.4,
+     "seconds": 3.6,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -363,7 +371,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -376,7 +384,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -384,7 +392,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -397,7 +405,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.4,
+     "seconds": 1.1,
      "since": "2026-12-29T19:21Z"
     },
     {
@@ -405,7 +413,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.7,
+     "seconds": 1.5,
      "since": "2026-12-29T19:21Z"
     },
     {
@@ -426,7 +434,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.2,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -434,7 +442,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -447,7 +455,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -455,7 +463,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.2,
+     "seconds": 1.7,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -468,7 +476,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.8,
+     "seconds": 1.7,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -481,7 +489,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -507,7 +515,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -520,7 +528,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -528,7 +536,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -541,7 +549,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 19.2,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -549,7 +557,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.6,
      "since": "2026-12-29T20:06Z"
     },
     {
@@ -557,7 +565,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.0,
+     "seconds": 2.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -570,7 +578,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -578,7 +586,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -586,7 +594,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -594,7 +602,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -607,7 +615,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.8,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -620,7 +628,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 0.6,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -628,7 +636,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.4,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -665,7 +673,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 2.0,
+     "seconds": 2.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -673,7 +681,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 1.3,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -686,7 +694,7 @@
      "role": "main",
      "state": "down",
      "note": "HTTP 404",
-     "seconds": 0.4,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -702,7 +710,7 @@
      "role": "main",
      "state": "down",
      "note": "HTTP 404",
-     "seconds": 0.5,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -710,7 +718,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 2.7,
+     "seconds": 1.7,
      "since": "2026-12-29T19:30Z"
     },
     {
@@ -734,7 +742,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 1.8,
+     "seconds": 10.8,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -750,7 +758,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 7.2,
+     "seconds": 10.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -763,7 +771,7 @@
      "role": "main",
      "state": "down",
      "note": "Timed out",
-     "seconds": 20.6,
+     "seconds": 20.7,
      "since": "2026-12-29T19:34Z"
     },
     {
@@ -787,7 +795,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 1.8,
+     "seconds": 7.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -813,7 +821,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -821,7 +829,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.8,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -829,7 +837,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -845,7 +853,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.8,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -853,7 +861,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -861,7 +869,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -874,7 +882,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -895,7 +903,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -903,7 +911,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -911,7 +919,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.5,
      "since": "2026-12-29T19:34Z"
     }
    ]
@@ -953,7 +961,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.6,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -961,7 +969,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 1.2,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -969,7 +977,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -982,7 +990,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -990,7 +998,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 1.3,
      "since": "2026-12-29T20:06Z"
     }
    ]
@@ -1003,7 +1011,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1011,7 +1019,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.5,
+     "seconds": 1.6,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1024,7 +1032,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1037,20 +1045,20 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
   },
   "sdss": {
-   "state": "partial",
+   "state": "up",
    "checks": [
     {
      "name": "SkyServer SQL",
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1058,7 +1066,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1066,16 +1074,16 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.4,
      "since": "2026-12-29T19:21Z"
     },
     {
      "name": "Files mirror",
      "role": "mirror",
-     "state": "down",
-     "note": "Timed out",
-     "seconds": 20.0,
-     "since": "2026-12-29T20:06Z"
+     "state": "up",
+     "note": "",
+     "seconds": 0.6,
+     "since": "2026-12-29T20:18Z"
     }
    ]
   },
@@ -1087,7 +1095,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.3,
      "since": "2026-12-29T19:21Z"
     },
     {
@@ -1095,7 +1103,7 @@
      "role": "copy",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1108,7 +1116,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.4,
      "since": "2026-12-29T19:21Z"
     },
     {
@@ -1116,7 +1124,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.2,
      "since": "2026-12-29T19:21Z"
     }
    ]
@@ -1129,7 +1137,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1142,7 +1150,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.9,
+     "seconds": 2.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1189,7 +1197,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1197,7 +1205,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1205,7 +1213,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1218,7 +1226,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1231,7 +1239,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1273,7 +1281,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1286,7 +1294,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.5,
+     "seconds": 2.7,
      "since": "2026-12-29T19:21Z"
     },
     {
@@ -1294,7 +1302,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1307,7 +1315,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1320,7 +1328,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1333,29 +1341,37 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
   },
   "lasair": {
-   "state": "up",
+   "state": "partial",
    "checks": [
     {
-     "name": "Website",
+     "name": "Rubin website",
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.7,
-     "since": "2026-12-29T19:11Z"
+     "seconds": 2.2,
+     "since": "2026-12-29T20:18Z"
     },
     {
-     "name": "ZTF API",
+     "name": "ZTF website",
+     "role": "main",
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 20.0,
+     "since": "2026-12-29T20:18Z"
+    },
+    {
+     "name": "Rubin API",
      "role": "main",
      "state": "key_needed",
      "note": "No key set, so not checked",
      "seconds": null,
-     "since": "2026-12-29T19:11Z"
+     "since": "2026-12-29T20:18Z"
     }
    ]
   },
@@ -1367,7 +1383,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.6,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1375,7 +1391,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.6,
      "since": "2026-12-29T19:34Z"
     }
    ]
@@ -1388,7 +1404,7 @@
      "role": "main",
      "state": "refused",
      "note": "Answers, but refuses this checker (HTTP 403)",
-     "seconds": 0.4,
+     "seconds": 0.6,
      "since": "2026-12-29T19:55Z"
     }
    ]
@@ -1401,7 +1417,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1409,7 +1425,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1417,7 +1433,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1425,7 +1441,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1433,7 +1449,7 @@
      "role": "main",
      "state": "down",
      "note": "Connection refused",
-     "seconds": 0.3,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1446,7 +1462,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1454,20 +1470,20 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
   },
   "aavso": {
-   "state": "partial",
+   "state": "up",
    "checks": [
     {
      "name": "VSX",
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1475,7 +1491,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1483,23 +1499,23 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.3,
      "since": "2026-12-29T19:43Z"
     },
     {
      "name": "API, observations",
      "role": "main",
-     "state": "down",
-     "note": "Timed out",
-     "seconds": 20.0,
-     "since": "2026-12-29T20:06Z"
+     "state": "up",
+     "note": "",
+     "seconds": 18.6,
+     "since": "2026-12-29T20:18Z"
     },
     {
      "name": "Chart plotter",
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.5,
      "since": "2026-12-29T19:43Z"
     },
     {
@@ -1507,7 +1523,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 8.2,
+     "seconds": 14.0,
      "since": "2026-12-29T19:43Z"
     }
    ]
@@ -1520,7 +1536,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.6,
      "since": "2026-12-29T19:55Z"
     },
     {
@@ -1528,7 +1544,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.2,
+     "seconds": 0.6,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1541,7 +1557,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 1.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1549,7 +1565,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1557,7 +1573,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 1.6,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1565,7 +1581,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1578,7 +1594,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.2,
      "since": "2026-12-29T19:21Z"
     }
    ]
@@ -1591,7 +1607,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.9,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1604,7 +1620,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1612,7 +1628,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1620,7 +1636,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1633,7 +1649,7 @@
      "role": "main",
      "state": "down",
      "note": "HTTP 404",
-     "seconds": 0.3,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1641,7 +1657,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.6,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1649,7 +1665,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1657,7 +1673,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 6.0,
+     "seconds": 2.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1665,7 +1681,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1673,7 +1689,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.3,
+     "seconds": 2.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1681,7 +1697,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1694,7 +1710,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1702,7 +1718,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1715,7 +1731,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.5,
+     "seconds": 1.1,
      "since": "2026-12-29T19:43Z"
     },
     {
@@ -1723,7 +1739,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.2,
      "since": "2026-12-29T19:43Z"
     }
    ]
@@ -1749,7 +1765,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.4,
      "since": "2026-12-29T19:43Z"
     },
     {
@@ -1757,7 +1773,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.6,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1770,7 +1786,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1783,7 +1799,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.8,
+     "seconds": 1.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1791,7 +1807,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.0,
+     "seconds": 1.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1799,7 +1815,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.0,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1807,7 +1823,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1819,8 +1835,8 @@
      "name": "ELODIE",
      "role": "main",
      "state": "down",
-     "note": "Timed out",
-     "seconds": 10.0,
+     "note": "Says it is temporarily unavailable (HTTP 403)",
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1828,7 +1844,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.4,
+     "seconds": 2.7,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1840,16 +1856,16 @@
      "name": "TAP",
      "role": "main",
      "state": "down",
-     "note": "Shows a maintenance or outage page",
-     "seconds": 2.9,
+     "note": "Timed out",
+     "seconds": 10.0,
      "since": "2026-12-29T19:11Z"
     },
     {
      "name": "Portal",
      "role": "main",
      "state": "down",
-     "note": "Shows a maintenance or outage page",
-     "seconds": 2.9,
+     "note": "Timed out",
+     "seconds": 10.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1862,15 +1878,15 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
      "name": "North America (NRAO)",
      "role": "mirror",
      "state": "down",
-     "note": "Shows a maintenance or outage page",
-     "seconds": 2.8,
+     "note": "Timed out",
+     "seconds": 10.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1878,7 +1894,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 1.3,
+     "seconds": 1.0,
      "since": "2026-12-29T19:21Z"
     }
    ]
@@ -1891,7 +1907,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1899,7 +1915,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1907,7 +1923,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 3.0,
+     "seconds": 2.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1915,7 +1931,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.8,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1923,7 +1939,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 3.7,
+     "seconds": 3.0,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1936,7 +1952,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1944,7 +1960,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1952,7 +1968,7 @@
      "role": "main",
      "state": "down",
      "note": "Shows a maintenance or outage page",
-     "seconds": 0.3,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1960,7 +1976,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.5,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -1973,7 +1989,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.4,
+     "seconds": 1.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1981,7 +1997,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -1989,7 +2005,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.2,
+     "seconds": 1.5,
      "since": "2026-12-29T19:21Z"
     },
     {
@@ -2010,7 +2026,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.3,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2031,7 +2047,7 @@
      "role": "main",
      "state": "up",
      "note": "Works, but its security certificate fails the usual test, so scripts may refuse it",
-     "seconds": 1.4,
+     "seconds": 1.5,
      "since": "2026-12-29T19:16Z"
     }
    ]
@@ -2044,7 +2060,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.4,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2052,7 +2068,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 2.2,
+     "seconds": 1.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2065,7 +2081,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.6,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2073,7 +2089,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2086,7 +2102,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2094,7 +2110,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2107,7 +2123,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2115,7 +2131,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2123,7 +2139,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2131,7 +2147,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 1.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2139,7 +2155,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.8,
+     "seconds": 0.5,
      "since": "2026-12-29T19:21Z"
     }
    ]
@@ -2152,7 +2168,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2160,7 +2176,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.3,
+     "seconds": 0.1,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2173,7 +2189,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2181,7 +2197,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2194,7 +2210,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 1.5,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2202,7 +2218,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.9,
+     "seconds": 1.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2215,7 +2231,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.3,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2236,7 +2252,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 1.1,
+     "seconds": 2.0,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2244,7 +2260,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2252,7 +2268,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.9,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2273,7 +2289,7 @@
      "role": "mirror",
      "state": "up",
      "note": "",
-     "seconds": 0.1,
+     "seconds": 0.2,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2286,7 +2302,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.7,
+     "seconds": 0.6,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2294,7 +2310,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.4,
+     "seconds": 0.8,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2328,21 +2344,21 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.7,
      "since": "2026-12-29T19:11Z"
     }
    ]
   },
   "astrometry": {
-   "state": "up",
+   "state": "down",
    "checks": [
     {
      "name": "Website",
      "role": "main",
-     "state": "up",
-     "note": "",
-     "seconds": 0.3,
-     "since": "2026-12-29T19:43Z"
+     "state": "down",
+     "note": "Timed out",
+     "seconds": 10.0,
+     "since": "2026-12-29T20:18Z"
     },
     {
      "name": "API",
@@ -2362,7 +2378,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 4.3,
+     "seconds": 4.4,
      "since": "2026-12-29T19:11Z"
     }
    ]
@@ -2375,7 +2391,7 @@
      "role": "main",
      "state": "refused",
      "note": "Answers, but refuses this checker (HTTP 403)",
-     "seconds": 0.0,
+     "seconds": 0.3,
      "since": "2026-12-29T19:55Z"
     }
    ]
@@ -2388,7 +2404,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "since": "2026-12-29T19:11Z"
     },
     {
@@ -2396,7 +2412,7 @@
      "role": "main",
      "state": "up",
      "note": "",
-     "seconds": 0.2,
+     "seconds": 0.3,
      "since": "2026-12-29T19:11Z"
     }
    ]
