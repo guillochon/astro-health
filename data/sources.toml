@@ -1163,15 +1163,25 @@ checks = [
 
 [[source]]
 id = "sun"
-name = "Solar data: JSOC, GONG and VSO"
+name = "Solar data: JSOC and VSO"
 group = "Solar System, Sun and time"
-holds = "SDO images and magnetograms, GONG helioseismology, and the Virtual Solar Observatory"
+holds = "SDO images and magnetograms, and the Virtual Solar Observatory"
 url = "http://jsoc.stanford.edu/"
 tips = "Use sunpy's Fido. JSOC exports need a registered email address: ask for cutouts and a coarser cadence."
 checks = [
  { n = "JSOC", u = "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?op=series_struct&ds=hmi.M_720s", x = "magnetograms" },
- { n = "GONG", blocked = true, u = "https://gong2.nso.edu/archive/patch.pl", x = "(?i)gong" },
  { n = "VSO", u = "https://sdac.virtualsolar.org/cgi/search", x = "(?i)virtual solar" },
+]
+
+[[source]]
+id = "gong"
+name = "GONG"
+group = "Solar System, Sun and time"
+holds = "Ground-based helioseismology and magnetograms of the Sun from the National Solar Observatory"
+url = "https://gong.nso.edu/data/"
+tips = "It does not answer some hosting providers, GitHub included, so a timeout from a cloud server does not mean it is down: try from another network."
+checks = [
+ { n = "GONG", blocked = true, u = "https://gong2.nso.edu/archive/patch.pl", x = "(?i)gong" },
 ]
 
 [[source]]

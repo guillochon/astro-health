@@ -91,7 +91,7 @@ GBT (GBNCC)	info	http://astro.phys.wvu.edu/GBNCC/	GBNCC
 GEOS	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/476/307	GEOS RR Lyrae period changes, VizieR	vizier
 Ginga	data	https://heasarc.gsfc.nasa.gov/docs/ginga/ginga.html	HEASARC	heasarc
 GLEAM	data	https://www.mwatelescope.org/science/galactic-science/gleam/	GLEAM	mwa
-GONG	data	https://gong.nso.edu/data/	GONG	sun
+GONG	data	https://gong.nso.edu/data/	GONG	gong
 GRAVITY	data	https://archive.eso.org/scienceportal/home	ESO	eso
 HARPS	data	https://archive.eso.org/scienceportal/home	ESO	eso
 HARPS-N	data	http://archives.ia2.inaf.it/tng/	IA2	ia2

@@ -231,7 +231,7 @@
   "astropydata/Main": "UUU",
   "astropydata/Mirror": "UUU",
   "sun/JSOC": "UUU",
-  "sun/GONG": "---",
+  "gong/GONG": "---",
   "sun/VSO": "UUU",
   "seismo/BiSON": "DDD",
   "seismo/SONG": "UUU",
