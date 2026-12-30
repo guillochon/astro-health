@@ -653,7 +653,7 @@ name = "HyperLeda"
 group = "Catalogues, names and literature"
 holds = "Galaxy properties: sizes, magnitudes, types, velocities and distances"
 url = "http://atlas.obs-hp.fr/hyperleda/"
-tips = "Use its SQL form to get many galaxies in one query. The older PGC catalogue is in VizieR as VII/237."
+tips = "The observatory has closed its server to the public over a security problem. Until it returns, use NED, or the older PGC catalogue in VizieR (VII/237). When it is back, get many galaxies with one SQL query."
 agents_unread = ["atlas.obs-hp.fr", "leda.univ-lyon1.fr"]
 checks = [
  { n = "OHP", u = "http://atlas.obs-hp.fr/hyperleda/ledacat.cgi?o=NGC4321", x = "(?i)NGC ?4321" },
@@ -1266,7 +1266,7 @@ name = "OHP archives and PolarBase"
 group = "Exoplanets and radial velocities"
 holds = "ELODIE and SOPHIE spectra; ESPaDOnS and NARVAL polarised spectra"
 url = "http://atlas.obs-hp.fr/elodie/"
-tips = "Search by star, then download only those spectra."
+tips = "Search by star, then download only those spectra. The observatory has closed the ELODIE and SOPHIE archives to the public over a security problem and expects a new archive in early 2027. SOPHIE users can ask it for data by email; the address is on its page."
 agents_unread = ["atlas.obs-hp.fr"]
 checks = [
  { n = "ELODIE", u = "http://atlas.obs-hp.fr/elodie/", x = "ELODIE" },
