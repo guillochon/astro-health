@@ -1638,13 +1638,63 @@ checks = [
 id = "sun"
 name = "Solar data: JSOC and VSO"
 group = "Solar System, Sun and time"
-holds = "SDO images and magnetograms, and the Virtual Solar Observatory"
+holds = "SDO images and magnetograms, IRIS spectra, and the Virtual Solar Observatory, which searches many solar missions at once"
 url = "http://jsoc.stanford.edu/"
 tips = "Use sunpy's Fido. JSOC exports need a registered email address: ask for cutouts and a coarser cadence."
 agents_read = 2026-12-29
 checks = [
  { n = "JSOC", u = "http://jsoc.stanford.edu/cgi-bin/ajax/jsoc_info?op=series_struct&ds=hmi.M_720s", x = "magnetograms" },
  { n = "VSO", u = "https://sdac.virtualsolar.org/cgi/search", x = "(?i)virtual solar" },
+]
+
+[[source]]
+id = "soho"
+name = "SOHO"
+group = "Solar System, Sun and time"
+holds = "The Sun since 1996: LASCO coronagraph and EIT ultraviolet images, MDI magnetograms, spectra, irradiance and particles, and the LASCO catalogue of coronal mass ejections"
+url = "https://soho.nascom.nasa.gov/data/archive.html"
+tips = "For images, use sunpy's Fido, which searches the Virtual Solar Observatory. To query ESA's copy, use pyvo with https://ssa.esac.esa.int/ssa-sl-tap/tap (table soho.observation). For whole-mission CELIAS, COSTEP, ERNE, GOLF or VIRGO data, download the one bundle listed on the NASA archive page instead of many files. The near-real-time images are not for science."
+agents = "The robots.txt of the CME catalogue's server (cdaw.gsfc.nasa.gov) closes its text files, images and movies to robots. Read single monthly pages, for the dates a user needs."
+agents_url = "https://cdaw.gsfc.nasa.gov/robots.txt"
+agents_read = 2026-12-30
+agents_unread = ["lasco-www.nrl.navy.mil"]
+checks = [
+ { n = "ESA archive TAP", u = "https://ssa.esac.esa.int/ssa-sl-tap/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+begin_date+FROM+soho.observation", x = "begin_date\\s+\\S" },
+ { n = "NASA archive", u = "https://soho.nascom.nasa.gov/data/archive.html", x = "EntireMissionBundles" },
+ { n = "LASCO", u = "https://lasco-www.nrl.navy.mil/", x = "LASCO" },
+ { n = "CME catalogue", u = "https://cdaw.gsfc.nasa.gov/CME_list/", x = "LASCO CME CATALOG" },
+]
+
+[[source]]
+id = "stereo"
+name = "STEREO"
+group = "Solar System, Sun and time"
+holds = "The Sun and solar wind from two spacecraft away from Earth: SECCHI ultraviolet, coronagraph and heliospheric images, radio bursts, fields and particles. STEREO-B has been silent since 2014"
+url = "https://stereo-ssc.nascom.nasa.gov/data.shtml"
+tips = "Use sunpy's Fido for SECCHI images and CDAWeb for the solar wind, fields and particles. Beacon data are quick-look only: use the final files for science."
+agents = "The STEREO Science Center's robots.txt closes its data folders to robots. Search through the Virtual Solar Observatory or CDAWeb, and fetch only the files a user needs."
+agents_url = "https://stereo-ssc.nascom.nasa.gov/robots.txt"
+agents_read = 2026-12-30
+checks = [
+ { n = "Science Center", u = "https://stereo-ssc.nascom.nasa.gov/data.shtml", x = "STEREO - Data" },
+ { n = "SECCHI", u = "https://secchi.nrl.navy.mil/", x = "SECCHI" },
+]
+
+[[source]]
+id = "sunmissions"
+name = "Other solar missions: Hinode, RHESSI, PROBA2 and Parker Solar Probe"
+group = "Solar System, Sun and time"
+holds = "Optical, ultraviolet and X-ray data (Hinode), hard X-ray flares (RHESSI), wide-field ultraviolet images (PROBA2 SWAP) and images from near the Sun (Parker WISPR)"
+url = "https://sdc.uio.no/sdc/"
+tips = "Use sunpy's Fido for Hinode and RHESSI. Parker's solar wind, field and particle data are in CDAWeb."
+agents = "PROBA2's robots.txt turns away ClaudeBot and GPTBot by name and asks others for 10 seconds between requests. RHESSI's closes its data folder. The Hinode centre in Oslo allows no crawling for AI: give the user its link, and get Hinode data through the Virtual Solar Observatory."
+agents_url = "https://sdc.uio.no/ai.txt"
+agents_read = 2026-12-30
+checks = [
+ { n = "Hinode (Oslo)", u = "https://sdc.uio.no/sdc/", x = "Hinode Science Data" },
+ { n = "RHESSI", u = "https://hesperia.gsfc.nasa.gov/rhessi3/", x = "RHESSI" },
+ { n = "PROBA2", u = "https://proba2.sidc.be/data/SWAP", x = "SWAP" },
+ { n = "Parker WISPR", u = "https://wispr.nrl.navy.mil/data/rel/fits/", x = "Index of /data/rel/fits" },
 ]
 
 [[source]]

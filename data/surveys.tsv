@@ -105,6 +105,7 @@ HATNet	data	https://hatnet.org/	HATNet	transits	2026-12-29
 HATSouth	data	https://hatsouth.org/	HATSouth	transits	2026-12-29		
 Herschel	data	https://archives.esac.esa.int/hsa/whsa/	Herschel Science Archive	esa	2026-12-29		
 HETE-2	data	https://space.mit.edu/HETE/	HETE-2	grbsites	2026-12-29		
+Hinode	data	https://sdc.uio.no/sdc/	Hinode Science Data Centre, Oslo	sunmissions	2026-12-30	Allows no crawling for AI	https://sdc.uio.no/ai.txt
 HIPASS	data	https://www.atnf.csiro.au/research/multibeam/release/	HIPASS	csiro	2026-12-29		
 HiPERCAM	data	https://gtc.sdc.cab.inta-csic.es/gtc/	HiPERCAM in the GTC archive (public after 1 year)	lapalma			
 Hipparcos	data	https://www.cosmos.esa.int/web/hipparcos	Hipparcos	esa	2026-12-29		
@@ -118,6 +119,7 @@ IllustrisTNG	login	https://www.tng-project.org/data/	Simulation data access	tng	
 Insight-HXMT	data	http://archive.hxmt.cn/	HXMT archive	chinaxray	2026-12-29		
 INTEGRAL	data	https://heasarc.gsfc.nasa.gov/docs/integral/inthp_archive.html	INTEGRAL archive, HEASARC	heasarc	2026-12-29		
 IPTA DR2	data	https://gitlab.com/IPTA/DR2	IPTA DR2 repository	githost	2026-12-29		
+IRIS (solar)	data	https://iris.lmsal.com/data.html	IRIS data page, LMSAL (also in JSOC and the VSO)	sun	2026-12-30	Its robots.txt closes the whole site to robots	https://iris.lmsal.com/robots.txt
 IXPE	data	https://heasarc.gsfc.nasa.gov/docs/ixpe/archive/	HEASARC	heasarc	2026-12-29		
 Jodrell Bank	data	https://www.jb.man.ac.uk/pulsar/glitches.html	Jodrell glitch catalogue	pulsarsites	2026-12-29		
 JWST	data	https://mast.stsci.edu/search/ui/#/jwst	MAST JWST	mast	2026-12-29		
@@ -175,6 +177,7 @@ Palomar-Green	data	https://heasarc.gsfc.nasa.gov/w3browse/all/pg.html	Palomar-Gr
 Pan-STARRS	data	https://catalogs.mast.stsci.edu/panstarrs/	MAST	mast	2026-12-29		
 Pan-STARRS images	data	https://ps1images.stsci.edu/cgi-bin/ps1cutouts	MAST image cutouts	mast	2026-12-29		
 Pan-STARRS1	data	https://archive.stsci.edu/prepds/ps1cosmo/	PS1COSMO	mast	2026-12-29		
+Parker Solar Probe/WISPR	data	https://wispr.nrl.navy.mil/wisprdata	WISPR data, NRL	sunmissions	2026-12-30		
 Parkes	data	https://data.csiro.au/domain/atnf	CSIRO pulsar data portal	csiro	2026-12-29		
 Parkes Multibeam	data	https://www.atnf.csiro.au/research/pulsar/psrcat/	ATNF pulsar catalogue	csiro	2026-12-29		
 PFS	data	https://smoka.nao.ac.jp/	PFS raw data in SMOKA, since October 2026	subaru	2026-12-29		
@@ -182,10 +185,12 @@ Pierre Auger Observatory	data	https://opendata.auger.org/	Auger Open Data	partic
 Planck	data	https://pla.esac.esa.int/	Planck Legacy Archive	esa	2026-12-29		
 PLATO	data	https://www.cosmos.esa.int/web/plato/plato-arxiv	PLATO archive: input catalogue only (not launched yet)	esa	2026-12-29		
 PPTA DR3	data	https://data.csiro.au/	CSIRO Data Access Portal (search PPTA DR3)	csiro	2026-12-29		
+PROBA2/SWAP	data	https://proba2.sidc.be/data/SWAP	PROBA2 Science Center	sunmissions	2026-12-30	Its robots.txt turns away ClaudeBot and GPTBot by name and asks others for 10 seconds between requests	https://proba2.sidc.be/robots.txt
 PTF	data	https://irsa.ipac.caltech.edu/Missions/ptf.html	IRSA	irsa	2026-12-29		
 QUEST	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/127/1158	QUEST RR Lyrae	vizier	2026-12-29		
 RATS	paper	https://arxiv.org/abs/1101.2445	RATS five-year results (no public catalogue found)	arxiv	2026-12-29		
 RAVE	data	https://www.rave-survey.org/	RAVE DR6	rave	2026-12-29		
+RHESSI	data	https://hesperia.gsfc.nasa.gov/rhessi3/	RHESSI, NASA	sunmissions	2026-12-30	Its robots.txt closes the data folder to robots	https://hesperia.gsfc.nasa.gov/robots.txt
 Roman	data	https://archive.stsci.edu/missions-and-data/roman	Roman at MAST, open since December 2026	mast	2026-12-29		
 ROSAT	data	https://heasarc.gsfc.nasa.gov/docs/rosat/rosgof.html	HEASARC	heasarc	2026-12-29		
 Rubin	login	https://rsp.lsst.io/	Rubin Science Platform (data rights needed)	rubin	2026-12-29		
@@ -206,12 +211,14 @@ SKA-Low	data	https://www.skao.int/en/science-users/170/simulated-data-products/s
 SKA-Mid	data	https://www.skao.int/en/science-and-community/634/ska-simulated-data-products	Simulated SKA-Mid data (no public observations found)	skao	2026-12-30		
 SkyMapper	data	https://skymapper.anu.edu.au/	SkyMapper	skymapper	2026-12-29		
 SNLS	data	https://supernovae.in2p3.fr/sdss_snls_jla/ReadMe.html	JLA	snsets	2026-12-29		
+SOHO	data	https://soho.nascom.nasa.gov/data/archive.html	SOHO archive, NASA (ESA has a copy)	soho	2026-12-30		
 Solar Orbiter	data	https://soar.esac.esa.int/soar/	Solar Orbiter archive, ESA	solarevents	2026-12-29		
 SONG	data	https://soda.phys.au.dk/	SODA	seismo	2026-12-29		
 Sonneberg	data	https://zenodo.org/records/268011	Sonneberg plate scans of Boyajian's Star (no full archive found)	zenodo	2026-12-29		
 SPHEREx	data	https://irsa.ipac.caltech.edu/Missions/spherex.html	IRSA	irsa	2026-12-29		
 SPIRou	data	https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cfht/	CADC CFHT	cadc	2026-12-29		
 Spitzer	data	https://irsa.ipac.caltech.edu/Missions/spitzer.html	SHA	irsa	2026-12-29		
+STEREO	data	https://stereo-ssc.nascom.nasa.gov/data.shtml	STEREO Science Center	stereo	2026-12-30	Its robots.txt closes the data folders to robots	https://stereo-ssc.nascom.nasa.gov/robots.txt
 Submillimeter Array	data	https://lweb.cfa.harvard.edu/cgi-bin/sma/smaarch.pl	SMA archive	sma	2026-12-29		
 SuperCOSMOS	data	http://ssa.roe.ac.uk/	SuperCOSMOS Science Archive	wfau	2026-12-29		
 SuperWASP	data	https://exoplanetarchive.ipac.caltech.edu/docs/SuperWASPMission.html	NASA Exoplanet Archive	exoarchive	2026-12-29		
