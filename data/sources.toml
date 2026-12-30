@@ -1803,7 +1803,7 @@ name = "Harvard Dataverse"
 group = "General repositories"
 holds = "Data sets, including Mount Wilson HK"
 url = "https://dataverse.harvard.edu/"
-tips = "Use the API to list a data set's files, then download the ones you need."
+tips = "Use the API to list a data set's files, then download the ones you need. Its firewall often refuses scripts, above all from cloud servers (HTTP 403 or 429, or a 202 page asking for proof of a human). Do not try to get round it: ask the user to download the files in a browser. Data set descriptions can also be read from the harvesting service at https://dataverse.harvard.edu/oai."
 agents_unread = ["dataverse.harvard.edu"]
 checks = [
  { queue = "dataverse", gap = 2, n = "API", u = "https://dataverse.harvard.edu/api/info/version", x = "\"status\"\\s*:\\s*\"OK\"" },
