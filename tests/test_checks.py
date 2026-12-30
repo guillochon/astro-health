@@ -82,6 +82,14 @@ class Judge(unittest.TestCase):
         r = lambda s: dict(state=s); first = {"a": r("down"), "b": r("up"), "c": r("refused"), "d": r("key_needed"), "e": r("down")}
         got = check.combine([first, {"a": r("up"), "c": r("down"), "e": r("down")}, {"a": r("down"), "e": r("refused")}])
         self.assertEqual({k: v["state"] for k, v in got.items()}, dict(a="up", b="up", c="refused", d="key_needed", e="refused"))
+    def test_queue(self):   # checks that share a queue never overlap and keep their distance
+        import time; spans, real = [], check.run
+        def fake(c, *_): t = time.monotonic(); time.sleep(0.05); spans.append((t, time.monotonic())); return dict(state="up", note="", seconds=0)
+        check.run = fake
+        try: res = check.check_all([dict(id="a", checks=[dict(n=str(i), queue="q", gap=0.05) for i in range(4)])])
+        finally: check.run = real
+        spans.sort(); self.assertEqual(len(res), 4)
+        for (_, end), (begin, _) in zip(spans, spans[1:]): self.assertGreaterEqual(begin-end, 0.045)
     def test_quote(self): self.assertEqual(check.quote('a"b\\c'), '"a\\"b\\\\c"')
 
 if __name__ == "__main__": unittest.main()

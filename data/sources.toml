@@ -5,6 +5,7 @@
 #   header = one request header, user = "name:password", data = POST body
 #   blocked = true: does not answer GitHub's servers but works elsewhere, so no reply means "Can't tell", not "Down"
 #   from = the one machine that runs this check, for services that only accept a known address (see server/)
+# queue = checks with the same queue name run one at a time, gap = seconds between them, for services that ask for this
 # agents = the service's own notice for AI agents or robots, in our words, agents_url = where.
 # agents_read = the last day someone read the service's robots.txt, llms.txt, agents.md and ai.txt (and agents_url) for such a notice,
 #   whether or not there was one. Left out if its main site has never let us read them: treat that as overdue.
@@ -1501,10 +1502,12 @@ group = "Solar System, Sun and time"
 holds = "Ephemerides and small-body data"
 url = "https://ssd.jpl.nasa.gov/"
 tips = "Send one request at a time and wait for each reply. Ask for a whole time range in one call. For heavy use, download SPICE kernels and compute locally."
+limit = "One request at a time, no unnecessary repeats, and back off after errors. Programs must send a User-Agent with their name, version and contact details. JPL may slow or block those that do not."
+limit_url = "https://ssd-api.jpl.nasa.gov/"
 agents_read = 2026-12-29
 checks = [
- { n = "Horizons API", u = "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='YES'&MAKE_EPHEM='NO'", x = "Horizons API" },
- { n = "Small-Body Database", u = "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=433", x = "Eros" },
+ { queue = "jpl", n = "Horizons API", u = "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='YES'&MAKE_EPHEM='NO'", x = "Horizons API" },
+ { queue = "jpl", n = "Small-Body Database", u = "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=433", x = "Eros" },
 ]
 
 [[source]]
@@ -1518,8 +1521,8 @@ agents = "Its robots.txt asks for 20 seconds between requests and closes the sea
 agents_url = "https://www.minorplanetcenter.net/robots.txt"
 agents_read = 2026-12-29
 checks = [
- { n = "Website", u = "https://www.minorplanetcenter.net/", x = "Minor Planet Center" },
- { n = "API", method = "GET", header = "Content-Type: application/json", data = "{\"obscode\":\"500\"}", u = "https://data.minorplanetcenter.net/api/obscodes", x = "(?i)geocentric" },
+ { queue = "mpc", gap = 20, n = "Website", u = "https://www.minorplanetcenter.net/", x = "Minor Planet Center" },
+ { queue = "mpc", gap = 20, n = "API", method = "GET", header = "Content-Type: application/json", data = "{\"obscode\":\"500\"}", u = "https://data.minorplanetcenter.net/api/obscodes", x = "(?i)geocentric" },
 ]
 
 [[source]]
@@ -1652,6 +1655,48 @@ agents_read = 2026-12-29
 checks = [
  { n = "ESA risk list", u = "https://neo.ssa.esa.int/PSDB-portlet/download?file=esa_risk_list", x = "Last Update" },
  { n = "NEODyS", u = "https://newton.spacedys.com/~neodys2/epoch/433.ke1", x = "OEF2" },
+]
+
+[[source]]
+id = "cneos"
+name = "CNEOS: Scout and Sentry"
+group = "Solar System, Sun and time"
+holds = "JPL's hazard assessments: Scout for newly found, unconfirmed objects, Sentry for long-term impact risk, and close approaches"
+url = "https://cneos.jpl.nasa.gov/"
+tips = "One call to the Scout API without an object name lists every current object; then ask for details only on those you need. Scout objects are unconfirmed and drop off the list when confirmed or lost, so record the time of each reply. Use the APIs at ssd-api.jpl.nasa.gov, not the web pages."
+limit = "One request at a time, no unnecessary repeats, and back off after errors. Programs must send a User-Agent with their name, version and contact details. JPL may slow or block those that do not."
+limit_url = "https://ssd-api.jpl.nasa.gov/"
+agents_read = 2026-12-30
+checks = [
+ { queue = "jpl", n = "Scout API", u = "https://ssd-api.jpl.nasa.gov/scout.api", x = "Scout" },
+ { queue = "jpl", n = "Sentry API", u = "https://ssd-api.jpl.nasa.gov/sentry.api?ps-min=-3", x = "\"ps_cum\"" },
+ { queue = "jpl", n = "Website", u = "https://cneos.jpl.nasa.gov/scout/", x = "Scout" },
+]
+
+[[source]]
+id = "neocp"
+name = "NEO Confirmation Page"
+group = "Solar System, Sun and time"
+holds = "The Minor Planet Center's list of newly reported near-Earth object candidates that need follow-up"
+url = "https://www.minorplanetcenter.net/iau/NEO/toconfirm_tabular.html"
+tips = "Read the whole list from https://www.minorplanetcenter.net/iau/NEO/neocp.txt or https://www.minorplanetcenter.net/Extended_Files/neocp.json, not the web page. Get observations of one candidate from https://data.minorplanetcenter.net/api/get-obs-neocp. Names are temporary, so record the time you read them."
+agents = "The Minor Planet Center's robots.txt asks for 20 seconds between requests."
+agents_url = "https://www.minorplanetcenter.net/robots.txt"
+agents_read = 2026-12-30
+checks = [
+ { queue = "mpc", gap = 20, n = "List", u = "https://www.minorplanetcenter.net/iau/NEO/neocp.txt", x = "20\\d\\d \\d\\d " },
+]
+
+[[source]]
+id = "neofixer"
+name = "NEOfixer"
+group = "Solar System, Sun and time"
+holds = "Ranked near-Earth object targets for each observatory, with ephemerides, orbits and uncertainty maps"
+url = "https://neofixer.arizona.edu/"
+tips = "Use the API at https://neofixerapi.arizona.edu/targets/ with your observatory code (site=) and the number of targets you need (num=). Its report method tells other observers what you are observing: never call it unless the user asks."
+agents_read = 2026-12-30
+checks = [
+ { n = "API", u = "https://neofixerapi.arizona.edu/targets/?site=500&num=1", x = "\"objects\"" },
 ]
 
 [[source]]

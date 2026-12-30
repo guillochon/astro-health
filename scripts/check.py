@@ -2,10 +2,10 @@
 
 Usage: python scripts/check.py [source_id ...]    (no ids = check everything; --help lists the options)
 
-Each check is one fixed HTTP request with a hard time limit. All run in parallel. Those that fail are
+Each check is one fixed HTTP request with a hard time limit. All run in parallel, except those that share a queue. Those that fail are
 tried once more, with a longer limit, so one dropped connection is not reported as an outage.
 The scheduled Action also repeats the failures from two other servers, because some servers cannot reach some sites."""
-import argparse, concurrent.futures as cf, datetime as dt, json, os, pathlib, re, subprocess, tempfile, time, tomllib
+import argparse, concurrent.futures as cf, datetime as dt, json, os, pathlib, re, subprocess, tempfile, threading, time, tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES, STATUS = ROOT/"data"/"sources.toml", ROOT/"data"/"status.json"
@@ -98,9 +98,16 @@ def check_all(sources, only=None, place=None):
     place = the machine this is, for the checks that name one in "from"; those run nowhere else."""
     jobs = [(f"{s['id']}/{c['n']}", c) for s in sources for c in s["checks"] if (only is None or f"{s['id']}/{c['n']}" in only) and (place is None or c.get("from") == place)]
     res, start = {}, time.monotonic()
+    locks = {c["queue"]: threading.Lock() for _, c in jobs if "queue" in c}; last = {}
+    def turn(c, limits):   # checks that share a queue run one at a time, "gap" seconds apart
+        if "queue" not in c: return run(c, limits, os.environ, place)
+        with locks[c["queue"]]:
+            if c["queue"] in last: time.sleep(max(0, last[c["queue"]]+c.get("gap", 0)-time.monotonic()))
+            try: return run(c, limits, os.environ, place)
+            finally: last[c["queue"]] = time.monotonic()
     def batch(todo, limits):
         with cf.ThreadPoolExecutor(WORKERS) as pool:
-            for (k, _), r in zip(todo, pool.map(lambda j: run(j[1], limits, os.environ, place), todo)): res[k] = r
+            for (k, _), r in zip(todo, pool.map(lambda j: turn(j[1], limits), todo)): res[k] = r
     batch(jobs, FIRST)
     again = [j for j in jobs if res[j[0]]["state"] == "down"]
     if again: time.sleep(PAUSE); batch(again, RETRY)
