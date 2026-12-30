@@ -17,7 +17,7 @@
 id = "mast"
 name = "MAST"
 group = "Mission and observatory archives"
-holds = "Hubble, Webb, Kepler, K2, TESS, GALEX and Pan-STARRS"
+holds = "Hubble, Webb, Roman, Kepler, K2, TESS, GALEX and Pan-STARRS"
 url = "https://archive.stsci.edu/"
 tips = "Use astroquery.mast. Find products with one query, then download only the files you need. For many TESS, Kepler or Hubble files, read the free public S3 bucket instead of the archive servers."
 limit = "Large queries return at most about 500,000 rows."
@@ -84,7 +84,7 @@ checks = [
 id = "esa"
 name = "ESA science archives"
 group = "Mission and observatory archives"
-holds = "XMM-Newton, INTEGRAL, Herschel, Planck, Euclid, planetary missions, and ESA copies of Hubble and Webb"
+holds = "XMM-Newton, INTEGRAL, Herschel, Planck, Euclid, planetary missions, the PLATO input catalogue, and ESA copies of Hubble and Webb"
 url = "https://www.cosmos.esa.int/web/esdc"
 tips = "Each mission has its own TAP service. Use astroquery's esa modules, prefer async jobs for anything slow, and log out of sessions you open."
 agents_read = 2026-12-29
@@ -137,7 +137,7 @@ checks = [
 id = "noirlab"
 name = "NOIRLab Astro Data Archive and Data Lab"
 group = "Mission and observatory archives"
-holds = "DECam, Mayall and other NOIRLab data; DES, Legacy Surveys and SMASH catalogues; SPARCL spectra"
+holds = "DECam, Mayall and other NOIRLab data; DES, Legacy Surveys, SMASH and KMTNet (KS4) catalogues; SPARCL spectra"
 url = "https://astroarchive.noirlab.edu/"
 tips = "Use Data Lab for catalogue queries and run heavy work in its notebooks, next to the data. Use the archive API to find images before downloading."
 agents_read = 2026-12-29
@@ -190,7 +190,7 @@ checks = [ { n = "Website", u = "https://neid.ipac.caltech.edu/search.php", x = 
 id = "cadc"
 name = "CADC and CANFAR"
 group = "Mission and observatory archives"
-holds = "CFHT, SPIRou, MOST, JCMT, VLASS images, CHIME/FRB data, and copies of Hubble, Webb and TESS metadata"
+holds = "CFHT, SPIRou, MOST, BRITE, JCMT, VLASS images, CHIME/FRB data, and copies of Hubble, Webb and TESS metadata"
 url = "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/"
 tips = "Use astroquery.cadc or TAP. Use the cutout service instead of whole images."
 agents_read = 2026-12-29
@@ -204,7 +204,7 @@ checks = [
 id = "subaru"
 name = "Subaru: SMOKA and HSC"
 group = "Mission and observatory archives"
-holds = "Subaru and other Japanese telescopes (SMOKA); Hyper Suprime-Cam survey releases"
+holds = "Subaru, including PFS, and other Japanese telescopes (SMOKA); Hyper Suprime-Cam survey releases"
 url = "https://smoka.nao.ac.jp/"
 tips = "Both need a free account to download. For HSC use the cutout service or catalogue SQL, not whole tracts."
 key_help = "Free HSC public data release account"
@@ -813,6 +813,21 @@ checks = [
 ]
 
 [[source]]
+id = "fibrearchives"
+name = "4MOST and WEAVE archives"
+group = "Large sky surveys"
+holds = "Spectra from the 4MOST and WEAVE fibre surveys, once released"
+url = "https://data.4most.eu/"
+tips = "Both need an account to query. On December 30, 2026 the 4MOST archive said it held no spectra yet, and no public WEAVE release was found. Look for a release before planning work around either."
+agents = "The 4MOST archive's robots.txt closes its query pages (/query/) to all robots."
+agents_url = "https://data.4most.eu/robots.txt"
+agents_read = 2026-12-30
+checks = [
+ { n = "4MOST", u = "https://data.4most.eu/", x = "4MOST Data Services" },
+ { n = "WEAVE", u = "https://portal.was.tng.iac.es/", x = "WAS Portal" },
+]
+
+[[source]]
 id = "rave"
 name = "RAVE"
 group = "Large sky surveys"
@@ -1304,6 +1319,18 @@ checks = [
 ]
 
 [[source]]
+id = "arecibo"
+name = "Arecibo data at TACC"
+group = "Radio, pulsars and fast radio bursts"
+holds = "Observations from the Arecibo telescope, which closed in 2020"
+url = "https://tacc.utexas.edu/research/tacc-research/arecibo-observatory/"
+tips = "There is no direct download. A person submits a TACC ticket with the category Arecibo Data, and staff reply with instructions. For published results, look in VizieR and Zenodo first."
+agents = "TACC's robots.txt turns away AI crawlers and AI assistants by name, including Claude and ChatGPT. Ask the user to open the page and send the request."
+agents_url = "https://tacc.utexas.edu/robots.txt"
+agents_read = 2026-12-30
+checks = [ { n = "Request page", u = "https://tacc.utexas.edu/research/tacc-research/arecibo-observatory/", x = "Arecibo Data" } ]
+
+[[source]]
 id = "alma"
 name = "ALMA Science Archive"
 group = "Radio, pulsars and fast radio bursts"
@@ -1382,6 +1409,19 @@ checks = [
 ]
 
 [[source]]
+id = "skao"
+name = "SKAO simulated data"
+group = "Radio, pulsars and fast radio bursts"
+holds = "Simulated SKA-Low and SKA-Mid images, cubes and visibilities"
+url = "https://www.skao.int/en/science-and-community/634/ska-simulated-data-products"
+tips = "These are simulations, not observations: say so when you use them. Check the file size first, because some sets are many terabytes."
+agents_read = 2026-12-30
+checks = [
+ { n = "Simulated data", u = "https://www.skao.int/en/science-and-community/634/ska-simulated-data-products", x = "SKA Simulated Data Products" },
+ { n = "SKA-Low", u = "https://www.skao.int/en/science-users/170/simulated-data-products/ska-low-eor", x = "(?i)SKA-low" },
+]
+
+[[source]]
 id = "gmrt"
 name = "GMRT Online Archive"
 group = "Radio, pulsars and fast radio bursts"
@@ -1423,7 +1463,7 @@ checks = [
 id = "pulsarsites"
 name = "Pulsar timing sites"
 group = "Radio, pulsars and fast radio bursts"
-holds = "NANOGrav data releases and the Jodrell Bank glitch catalogue"
+holds = "NANOGrav data releases, the Jodrell Bank glitch catalogue and the EPN pulsar profiles"
 url = "https://nanograv.org/science/data"
 tips = "NANOGrav releases are on Zenodo. The glitch table is one page: fetch it once."
 agents = "The Jodrell Bank site's robots.txt asks for 10 seconds between requests."
@@ -1432,13 +1472,14 @@ agents_read = 2026-12-29
 checks = [
  { n = "NANOGrav", u = "https://nanograv.org/science/data", x = "NANOGrav" },
  { n = "Jodrell Bank glitches", u = "https://www.jb.man.ac.uk/pulsar/glitches.html", x = "(?i)glitch" },
+ { n = "EPN profiles", u = "https://psrweb.jb.man.ac.uk/epndb/", x = "EPN Database" },
 ]
 
 [[source]]
 id = "radiosites"
 name = "Radio survey sites"
 group = "Radio, pulsars and fast radio bursts"
-holds = "ALFALFA, VAST, WALLABY, BeSSeL and VERA"
+holds = "ALFALFA, VAST, WALLABY, BeSSeL, VERA and Nançay"
 url = "http://egg.astro.cornell.edu/alfalfa/data/"
 tips = "Small project sites with fixed catalogue files. Download once. ASKAP images are in CASDA."
 agents = "The VERA site's robots.txt asks for 10 seconds between requests."
@@ -1450,6 +1491,7 @@ checks = [
  { n = "WALLABY", u = "https://wallaby-survey.org/data/", x = "WALLABY" },
  { n = "BeSSeL", u = "http://bessel.vlbi-astrometry.org/", x = "BeSSeL" },
  { n = "VERA", u = "https://www.miz.nao.ac.jp/veraserver/", x = "VERA" },
+ { n = "Nançay TAP", u = "http://vogate.obs-nancay.fr/tap/availability", x = "available>\\s*true" },
 ]
 
 [[source]]
@@ -1828,7 +1870,7 @@ checks = [
 id = "githost"
 name = "GitHub and GitLab"
 group = "General repositories"
-holds = "InPTA, IPTA and Pantheon+ data releases, and most astronomy software"
+holds = "InPTA, IPTA, GBNCC and Pantheon+ data releases, and most astronomy software"
 url = "https://github.com/"
 tips = "Clone once with --depth 1 instead of fetching files through the API."
 agents = "GitHub asks anyone who wants to crawl it to contact them first, and points tools to its API."

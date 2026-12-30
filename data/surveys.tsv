@@ -1,56 +1,56 @@
 name	access	url	label	source	agents_read	agents	agents_url
 2dF/6dF	data	http://www-wfau.roe.ac.uk/6dFGS/	6dFGS	wfau	2026-12-29		
 2MASS	data	https://irsa.ipac.caltech.edu/Missions/2mass.html	IRSA	irsa	2026-12-29		
-4MOST	info	https://www.4most.eu/	4MOST		2026-12-29		
+4MOST	login	https://data.4most.eu/	4MOST public archive (no spectra in it yet)	fibrearchives	2026-12-30		
 AAVSO	data	https://www.aavso.org/aavso-international-database-aid	AAVSO International Database	aavso	2026-12-29		
 AAVSO/CBA	data	https://cbastro.org/	CBA	observers	2026-12-29		
 AFOEV	data	http://cdsarc.u-strasbg.fr/afoev/	AFOEV	observers	2026-12-29		
 AGILE	data	https://agile.ssdc.asi.it/	SSDC	ssdc	2026-12-29		
 ALFALFA	data	http://egg.astro.cornell.edu/alfalfa/data/	ALFALFA	radiosites	2026-12-29		
 ALMA	data	https://almascience.org/aq/	ALMA	alma	2026-12-29		
-ANDES/ELT	info	https://andes.inaf.it/	ANDES		2026-12-29		
+ANDES/ELT	paper	https://arxiv.org/abs/2407.14601	ANDES overview paper (not built yet)	arxiv	2026-12-29		
 Apertif	data	https://vo.astron.nl/	ASTRON VO, Apertif DR1	astron	2026-12-29		
 APOGEE/SDSS-V	data	https://www.sdss.org/dr19/	DR19	sdss	2026-12-29		
 APPLAUSE	data	https://www.plate-archive.org/	APPLAUSE	plates	2026-12-29		
-Arecibo	info	https://web.archive.org/web/2024/https://www.naic.edu/datacatalog/	Arecibo data catalogue (archived copy; naic.edu is offline)		2026-12-29		
-Argus Array	info	https://argus.unc.edu/	Argus		2026-12-29		
-Ariel	info	https://arielmission.space/	Ariel		2026-12-29		
+Arecibo	login	https://tacc.utexas.edu/research/tacc-research/arecibo-observatory/	Arecibo data at TACC, by request ticket	arecibo	2026-12-30		
+Argus Array	paper	https://arxiv.org/abs/2107.00664	Argus Array paper (free public data promised, none yet)	arxiv	2026-12-29		
+Ariel	data	https://zenodo.org/records/6770103	Simulated Ariel spectra (not launched yet)	zenodo	2026-12-29		
 ASAS	data	https://www.astrouw.edu.pl/asas/	ASAS	ogle	2026-12-29		
 ASAS-SN	data	https://asas-sn.osu.edu/	Sky Patrol	asassn	2026-12-29		
 ASAS-SN Sky Patrol 2	data	http://asas-sn.ifa.hawaii.edu/skypatrol/	Sky Patrol 2	asassn	2026-12-29		
-Asiago	info	https://www.oapd.inaf.it/sede-di-asiago	Asiago Observatory		2026-12-29		
+Asiago	data	http://archives.ia2.inaf.it/aao/	Asiago archive at IA2 (public after 1 year)	ia2			
 ASKAP	data	https://data.csiro.au/domain/casda	CASDA via CSIRO	csiro	2026-12-29		
 ASKAP (RACS)	data	https://data.csiro.au/domain/casda	CASDA via CSIRO	csiro	2026-12-29		
 ASKAP (VAST)	data	https://www.vast-survey.org/	VAST	radiosites	2026-12-29		
 ASKAP (WALLABY)	data	https://wallaby-survey.org/data/	WALLABY data	radiosites	2026-12-29		
 AstroSat	login	https://astrobrowse.issdc.gov.in/astro_archive/archive/Home.jsp	AstroSat Archive	astrosat			
 ATLAS	login	https://fallingstar-data.com/forcedphot/	ATLAS forced phot	atlas	2026-12-29		
-AXIS	info	https://axis.umd.edu/	AXIS		2026-12-29		
+AXIS	paper	https://arxiv.org/abs/2311.00780	AXIS mission paper (not selected by NASA)	arxiv	2026-12-29		
 BAA	data	https://britastro.org/photdb/	BAA	observers	2026-12-29		
 Bamberg	data	https://www.plate-archive.org/	APPLAUSE	plates	2026-12-29		
 BAV	data	https://www.bav-astro.eu/	BAV	observers	2026-12-29		
 BeppoSAX	data	https://heasarc.gsfc.nasa.gov/docs/sax/saxgof.html	HEASARC	heasarc	2026-12-29		
 BiSON	data	http://bison.ph.bham.ac.uk/opendata	BiSON open data	seismo			
-BlackGEM	info	https://astro.ru.nl/blackgem/	BlackGEM		2026-12-29		
-BRITE	info	https://brite-constellation.at/	BRITE-Constellation		2026-12-29		
-BURSTT	info	https://www.burstt.org/	BURSTT		2026-12-29		
+BlackGEM	paper	https://arxiv.org/abs/2405.18923	BlackGEM paper: all-sky survey promised in the ESO archive (not there yet)	arxiv	2026-12-29		
+BRITE	data	https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/brite/	BRITE light curves at CADC	cadc	2026-12-29		
+BURSTT	paper	https://arxiv.org/abs/2206.08983	BURSTT overview paper (no public data found)	arxiv	2026-12-29		
 Calar Alto	data	http://caha.sdc.cab.inta-csic.es/calto/	Calar Alto Archive	caha			
 Calán/Tololo	data	https://github.com/PantheonPlusSH0ES/DataRelease	Pantheon+	githost	2026-12-29		
 CARMENES	data	https://carmenes.cab.inta-csic.es/	CARMENES DR1	svo			
 CfA	data	https://lweb.cfa.harvard.edu/supernova/	CfA SN	snsets	2026-12-29		
 CGRO/BATSE	data	https://heasarc.gsfc.nasa.gov/docs/cgro/batse/	HEASARC	heasarc	2026-12-29		
 Chandra	data	https://cda.harvard.edu/chaser/	ChaSeR	chandra	2026-12-29		
-CHEOPS	info	https://www.cosmos.esa.int/web/cheops-guest-observers-programme	CHEOPS observers programme, links to the archive		2026-12-29		
+CHEOPS	data	https://dace.unige.ch/cheopsDatabase/	CHEOPS database at DACE	dace	2026-12-29		
 CHIME	data	https://www.chime-frb.ca/	CHIME/FRB public portal	frb	2026-12-29		
 CHIME/FRB + Outriggers	data	https://www.chime-frb.ca/	CHIME/FRB public portal	frb	2026-12-29		
 CHIME/Pulsar	data	https://www.canfar.net/	CANFAR	cadc	2026-12-29		
 CHIMERA	paper	https://arxiv.org/abs/1601.03104	CHIMERA instrument paper	arxiv	2026-12-29		
-CHORD	info	https://www.chord-observatory.ca/	CHORD		2026-12-29		
+CHORD	paper	https://arxiv.org/abs/2607.09374	CHORD overview paper (under construction)	arxiv	2026-12-29		
 CORALIE	data	https://dace.unige.ch/	DACE	dace	2026-12-29		
 CoRoT	data	https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/	NASA Exoplanet Archive bulk downloads	exoarchive	2026-12-29		
 CRTS	data	http://nesssi.cacr.caltech.edu/DataRelease/	CRTS DR	crts	2026-12-29		
 CSP	data	https://csp.obs.carnegiescience.edu/data	CSP	snsets	2026-12-29		
-CTAO	info	https://www.ctao.org/	CTAO		2026-12-29		
+CTAO	data	https://zenodo.org/records/11445184	Crab Nebula sample from the first CTAO telescope, LST-1	zenodo	2026-12-29		
 DASCH	data	https://dasch.cfa.harvard.edu/	DASCH DR7	plates	2026-12-29		
 DES	data	https://des.ncsa.illinois.edu/releases/dr2	DES DR2	des	2026-12-29		
 DES/DECam	data	https://astroarchive.noirlab.edu/	NOIRLab Astro Data Archive	noirlab	2026-12-29		
@@ -58,10 +58,10 @@ DESI	data	https://data.desi.lbl.gov/doc/	DESI	desi	2026-12-29
 DESI Legacy Imaging Surveys	data	https://www.legacysurvey.org/	Legacy Surveys viewer and files	legacy	2026-12-29		
 DIRBE	data	https://lambda.gsfc.nasa.gov/product/cobe/	LAMBDA	lambda	2026-12-29		
 DSA-110	data	https://code.deepsynoptic.org/dsa110-archive/	DSA-110 archive	frb	2026-12-29		
-DSA-2000	info	https://www.deepsynoptic.org/	DSA		2026-12-29		
+DSA-2000	paper	https://arxiv.org/abs/1907.07648	DSA-2000 paper (public archive planned, not built yet)	arxiv	2026-12-29		
 e-MERLIN	data	http://www.e-merlin.ac.uk/archive/	e-MERLIN archive	emerlin	2026-12-29		
 Earth 2.0	paper	https://arxiv.org/abs/2206.06693	ET white paper	arxiv	2026-12-29		
-Effelsberg	info	https://www.mpifr-bonn.mpg.de/en/effelsberg	Effelsberg		2026-12-29		
+Effelsberg	data	https://lambda.gsfc.nasa.gov/product/foreground/fg_ebhis_info.html	Effelsberg-Bonn HI Survey map at LAMBDA	lambda	2026-12-29		
 EGRET	data	https://heasarc.gsfc.nasa.gov/docs/cgro/egret/	HEASARC	heasarc	2026-12-29		
 Einstein Probe	data	https://ep.bao.ac.cn/ep/	EP	chinaxray	2026-12-29		
 ELM Survey	paper	https://arxiv.org/abs/2002.00064	ELM Survey VIII	arxiv	2026-12-29		
@@ -77,14 +77,14 @@ ExoClock	data	https://www.exoclock.space/	ExoClock	transits	2026-12-29
 ExoFOP-TESS	data	https://exofop.ipac.caltech.edu/tess/	TESS follow-up observations	exofop	2026-12-29		
 Exoplanet Transit Database	data	https://var.astro.cz/en/Exoplanets	ETD	transits	2026-12-29		
 EXOSAT	data	https://heasarc.gsfc.nasa.gov/docs/exosat/exosat.html	HEASARC	heasarc	2026-12-29		
-EXPRES	info	https://exoplanets.astro.yale.edu/instrumentation/expres.php	EXPRES				
+EXPRES	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/159/187	First EXPRES radial velocities: 51 Peg	vizier	2026-12-29		
 eXTP	paper	https://arxiv.org/abs/2506.08101	eXTP mission paper	arxiv	2026-12-29		
 FAST	data	https://fast.bao.ac.cn/cms/category/data_access_en/	FAST data access	fast	2026-12-29		
 FAST (CPTA)	data	https://fast.bao.ac.cn/	FAST	fast	2026-12-29		
 FAST (GPPS)	data	http://zmtt.bao.ac.cn/GPPS/	GPPS survey page	fast	2026-12-29		
 Fermi-GBM	data	https://heasarc.gsfc.nasa.gov/w3browse/fermi/fermigbrst.html	GBM burst catalog	heasarc	2026-12-29		
 Fermi-LAT	data	https://fermi.gsfc.nasa.gov/ssc/data/access/	FSSC	heasarc	2026-12-29		
-G-CLEF/GMT	info	https://giantmagellan.org/	GMT		2026-12-29		
+G-CLEF/GMT	paper	https://arxiv.org/abs/2509.18306	G-CLEF instrument paper (not on sky yet)	arxiv	2026-12-29		
 Gaia	data	https://gea.esac.esa.int/archive/	Gaia Archive	gaia	2026-12-29		
 Gaia Alerts	data	http://gsaweb.ast.cam.ac.uk/alerts/home	Gaia Photometric Science Alerts	gaiaalerts	2026-12-29		
 Gaia RVS	data	https://gea.esac.esa.int/archive/	Gaia Archive	gaia	2026-12-29		
@@ -92,7 +92,7 @@ GALAH	data	https://www.galah-survey.org/	GALAH	datacentral	2026-12-29
 GALEX	data	https://galex.stsci.edu/	MAST	mast	2026-12-29		
 GAMA	data	https://datacentral.org.au/	Data Central	datacentral	2026-12-29		
 GBT	data	https://data.nrao.edu/portal/	NRAO data archive	nrao	2026-12-29		
-GBT (GBNCC)	info	http://astro.phys.wvu.edu/GBNCC/	GBNCC		2026-12-29		
+GBT (GBNCC)	data	https://github.com/GBNCC/data	GBNCC pulsar timing files on GitHub	githost	2026-12-29		
 GEOS	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/476/307	GEOS RR Lyrae period changes, VizieR	vizier	2026-12-29		
 Ginga	data	https://heasarc.gsfc.nasa.gov/docs/ginga/ginga.html	HEASARC	heasarc	2026-12-29		
 GLEAM	data	https://www.mwatelescope.org/science/galactic-science/gleam/	GLEAM	mwa	2026-12-29		
@@ -100,16 +100,16 @@ GONG	data	https://gong.nso.edu/data/	GONG	gong	2026-12-29
 GRAVITY	data	https://archive.eso.org/scienceportal/home	ESO	eso	2026-12-29		
 HARPS	data	https://archive.eso.org/scienceportal/home	ESO	eso	2026-12-29		
 HARPS-N	data	http://archives.ia2.inaf.it/tng/	IA2	ia2			
-HARPS3	info	https://www.terrahunting.org/	THE		2026-12-29		
+HARPS3	paper	https://arxiv.org/abs/1608.04611	HARPS3 paper (no public archive found)	arxiv	2026-12-29		
 HATNet	data	https://hatnet.org/	HATNet	transits	2026-12-29		
 HATSouth	data	https://hatsouth.org/	HATSouth	transits	2026-12-29		
 Herschel	data	https://archives.esac.esa.int/hsa/whsa/	Herschel Science Archive	esa	2026-12-29		
 HETE-2	data	https://space.mit.edu/HETE/	HETE-2	grbsites	2026-12-29		
 HIPASS	data	https://www.atnf.csiro.au/research/multibeam/release/	HIPASS	csiro	2026-12-29		
-HiPERCAM	info	https://vikdhillon.staff.shef.ac.uk/hipercam/	HiPERCAM		2026-12-29		
+HiPERCAM	data	https://gtc.sdc.cab.inta-csic.es/gtc/	HiPERCAM in the GTC archive (public after 1 year)	lapalma			
 Hipparcos	data	https://www.cosmos.esa.int/web/hipparcos	Hipparcos	esa	2026-12-29		
 HIRES	data	https://koa.ipac.caltech.edu/	KOA	koa	2026-12-29		
-HPF	info	https://hpf.psu.edu/	HPF		2026-12-29	Its robots.txt asks for 30 seconds between requests.	https://hpf.psu.edu/robots.txt
+HPF	data	https://zenodo.org/records/10372477	HPF spectra of HAT-P-67 (one target; no full archive found)	zenodo	2026-12-29		
 HST	data	https://mast.stsci.edu/search/ui/#/hst	MAST HST	mast	2026-12-29		
 HTRU	data	https://data.csiro.au/domain/atnf	CSIRO	csiro	2026-12-29		
 Hyper Suprime-Cam SSP	login	https://hsc-release.mtk.nao.ac.jp/doc/	HSC public data release	subaru	2026-12-29		
@@ -126,7 +126,7 @@ KAIT	data	http://herculesii.astro.berkeley.edu/kait/agn/	KAIT AGN	uwsdss	2026-12
 KELT	data	https://exoplanetarchive.ipac.caltech.edu/docs/KELT.html	KELT light curves, NASA Exoplanet Archive	exoarchive	2026-12-29		
 Kepler	data	https://archive.stsci.edu/missions-and-data/kepler	MAST	mast	2026-12-29		
 Kepler/K2	data	https://archive.stsci.edu/missions-and-data/kepler	MAST	mast	2026-12-29		
-KMTNet	info	https://kmtnet.kasi.re.kr/	KMTNet		2026-12-29		
+KMTNet	data	https://datalab.noirlab.edu/data/ks4	KMTNet southern sky survey (KS4) at Data Lab	noirlab	2026-12-29		
 Konkoly	data	https://konkoly.hu/	Konkoly	observers	2026-12-29		
 Konus-Wind	data	http://www.ioffe.ru/LEA/	Ioffe LEA	grbsites	2026-12-29		
 KPF	data	https://koa.ipac.caltech.edu/	KOA	koa	2026-12-29		
@@ -135,33 +135,33 @@ LAMOST	data	https://www.lamost.org/lmusers/	LAMOST	lamost	2026-12-29
 Las Cumbres Observatory	data	https://archive.lco.global/	LCO archive	lco	2026-12-29		
 LIGO-Virgo-KAGRA	data	https://gwosc.org/	Gravitational Wave Open Science Center	gw	2026-12-29		
 LINEAR	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/146/101	LINEAR periodic variables, VizieR	vizier	2026-12-29		
-LISA	info	https://www.lisamission.org/	LISA		2026-12-29		
+LISA	data	https://zenodo.org/records/7132178	Simulated data: LISA Data Challenge (not launched yet)	zenodo	2026-12-29		
 LOFAR	login	https://lta.lofar.eu/	LOFAR LTA	astron	2026-12-29		
 LOSS	data	http://heracles.astro.berkeley.edu/sndb/	Berkeley SNDB	snsets			
 LoTSS	data	https://lofar-surveys.org/	LOFAR Surveys	astron	2026-12-29		
-Lovell	info	https://www.jodrellbank.manchester.ac.uk/	Jodrell Bank		2026-12-29		
-LS4	info	https://sites.northwestern.edu/ls4/	LS4		2026-12-29	Its robots.txt asks for 30 seconds between requests.	https://sites.northwestern.edu/robots.txt
+Lovell	data	https://psrweb.jb.man.ac.uk/epndb/	EPN pulsar profiles, hosted by Jodrell Bank	pulsarsites	2026-12-30		
+LS4	paper	https://arxiv.org/abs/2503.14579	LS4 survey paper: public alerts go through SCiMMA and alert brokers	arxiv	2026-12-29		
 MACHO	data	https://macho.nci.org.au/	MACHO	macho	2026-12-29		
 MAROON-X	login	https://archive.gemini.edu/	Gemini archive	gemini	2026-12-29		
 MAXI	data	https://darts.isas.jaxa.jp/missions/maxi/	DARTS, JAXA	darts	2026-12-29		
-McDonald 2.1 m	info	https://mcdonaldobservatory.org/research/telescopes/Struve	McDonald		2026-12-29	Its robots.txt asks for 10 seconds between requests.	https://mcdonaldobservatory.org/robots.txt
+McDonald 2.1 m	paper	https://arxiv.org/abs/2201.09893	White dwarf paper using the telescope (no public archive found)	arxiv	2026-12-29		
 MeerKAT	data	https://archive.sarao.ac.za/	SARAO archive	meerkat	2026-12-29		
 MeerKAT (MPTA)	data	https://pulsars.org.au/	MeerTime pulsar portal	meerkat	2026-12-29		
 MeerKAT (TPA)	data	https://pulsars.org.au/	MeerTime pulsar portal	meerkat	2026-12-29		
-MOONS	info	https://vltmoons.org/	MOONS		2026-12-29		
-Moscow/Sternberg	info	https://www.sai.msu.ru/gcvs/	Sternberg GCVS group (no public plate archive found)		2026-12-29		
+MOONS	paper	https://arxiv.org/abs/2009.00628	MOONS paper (first light September 2026, no public data found)	arxiv	2026-12-29		
+Moscow/Sternberg	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/B/gcvs	General Catalogue of Variable Stars (no public plate archive found)	vizier	2026-12-29		
 MOST	data	https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/most/	CADC	cadc	2026-12-29		
 Mount Wilson HK	data	https://dataverse.harvard.edu/dataverse/mwo_hk_project	MWO HK	dataverse			
 MWA	login	https://asvo.mwatelescope.org/	MWA ASVO	mwa	2026-12-29		
 MWA (GLEAM-X)	login	https://asvo.mwatelescope.org/	MWA ASVO	mwa	2026-12-29		
 MWA (SMART)	login	https://asvo.mwatelescope.org/	MWA ASVO	mwa	2026-12-29		
 NANOGrav 15-yr	data	https://nanograv.org/science/data	NANOGrav public data releases	pulsarsites	2026-12-29		
-Nançay	info	https://www.obs-nancay.fr/	Nançay		2026-12-29		
+Nançay	data	http://vogate.obs-nancay.fr/tap	Nançay TAP service, with NenuFAR	radiosites	2026-12-30		
 NEID	data	https://neid.ipac.caltech.edu/	NEID archive	neid	2026-12-29		
 NEOWISE	data	https://irsa.ipac.caltech.edu/Missions/wise.html	IRSA	irsa	2026-12-29		
-NewAthena	info	https://www.cosmos.esa.int/web/athena	NewAthena		2026-12-29		
+NewAthena	paper	https://arxiv.org/abs/2501.03100	NewAthena mission paper (not launched yet)	arxiv	2026-12-29		
 NGTS	data	https://archive.eso.org/scienceportal/home	ESO	eso	2026-12-29		
-ngVLA	info	https://ngvla.nrao.edu/	ngVLA		2026-12-29		
+ngVLA	paper	https://arxiv.org/abs/1806.08405	ngVLA technical overview (not built yet)	arxiv	2026-12-29		
 NICER	data	https://heasarc.gsfc.nasa.gov/docs/nicer/nicer_archive.html	HEASARC	heasarc	2026-12-29		
 NIRPS	data	https://archive.eso.org/scienceportal/home	ESO	eso	2026-12-29		
 NSVS	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/132/1202	NSVS RR Lyrae, VizieR	vizier	2026-12-29		
@@ -170,30 +170,30 @@ OGLE	data	https://ogledb.astrouw.edu.pl/~ogle/OCVS/	OCVS	ogle
 OGLE Early Warning System	data	https://ogle.astrouw.edu.pl/ogle4/ews/ews.html	Microlensing alerts	ogle	2026-12-29		
 OJ 287 campaigns	paper	https://arxiv.org/abs/2302.11646	2022 campaign paper	arxiv	2026-12-29		
 OmegaWhite	data	https://archive.eso.org/	ESO archive	eso	2026-12-29		
-PALFA	info	https://palfa.nanograv.org/	PALFA		2026-12-29		
+PALFA	data	https://zenodo.org/records/5646566	Timing solutions for 72 PALFA pulsars	zenodo	2026-12-29		
 Palomar-Green	data	https://heasarc.gsfc.nasa.gov/w3browse/all/pg.html	Palomar-Green catalogue, HEASARC	heasarc	2026-12-29		
 Pan-STARRS	data	https://catalogs.mast.stsci.edu/panstarrs/	MAST	mast	2026-12-29		
 Pan-STARRS images	data	https://ps1images.stsci.edu/cgi-bin/ps1cutouts	MAST image cutouts	mast	2026-12-29		
 Pan-STARRS1	data	https://archive.stsci.edu/prepds/ps1cosmo/	PS1COSMO	mast	2026-12-29		
 Parkes	data	https://data.csiro.au/domain/atnf	CSIRO pulsar data portal	csiro	2026-12-29		
 Parkes Multibeam	data	https://www.atnf.csiro.au/research/pulsar/psrcat/	ATNF pulsar catalogue	csiro	2026-12-29		
-PFS	info	https://pfs.ipmu.jp/	PFS		2026-12-29		
+PFS	data	https://smoka.nao.ac.jp/	PFS raw data in SMOKA, since October 2026	subaru	2026-12-29		
 Pierre Auger Observatory	data	https://opendata.auger.org/	Auger Open Data	particles	2026-12-29		
 Planck	data	https://pla.esac.esa.int/	Planck Legacy Archive	esa	2026-12-29		
-PLATO	info	https://www.cosmos.esa.int/web/plato	PLATO		2026-12-29		
+PLATO	data	https://www.cosmos.esa.int/web/plato/plato-arxiv	PLATO archive: input catalogue only (not launched yet)	esa	2026-12-29		
 PPTA DR3	data	https://data.csiro.au/	CSIRO Data Access Portal (search PPTA DR3)	csiro	2026-12-29		
 PTF	data	https://irsa.ipac.caltech.edu/Missions/ptf.html	IRSA	irsa	2026-12-29		
 QUEST	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/127/1158	QUEST RR Lyrae	vizier	2026-12-29		
-RATS	paper	https://doi.org/10.1111/j.1365-2966.2005.09035.x	RATS survey paper		2026-12-29		
+RATS	paper	https://arxiv.org/abs/1101.2445	RATS five-year results (no public catalogue found)	arxiv	2026-12-29		
 RAVE	data	https://www.rave-survey.org/	RAVE DR6	rave	2026-12-29		
-Roman	info	https://roman.gsfc.nasa.gov/	Roman		2026-12-29		
+Roman	data	https://archive.stsci.edu/missions-and-data/roman	Roman at MAST, open since December 2026	mast	2026-12-29		
 ROSAT	data	https://heasarc.gsfc.nasa.gov/docs/rosat/rosgof.html	HEASARC	heasarc	2026-12-29		
 Rubin	login	https://rsp.lsst.io/	Rubin Science Platform (data rights needed)	rubin	2026-12-29		
 Rubin alerts	data	https://lasair.lsst.ac.uk/	Lasair	lasair	2026-12-29		
 RXTE	data	https://heasarc.gsfc.nasa.gov/docs/xte/xtegof.html	HEASARC	heasarc	2026-12-29		
 RXTE/ASM	data	https://heasarc.gsfc.nasa.gov/docs/xte/asm_products.html	ASM	heasarc	2026-12-29		
 SAMI	data	https://datacentral.org.au/	Data Central	datacentral	2026-12-29		
-Sardinia	info	https://www.srt.inaf.it/	SRT				
+Sardinia	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/651/A98	Sardinia Radio Telescope map of M31	vizier	2026-12-29		
 SCP	data	https://supernova.lbl.gov/Union/	Union	snsets	2026-12-29		
 SDO/HMI	data	http://jsoc.stanford.edu/	JSOC	sun	2026-12-29		
 SDSS	data	https://skyserver.sdss.org/	SkyServer	sdss	2026-12-29		
@@ -201,14 +201,14 @@ SDSS Stripe 82	data	https://faculty.washington.edu/ivezic/sdss/catalogs/S82varia
 SDSS-II	data	https://data.sdss.org/sas/dr10/boss/papers/supernova/	SDSS-II supernova data release	sdss	2026-12-29		
 SDSS-V	data	https://www.sdss.org/	SDSS-V	sdss	2026-12-29		
 SDSS/SEGUE	data	https://www.sdss.org/	SDSS	sdss	2026-12-29		
-SKA	info	https://www.skao.int/	SKAO		2026-12-29		
-SKA-Low	info	https://www.skao.int/en/explore/telescopes/ska-low	SKA-Low		2026-12-29		
-SKA-Mid	info	https://www.skao.int/en/explore/telescopes/ska-mid	SKA-Mid		2026-12-29		
+SKA	data	https://www.skao.int/en/science-and-community/634/ska-simulated-data-products	Simulated SKA data (no public observations found)	skao	2026-12-30		
+SKA-Low	data	https://www.skao.int/en/science-users/170/simulated-data-products/ska-low-eor	Simulated SKA-Low data (no public observations found)	skao	2026-12-30		
+SKA-Mid	data	https://www.skao.int/en/science-and-community/634/ska-simulated-data-products	Simulated SKA-Mid data (no public observations found)	skao	2026-12-30		
 SkyMapper	data	https://skymapper.anu.edu.au/	SkyMapper	skymapper	2026-12-29		
 SNLS	data	https://supernovae.in2p3.fr/sdss_snls_jla/ReadMe.html	JLA	snsets	2026-12-29		
 Solar Orbiter	data	https://soar.esac.esa.int/soar/	Solar Orbiter archive, ESA	solarevents	2026-12-29		
 SONG	data	https://soda.phys.au.dk/	SODA	seismo	2026-12-29		
-Sonneberg	info	https://www.sternwarte-sonneberg.de/	Sonneberg		2026-12-29		
+Sonneberg	data	https://zenodo.org/records/268011	Sonneberg plate scans of Boyajian's Star (no full archive found)	zenodo	2026-12-29		
 SPHEREx	data	https://irsa.ipac.caltech.edu/Missions/spherex.html	IRSA	irsa	2026-12-29		
 SPIRou	data	https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cfht/	CADC CFHT	cadc	2026-12-29		
 Spitzer	data	https://irsa.ipac.caltech.edu/Missions/spitzer.html	SHA	irsa	2026-12-29		
@@ -219,18 +219,18 @@ Suzaku	data	https://heasarc.gsfc.nasa.gov/docs/suzaku/	HEASARC	heasarc	2026-12-2
 SVOM	data	https://fsc.svom.org/	SVOM French Science Centre	svom	2026-12-29		
 Swift	data	https://www.swift.ac.uk/swift_portal/	UKSSDC	ukssdc	2026-12-29		
 Swift/BAT	data	https://swift.gsfc.nasa.gov/results/transients/	BAT monitor	heasarc	2026-12-29		
-Taiji	info	https://doi.org/10.1093/nsr/nwx116	Taiji		2026-12-29		
+Taiji	data	https://zenodo.org/records/15469724	Simulated data: Taiji Data Challenge II (not launched yet)	zenodo	2026-12-29		
 TESS	data	https://archive.stsci.edu/missions-and-data/tess	MAST	mast	2026-12-29		
 TGSS	data	https://vo.astron.nl/tgssadr/q/cone/info	ASTRON VO	astron	2026-12-29		
 THESEUS	paper	https://arxiv.org/abs/2104.09533	THESEUS mission paper	arxiv	2026-12-29		
-TianQin	info	https://tianqin.sysu.edu.cn/en/	TianQin				
+TianQin	paper	https://arxiv.org/abs/2502.11328	TianQin progress paper (no public data found)	arxiv	2026-12-29		
 TrES	data	https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/	NASA Exoplanet Archive bulk downloads	exoarchive	2026-12-29		
 uGMRT	data	https://naps.ncra.tifr.res.in/goa/	GMRT Online Archive	gmrt	2026-12-29		
 uGMRT (InPTA)	data	https://github.com/inpta/InPTA.DR1	InPTA DR1	githost	2026-12-29		
 Uhuru	data	https://heasarc.gsfc.nasa.gov/docs/uhuru/uhuru.html	HEASARC	heasarc	2026-12-29		
 UKIDSS	data	http://wsa.roe.ac.uk/	WFCAM Science Archive	wfau	2026-12-29		
-ULTRACAM	info	https://vikdhillon.staff.shef.ac.uk/ultracam/	ULTRACAM		2026-12-29		
-ULTRASPEC	info	https://vikdhillon.staff.shef.ac.uk/ultraspec/ultraspec.html	ULTRASPEC		2026-12-29		
+ULTRACAM	data	https://zenodo.org/records/4680510	ULTRACAM light curves of two pulsars (no full archive found)	zenodo	2026-12-29		
+ULTRASPEC	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/818/L7	ULTRASPEC light curves of WD 1145+017 (no full archive found)	vizier	2026-12-29		
 UTMOST	paper	https://arxiv.org/abs/1708.09619	UTMOST system paper	arxiv	2026-12-29		
 VERA	data	https://www.miz.nao.ac.jp/veraserver/	VERA	radiosites	2026-12-29		
 VHS	data	http://vsa.roe.ac.uk/	VISTA Science Archive	wfau	2026-12-29		
@@ -243,8 +243,8 @@ VSOLJ	data	http://vsolj.cetus-net.org/	VSOLJ	observers	2026-12-29
 VVV	data	http://vsa.roe.ac.uk/	VISTA Science Archive	wfau	2026-12-29		
 VVVX	data	https://archive.eso.org/scienceportal/home	ESO	eso	2026-12-29		
 WASP	data	https://exoplanetarchive.ipac.caltech.edu/docs/SuperWASPMission.html	NASA Exoplanet Archive	exoarchive	2026-12-29		
-WEAVE	info	https://weave-project.atlassian.net/wiki/spaces/WEAVE/overview	WEAVE		2026-12-29		
-Whole Earth Telescope	info	https://www.physics.udel.edu/gp/darc/wet/	WET		2026-12-29		
+WEAVE	login	https://portal.was.tng.iac.es/	WEAVE Archive System (no public release found yet)	fibrearchives	2026-12-30		
+Whole Earth Telescope	data	https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/871/13	GD 358 light curves, 1982-2016	vizier	2026-12-29		
 WMAP	data	https://lambda.gsfc.nasa.gov/product/wmap/current/	LAMBDA	lambda	2026-12-29		
 WSRT	data	https://science.astron.nl/sdc/astron-data-explorer/	ASTRON data explorer	astron	2026-12-29		
 XMM-Newton	data	https://nxsa.esac.esa.int/	XSA	esa	2026-12-29		
