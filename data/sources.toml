@@ -1282,11 +1282,25 @@ name = "NRAO Archive"
 group = "Radio, pulsars and fast radio bursts"
 holds = "VLA, VLBA, GBT and VLASS"
 url = "https://data.nrao.edu/portal/"
-tips = "Find observations with TAP, then request files through the archive tool. Ask for calibrated or averaged data to save bandwidth. NRAO posts outages at status.nrao.edu."
+tips = "Find observations with TAP, then request files through the archive tool. Ask for calibrated or averaged data to save bandwidth. On December 22, 2026 NRAO took all its internet services offline, Green Bank's included, for security reasons, and expects this to last 8 to 10 weeks. Do not keep retrying: check status.nrao.edu, updated on Tuesdays."
 agents_read = 2026-12-29
 checks = [
  { n = "TAP", u = "https://data-query.nrao.edu/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+tap_schema.obscore", x = "obs_id\\s+\\S" },
  { n = "Portal", u = "https://data.nrao.edu/portal/", x = "(?i)archive" },
+]
+
+[[source]]
+id = "greenbank"
+status_url = "https://status.nrao.edu/"
+name = "Green Bank Observatory"
+group = "Radio, pulsars and fast radio bursts"
+holds = "Green Bank Telescope legacy surveys and released data sets, such as GOTHAM and MUSTANG"
+url = "https://greenbankobservatory.org/portal/gbt/data-access/"
+tips = "Released data sets are plain files: download only the ones you need. Other GBT observations are in the NRAO Archive or requested from its helpdesk. On December 22, 2026 NRAO took all its internet services offline, Green Bank's included, for security reasons, and expects this to last 8 to 10 weeks. Do not keep retrying: check status.nrao.edu, updated on Tuesdays. The user guides at https://gbtdocs.readthedocs.io still work."
+agents_unread = ["greenbankobservatory.org", "www.gb.nrao.edu"]
+checks = [
+ { n = "Data access", u = "https://greenbankobservatory.org/portal/gbt/data-access/", x = "(?i)green bank" },
+ { n = "Legacy archive", u = "https://www.gb.nrao.edu/GbtLegacyArchive/rfimit", x = "(?i)green bank|GBT|RFI" },
 ]
 
 [[source]]
@@ -1295,7 +1309,7 @@ name = "ALMA Science Archive"
 group = "Radio, pulsars and fast radio bursts"
 holds = "ALMA observations. Three regional centres serve the same data"
 url = "https://almascience.org/aq/"
-tips = "Use astroquery.alma or TAP, and the regional centre nearest you. Download product files before asking for raw data."
+tips = "Use astroquery.alma or TAP, and the regional centre nearest you. Download product files before asking for raw data. The North American centre is offline with the rest of NRAO, probably until late February 2027 or later: use the European or East Asian one."
 agents_read = 2026-12-29
 checks = [
  { n = "Europe (ESO)", role = "mirror", u = "https://almascience.eso.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obs_id+FROM+ivoa.obscore", x = "obs_id\\s+\\S" },
