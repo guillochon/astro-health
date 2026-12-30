@@ -56,6 +56,7 @@ jobs:
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v7
+        with: {ref: main}   # not the commit that started this run: a health check may have saved newer results since
       - name: Test the scripts and data files
         run: python3 -m unittest discover tests
       - uses: actions/download-artifact@v8
