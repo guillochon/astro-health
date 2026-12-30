@@ -1805,7 +1805,10 @@ holds = "Data sets, including Mount Wilson HK"
 url = "https://dataverse.harvard.edu/"
 tips = "Use the API to list a data set's files, then download the ones you need."
 agents_unread = ["dataverse.harvard.edu"]
-checks = [ { n = "API", u = "https://dataverse.harvard.edu/api/info/version", x = "\"status\"\\s*:\\s*\"OK\"" } ]
+checks = [
+ { queue = "dataverse", gap = 2, n = "API", u = "https://dataverse.harvard.edu/api/info/version", x = "\"status\"\\s*:\\s*\"OK\"" },
+ { queue = "dataverse", gap = 2, n = "Harvesting service (OAI-PMH)", u = "https://dataverse.harvard.edu/oai?verb=Identify", x = "Harvard Dataverse" },
+]
 
 [[source]]
 id = "githost"

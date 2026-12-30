@@ -10,7 +10,7 @@ import argparse, concurrent.futures as cf, datetime as dt, json, os, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES, STATUS = ROOT/"data"/"sources.toml", ROOT/"data"/"status.json"
 HISTORY, KEEP_RUNS = ROOT/"data"/"history.json", 1460   # a year at 4 runs a day
-AGENT = "astro-health/1.0 (availability check)"
+AGENT = "astro-health/1.0 (availability check; +https://github.com/guillochon/astro-health)"
 OUTSIDE_HOURS = 9   # a result from another machine is ignored when older than this
 WORKERS, FIRST, RETRY, PAUSE = 40, (7, 12), (10, 20), 3   # (connect, total) seconds
 KEEP = 200_000   # bytes of the reply that are searched
