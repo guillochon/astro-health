@@ -1106,13 +1106,19 @@ checks = [
 id = "asassn"
 name = "ASAS-SN Sky Patrol"
 group = "Variable stars and light curves"
-holds = "All-sky light curves since 2012"
+holds = "All-sky light curves since 2012; version 3 also has NEAT light curves of 38.8 million stars, 1996 to 2003"
 url = "https://asas-sn.osu.edu/"
-tips = "Use the skypatrol Python client (version 2) for stored light curves. The version 1 site measures images on demand, so it is slow and should be used for single targets."
-agents_read = 2026-12-29
+tips = "Use the asassnV3 Python client (version 3) or skypatrol (version 2) for stored light curves. For NEAT, use the neat.py reader from the version 3 site: up to 1,000 star IDs in a request, one batch at a time, and wait as long as Retry-After says. The version 1 site measures images on demand, so it is slow and should be used for single targets."
+agents = "The version 3 robots.txt says its data API is for people and programs that use it, not crawlers, and closes the API and star pages to robots. Look up the stars you need with the client, and do not crawl the pages."
+agents_url = "https://asassn-v3.ifa.hawaii.edu/robots.txt"
+limit = "Version 3: 500 star requests a day and 30 requests a minute without an account; 10,000 and 60 with a registered account; 100,000 and 120 with a verified one."
+limit_url = "https://asassn-v3.ifa.hawaii.edu/docs/api.html#rate-limits"
+agents_read = 2026-12-30
 checks = [
  { n = "Sky Patrol 1", u = "https://asas-sn.osu.edu/", x = "ASAS-SN" },
  { n = "Sky Patrol 2", u = "http://asas-sn.ifa.hawaii.edu/skypatrol/", x = "ASAS-SN" },
+ { n = "Sky Patrol 3", u = "https://asassn-v3.ifa.hawaii.edu/", x = "ASAS-SN Sky Patrol V3" },
+ { n = "NEAT light curves", u = "https://asassn-v3.ifa.hawaii.edu/docs/neat.html", x = "NEAT light curves" },
 ]
 
 [[source]]

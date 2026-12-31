@@ -159,6 +159,7 @@ MWA (GLEAM-X)	login	https://asvo.mwatelescope.org/	MWA ASVO	mwa	2026-12-29
 MWA (SMART)	login	https://asvo.mwatelescope.org/	MWA ASVO	mwa	2026-12-29		
 NANOGrav 15-yr	data	https://nanograv.org/science/data	NANOGrav public data releases	pulsarsites	2026-12-29		
 Nançay	data	http://vogate.obs-nancay.fr/tap	Nançay TAP service, with NenuFAR	radiosites	2026-12-30		
+NEAT	data	https://asassn-v3.ifa.hawaii.edu/docs/neat.html	ASAS-SN Sky Patrol 3	asassn	2026-12-30	Its robots.txt says the data API is for people and programs that use it, not crawlers.	https://asassn-v3.ifa.hawaii.edu/robots.txt
 NEID	data	https://neid.ipac.caltech.edu/	NEID archive	neid	2026-12-29		
 NEOWISE	data	https://irsa.ipac.caltech.edu/Missions/wise.html	IRSA	irsa	2026-12-29		
 NewAthena	paper	https://arxiv.org/abs/2501.03100	NewAthena mission paper (not launched yet)	arxiv	2026-12-29		
