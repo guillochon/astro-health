@@ -10,6 +10,8 @@ Which astronomy data services are up today, where each survey keeps its data, an
 
 A GitHub Action runs every 6 hours. It sends each service one or more small fixed requests, all in parallel, and looks for known text in the reply. A failed check is tried once more, then again from two other GitHub servers, because some of them cannot reach some sites. A service counts as down only if all three fail. The whole run takes a few minutes. No AI is used.
 
+GitHub starts scheduled workflows late and skips many. So each check starts the workflow `next.yml`, which waits almost 6 hours (the wait timer of the environment `next-check`, which keeps no machine busy) and then starts the next check. The schedule is only a reserve, should that chain break; it does nothing when the last check is less than 5 hours old.
+
 A push only rebuilds the page. To check the services at once, start the workflow by hand from the Actions tab.
 
 ## Files

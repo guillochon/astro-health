@@ -1,6 +1,6 @@
 name: Health check
 on:
-  schedule: [{cron: "17 */6 * * *"}]   # every 6 hours
+  schedule: [{cron: "17 */6 * * *"}]   # only a reserve: GitHub skips many of these, so each check starts the next one, see next.yml
   workflow_dispatch:
   push:
     branches: [main]
@@ -8,8 +8,24 @@ concurrency: {group: health, cancel-in-progress: false}
 permissions: {contents: read}
 jobs:
   # A push only rebuilds the page. The services are contacted every 6 hours, or when started by hand.
-  first:
+  due:
     if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {check: "${{ steps.age.outputs.check }}"}
+    steps:
+      - uses: actions/checkout@v7
+        with: {ref: main}
+      - id: age
+        name: Leave out a scheduled check when the last one is less than 5 hours old
+        run: |
+          last=$(date -ud "$(jq -r .checked data/status.json)" +%s || echo 0)
+          age=$(( ($(date +%s) - last) / 60 )); echo "The last check was $age minutes ago"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$age" -lt 300 ]; then echo "check=no"; else echo "check=yes"; fi >> "$GITHUB_OUTPUT"
+
+  first:
+    needs: due
+    if: needs.due.outputs.check == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env: &keys   # any key that is not set shows as "Key needed" on the page
@@ -86,3 +102,15 @@ jobs:
       - id: again
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+  # Also after a check that failed, but not after a push: that must not put off the next check
+  next:
+    needs: [due, first, confirm, publish]
+    if: ${{ !cancelled() && needs.due.outputs.check == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {actions: write}
+    steps:
+      - run: gh workflow run next.yml -R "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

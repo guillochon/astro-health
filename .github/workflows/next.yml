@@ -1,0 +1,21 @@
+name: Next check
+# GitHub starts scheduled workflows late and skips many of them. So each health check starts this workflow, which
+# starts the next check once its wait is over: the environment "next-check" has a wait timer of 355 minutes, during
+# which no machine is in use. The schedule in health.yml is only there to start the chain again if it breaks.
+# To stop the checks: disable both workflows under Actions.
+on:
+  workflow_dispatch:
+permissions: {actions: write}
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: {name: next-check, deployment: false}
+    steps:
+      - name: Start the next check, unless a newer run of this workflow will
+        run: |
+          newest=$(gh run list -R "$GITHUB_REPOSITORY" --workflow next.yml --limit 1 --json databaseId -q '.[0].databaseId')
+          if [ "$newest" != "$GITHUB_RUN_ID" ]; then echo "Run $newest is newer and will go on"; exit 0; fi
+          gh workflow run health.yml -R "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
